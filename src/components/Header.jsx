@@ -6,7 +6,7 @@ const NAV_ITEMS = [
   { id: 'education', label: 'AI in Education' },
   { id: 'automations', label: 'AI Automations' },
   { id: 'workforce', label: 'EB-5 & Workforce' },
-  { id: 'campaign', label: 'Free AI Workshop', href: '/free-intro/' },
+  { id: 'campaign', label: 'AI Prompt Engineering', href: '/free-intro/' },
   { id: 'connect', label: 'Strykr Connect', href: '/connect' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
@@ -50,7 +50,7 @@ export default function Header({ page, onNavigate }) {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-2">
             {NAV_ITEMS.map((item) => {
-              const cls = `px-5 py-2.5 text-sm font-medium rounded-full transition-all backdrop-blur-sm ${
+              const cls = `px-4 py-2.5 text-sm font-medium rounded-full transition-all backdrop-blur-sm ${
                 page === item.id
                   ? 'font-semibold text-white bg-[#2FC4B7]/15 border border-[#2FC4B7]/30 shadow-[0_0_20px_rgba(47,196,183,0.15)]'
                   : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
@@ -109,3 +109,4 @@ export default function Header({ page, onNavigate }) {
     </header>
   )
 }
+

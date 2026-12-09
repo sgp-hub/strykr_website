@@ -1,5 +1,5 @@
 {
-  "name": "summit-wealth-site",
+  "name": "strykr-website",
   "cleanUrls": true,
   "rewrites": [
     { "source": "/connect", "destination": "/connect.html" },

@@ -40,7 +40,7 @@
 ## 📁 Project Structure
 
 ```
-summit-wealth-ai/
+strykr-website/
 ├── public/
 │   └── assets/          # Fonts, images, static assets
 ├── src/
@@ -84,9 +84,9 @@ Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 This project is deployed on **Vercel** with a custom domain.
 
 - **Production URL**: [https://www.strykrai.com](https://www.strykrai.com)
-- **Vercel URL**: [summit-wealth-site.vercel.app](https://summit-wealth-site.vercel.app)
+- **Vercel URL**: [strykr-website.vercel.app](https://strykr-website.vercel.app)
 
-To deploy updates, push to the `master` branch and Vercel will auto-deploy.
+To deploy updates, push to the `main` branch and Vercel will auto-deploy.
 
 ---
 

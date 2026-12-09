@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Prompt Engineering Campaign — Free Workshop | STRYKR AI</title>
+<meta name="description" content="Free 60-minute live AI prompt-engineering workshop on Zoom. Every Wed, Thu and Fri, Dec 9, 2026 – Jun 30, 2027 (no sessions on public holidays) · 11:15 AM–12:30 PM MT. Students, educators, SMB owners, and vibe coders. Register for the free prompt cheat sheet.">
+<link rel="canonical" href="https://www.strykrai.com/free-intro">
+<meta property="og:title" content="AI Prompt Engineering Campaign — Free Workshop | STRYKR AI">
+<meta property="og:description" content="Free live workshop on Zoom, every Wed–Fri through June 2027. Register and get the prompt cheat sheet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.strykrai.com/free-intro">
+<meta name="theme-color" content="#050B18">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#050B18;
+    --navy-2:#0B1526;
+    --blue:#1E6C93;
+    --blue-2:#226E93;
+    --blue-dark:#175873;
+    --cyan:#49AAD4;
+    --peach:#E8B4A0;
+    --peach-ink:#2A120B;
+    --ink:#212121;
+    --muted:#5B6673;
+    --paper:#ffffff;
+    --surface:#F2F2F2;
+    --surface-2:#F7F9FB;
+    --line:#E3E7EB;
+    --ok:#1E7A4B;
+    --err:#B42318;
+    --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans:"Lato", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --radius:16px;
+    --shadow:0 18px 50px rgba(5,11,24,.10);
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:10px 16px;z-index:100}
+  .skip:focus{left:12px;top:12px}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+  /* Header */
+  .site-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(255,255,255,.08)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+  .brand:hover{text-decoration:none}
+  .brand-eagle{height:46px;width:auto;display:block;flex:0 0 auto}
+  .brand-text{font-weight:900;letter-spacing:.04em;font-size:18px;line-height:1}
+  .brand-text small{display:block;font-weight:400;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#B9C4D2;margin-top:5px}
+  nav.main{display:flex;align-items:center;gap:26px}
+  nav.main a{color:#DDE5EE;font-size:15px;font-weight:400}
+  nav.main a:hover{color:#fff;text-decoration:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;line-height:1.2;padding:13px 22px;border-radius:10px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:background .18s,transform .18s,box-shadow .18s}
+  .btn:hover{background:var(--blue-dark);text-decoration:none;transform:translateY(-1px);box-shadow:0 8px 22px rgba(30,108,147,.28)}
+  .btn:active{transform:translateY(0)}
+  .btn-peach{background:var(--peach);color:var(--navy);border-color:var(--peach)}
+  .btn-peach:hover{background:#f0c6b5;color:var(--navy)}
+  .btn-ghost{background:transparent;color:var(--navy);border:1.5px solid #C9D2DC}
+  .btn-ghost:hover{background:#EEF3F7;color:var(--navy)}
+  .btn-sm{padding:10px 16px;font-size:14px}
+  .nav-cta{display:inline-flex}
+  @media (max-width:760px){
+    nav.main a:not(.nav-cta){display:none}
+    .brand-text{font-size:16px}
+    .header-inner{padding:12px 0}
+  }
+
+  /* Hero */
+  .hero{background:
+    radial-gradient(900px 420px at 85% 0%, rgba(73,170,212,.18), transparent 60%),
+    radial-gradient(700px 360px at 0% 100%, rgba(232,180,160,.20), transparent 65%),
+    linear-gradient(180deg,#F7F9FB 0%, #FFFFFF 100%);
+    border-bottom:1px solid var(--line)}
+  .hero-inner{display:grid;grid-template-columns:1.35fr .85fr;gap:48px;align-items:center;padding:64px 0 56px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-2);margin:0 0 14px}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--peach);display:inline-block}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.01em;margin:0;color:var(--navy)}
+  h1 em{font-style:italic;color:var(--blue-2)}
+  .lede{font-size:19px;line-height:1.55;color:#3C4653;max-width:34em;margin:20px 0 0}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .hero-facts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;margin:34px 0 0;border-top:1px solid var(--line);padding-top:22px}
+  .hero-facts b{display:block;font-size:15px;color:var(--navy)}
+  .hero-facts span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+  .hero-card{background:var(--navy);color:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .hero-card::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(232,180,160,.35),transparent 70%)}
+  .hero-card .card-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--peach);font-weight:700;margin:0 0 10px}
+  .hero-card h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.12;margin:0 0 12px}
+  .hero-card p{color:#C9D3DF;font-size:15px;margin:0 0 20px}
+  .hero-card .btn{width:100%}
+  .hero-card .micro{font-size:12px;color:#93A1B1;margin:12px 0 0;text-align:center}
+  @media (max-width:900px){.hero-inner{grid-template-columns:1fr;gap:34px;padding:44px 0 40px}}
+  @media (max-width:560px){.hero-facts{grid-template-columns:1fr;gap:12px}.hero-facts li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}.hero-facts span{margin-top:0;text-align:right}}
+
+  /* Sections */
+  .section{padding:72px 0}
+  .section.alt{background:var(--surface-2);border-block:1px solid var(--line)}
+  .section-head{max-width:720px;margin-bottom:34px}
+  .section-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,46px);line-height:1.08;color:var(--navy);margin:0 0 10px}
+  .section-head p{margin:0;color:var(--muted);font-size:17px}
+
+  /* Cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(5,11,24,.02)}
+  .card .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-2);background:#E8F2F7;border:1px solid #C9E1EC;padding:5px 10px;border-radius:999px;margin:0 0 14px}
+  .card h3{font-size:21px;line-height:1.2;margin:0 0 6px;color:var(--navy)}
+  .card .audience{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .card .price{font-family:var(--serif);font-size:34px;color:var(--navy);margin:0 0 14px;line-height:1}
+  .card .price small{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0}
+  .card ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:9px}
+  .card li{position:relative;padding-left:24px;font-size:14.5px;color:#3C4653;line-height:1.4}
+  .card li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:7px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+  .card .btn{margin-top:auto;width:100%}
+  .card-free{border:2px solid var(--blue);background:linear-gradient(180deg,#F3F9FC,#fff)}
+  .card-free .tag{color:#0E4C66;background:#D7ECF5;border-color:#AFD8E9}
+  .card-free .price{color:var(--blue-2)}
+  @media (max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){.cards{grid-template-columns:1fr}}
+
+  /* Register */
+  .register-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+  .register-copy h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,46px);line-height:1.08;color:var(--navy);margin:0 0 10px}
+  .register-copy p{color:var(--muted);font-size:16px}
+  .register-copy ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+  .register-copy li{padding-left:26px;position:relative;font-size:15px;color:#3C4653}
+  .register-copy li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:7px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+  form.lead{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  label{font-size:14px;font-weight:700;color:var(--navy)}
+  label .opt{font-weight:400;color:var(--muted)}
+  input,select{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1.5px solid #C9D2DC;border-radius:9px;padding:11px 12px;width:100%;min-height:46px}
+  input:focus,select:focus{border-color:var(--blue);outline:3px solid rgba(73,170,212,.25);outline-offset:0}
+  input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--err);background:#FFF7F6}
+  .err{font-size:12.5px;color:var(--err);min-height:0}
+  .err:empty{display:none}
+  .checks{display:grid;gap:10px;margin-top:6px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:#3C4653;font-weight:400}
+  .check input{width:18px;height:18px;min-height:0;margin-top:2px;flex:0 0 auto;padding:0;accent-color:var(--blue)}
+  .check a{text-decoration:underline}
+  .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+  .submit-row{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+  .submit-row .btn{min-width:220px}
+  .form-note{font-size:12px;color:var(--muted);margin:0}
+  .alert{border-radius:10px;padding:12px 14px;font-size:14px;margin-top:16px}
+  .alert.err{background:#FFF1F0;border:1px solid #F5C2BE;color:#7A271A}
+  .alert.ok{background:#EAF7F0;border:1px solid #B7E4CC;color:#14532D}
+  .success{display:none;background:#F3F9FC;border:1px solid #C9E1EC;border-radius:var(--radius);padding:28px;text-align:left}
+  .success.show{display:block}
+  .success h3{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--navy);margin:0 0 8px}
+  .success p{color:#3C4653}
+  .success .btn{margin-top:8px}
+  .success .fine{font-size:12.5px;color:var(--muted);margin-top:16px}
+  @media (max-width:900px){.register-grid{grid-template-columns:1fr;gap:30px}}
+  @media (max-width:560px){.form-grid{grid-template-columns:1fr}}
+
+  /* Contact */
+  .contact{background:var(--navy);color:#fff}
+  .contact-inner{display:flex;justify-content:space-between;gap:30px;align-items:center;padding:44px 0;flex-wrap:wrap}
+  .contact h2{font-family:var(--serif);font-weight:400;font-size:34px;margin:0 0 6px}
+  .contact p{margin:0;color:#C9D3DF;font-size:15px}
+  .contact a{color:var(--peach)}
+  .socials{display:flex;gap:10px;flex-wrap:wrap}
+  .socials a{border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 12px;border-radius:999px;font-size:13px}
+  .socials a:hover{background:rgba(255,255,255,.1);text-decoration:none}
+
+  /* FAQ */
+  .faq{display:grid;gap:12px;max-width:860px}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 18px}
+  details+details{margin-top:0}
+  summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;color:var(--navy);font-size:16px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:22px;color:var(--blue);font-weight:400;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 18px;color:#3C4653;font-size:15px}
+
+  /* Footer */
+  footer.site{background:#02060D;color:#93A1B1;padding:34px 0;font-size:13px}
+  .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .footer-links{display:flex;gap:18px;flex-wrap:wrap}
+  .footer-links a{color:#C9D3DF}
+  .footer-brand{color:#fff;font-weight:900;letter-spacing:.04em}
+  .footer-mark{display:inline-block;vertical-align:-6px;margin-right:6px;width:auto;height:24px}
+
+  /* Chat */
+  .chat-launch{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:13px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;box-shadow:0 14px 34px rgba(5,11,24,.35)}
+  .chat-launch:hover{background:#0E1B30}
+  .chat-launch .dot{width:9px;height:9px;border-radius:50%;background:#38D39F;box-shadow:0 0 0 3px rgba(56,211,159,.2)}
+  .chat-panel{position:fixed;right:20px;bottom:82px;z-index:61;width:min(400px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 110px));background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px rgba(5,11,24,.28);display:flex;flex-direction:column;overflow:hidden}
+  .chat-panel[hidden]{display:none}
+  .chat-head{background:var(--navy);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .chat-head strong{display:block;font-size:15px}
+  .chat-head .status{display:block;font-size:11.5px;color:#9FB0C1;margin-top:2px}
+  .chat-head-actions{display:flex;gap:6px}
+  .chat-head button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:8px;font:inherit;font-size:12px;padding:6px 9px;cursor:pointer}
+  .chat-head button:hover{background:rgba(255,255,255,.22)}
+  .chat-log{flex:1;overflow-y:auto;padding:16px;background:#F7F9FB;display:flex;flex-direction:column;gap:10px;min-height:180px}
+  .msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+  .msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);color:#26303B;border-bottom-left-radius:5px}
+  .msg.user{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:5px}
+  .msg.sys{align-self:center;background:transparent;color:var(--muted);font-size:12px;text-align:center;max-width:92%;padding:2px}
+  .msg .src{display:block;font-size:11px;color:var(--muted);margin-top:6px}
+  .chat-quick{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px 4px;background:#F7F9FB;border-top:1px solid var(--line)}
+  .chat-quick button{background:#fff;border:1px solid #C9D2DC;border-radius:999px;font:inherit;font-size:12.5px;color:var(--blue-dark);padding:7px 11px;cursor:pointer}
+  .chat-quick button:hover{background:#EEF3F7}
+  .chat-form{display:flex;gap:8px;padding:12px 14px 8px;background:#fff;border-top:1px solid var(--line)}
+  .chat-form input{min-height:42px;font-size:14px}
+  .chat-form button{background:var(--blue);color:#fff;border:0;border-radius:9px;font:inherit;font-weight:700;padding:0 16px;cursor:pointer}
+  .chat-form button:disabled{opacity:.55;cursor:not-allowed}
+  .chat-privacy{margin:0;padding:0 14px 12px;background:#fff;font-size:10.5px;color:var(--muted)}
+  .chat-privacy a{text-decoration:underline}
+  @media (max-width:520px){.chat-panel{right:8px;left:8px;width:auto;bottom:74px;max-height:calc(100vh - 96px)}.chat-launch{right:12px;bottom:12px}}
+
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="STRYKR AI home">
+      <img class="brand-eagle" src="assets/logo-mark-white.png" alt="" width="56" height="44">
+      <span class="brand-text">STRYKR AI<small>Your AI Guru</small></span>
+    </a>
+    <nav class="main" aria-label="Primary">
+      <a href="#sessions">Sessions</a>
+      <a href="#tracks">Tracks</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-sm nav-cta" href="#register">Reserve free spot</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Free 60-minute live workshop · Zoom</p>
+        <h1 id="hero-title">Join the <em>AI Prompt Engineering Campaign</em></h1>
+        <p class="lede">Learn practical AI and prompt engineering in a free live workshop, then go deeper in a 4-week cohort. Built for students, educators, small-business owners, and vibe coders.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#register">Reserve my free spot</a>
+          <a class="btn btn-ghost" href="#tracks">See the tracks</a>
+        </div>
+        <ul class="hero-facts">
+          <li><b>Every Wed–Fri</b><span>Dec 9, 2026 – Jun 30, 2027</span></li>
+          <li><b>11:15 AM–12:30 PM MT</b><span>75 minutes each</span></li>
+          <li><b>Live on Zoom</b><span>Link sent after you register</span></li>
+        </ul>
+      </div>
+      <aside class="hero-card" aria-labelledby="lead-magnet-title">
+        <p class="card-kicker">Free lead magnet</p>
+        <h2 id="lead-magnet-title">One-page prompt cheat sheet</h2>
+        <p>Register and get the cheat sheet we use in the workshop — copy-paste prompt patterns you can use today.</p>
+        <a class="btn btn-peach" href="#register">Get the cheat sheet</a>
+        <p class="micro">No spam. Unsubscribe anytime.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="sessions" aria-labelledby="sessions-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sessions-title">Start free, then pick your track</h2>
+        <p>Every track begins with the same free 60-minute workshop. If it fits, continue into the 4-week cohort built for your role.</p>
+      </div>
+      <div class="cards">
+        <article class="card card-free">
+          <p class="tag">Free</p>
+          <h3>60-min AI &amp; Prompt Engineering Intro</h3>
+          <p class="audience">Everyone — no experience needed</p>
+          <p class="price">$0</p>
+          <ul>
+            <li>One repeatable prompt framework</li>
+            <li>Live demos for study, teaching, and business</li>
+            <li>The one-page prompt cheat sheet</li>
+            <li>Q&amp;A with the instructor</li>
+          </ul>
+          <a class="btn" href="#register">Reserve my free spot</a>
+        </article>
+
+        <article class="card">
+          <p class="tag">4-week cohort</p>
+          <h3>AI Smart Learner</h3>
+          <p class="audience">Students (K-12 &amp; college)</p>
+          <p class="price">$299 <small>USD · payment plan available</small></p>
+          <ul>
+            <li>Prompts that tutor, not just answer</li>
+            <li>Summarize and outline, then verify</li>
+            <li>Build a study or job-search agent</li>
+            <li>Parent/guardian option for minors</li>
+          </ul>
+          <a class="btn" href="#register" data-track="student">Sign up</a>
+        </article>
+
+        <article class="card">
+          <p class="tag">4-week cohort</p>
+          <h3>The AI-Ready Teacher</h3>
+          <p class="audience">K-12 teachers &amp; educators</p>
+          <p class="price">$399 <small>USD · payment plan available</small></p>
+          <ul>
+            <li>Draft worksheets, assessments, and parent emails</li>
+            <li>What is safe with student data</li>
+            <li>Build a lesson-prep agent you control</li>
+            <li>Utah classroom AI guidance in practice</li>
+          </ul>
+          <a class="btn" href="#register" data-track="k12">Sign up</a>
+        </article>
+
+        <article class="card">
+          <p class="tag">4-week cohort</p>
+          <h3>AI for Academia</h3>
+          <p class="audience">Professors &amp; higher-ed educators</p>
+          <p class="price">$399 <small>USD · payment plan available</small></p>
+          <ul>
+            <li>Faster syllabi, rubrics, and feedback</li>
+            <li>AI-resilient assessments</li>
+            <li>An office-hours or feedback agent</li>
+            <li>Course-level governance and review</li>
+          </ul>
+          <a class="btn" href="#register" data-track="professor">Sign up</a>
+        </article>
+
+        <article class="card">
+          <p class="tag">4-week cohort</p>
+          <h3>Build Your First Business Agent</h3>
+          <p class="audience">Small-business owners</p>
+          <p class="price">$1,199 <small>USD · payment plan available</small></p>
+          <ul>
+            <li>Automate follow-ups, invoices, and routine replies</li>
+            <li>Add human review so errors do not reach customers</li>
+            <li>Leave with a plan for one hours-saving agent</li>
+            <li>Governance and rollback basics</li>
+          </ul>
+          <a class="btn" href="#register" data-track="smb">Sign up</a>
+        </article>
+
+        <article class="card">
+          <p class="tag">4-week cohort</p>
+          <h3>Vibe Coding That Ships</h3>
+          <p class="audience">Vibe coders &amp; developers</p>
+          <p class="price">$799 <small>USD · payment plan available</small></p>
+          <ul>
+            <li>Specs and prompts that produce trustworthy code</li>
+            <li>Review, test, and secure before shipping</li>
+            <li>Deploy with monitoring</li>
+            <li>Bring a repo or an idea</li>
+          </ul>
+          <a class="btn" href="#register" data-track="vibe">Sign up</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="register" aria-labelledby="register-title">
+    <div class="wrap register-grid">
+      <div class="register-copy">
+        <h2 id="register-title">Reserve your free spot</h2>
+        <p>Tell us who you are and which date works. We will email the Zoom link, the prompt cheat sheet, and a booking link.</p>
+        <ul>
+          <li>60-minute live workshop, 75-minute calendar block</li>
+          <li>Every Wed, Thu &amp; Fri, Dec 9, 2026 – Jun 30, 2027</li>
+          <li>No sessions on public holidays (Dec 24, 25, 31 · Jan 1 · Mar 26 · Jun 18)</li>
+          <li>11:15 AM–12:30 PM MT</li>
+          <li>Zoom link sent after registration</li>
+          <li>Recording available if you cannot attend live</li>
+        </ul>
+        <p class="form-note" style="margin-top:20px">Questions? Email <a href="mailto:sgp@summitwealth.vip">sgp@summitwealth.vip</a>.</p>
+      </div>
+
+      <div>
+        <form class="lead" id="lead-form" novalidate>
+          <input type="hidden" name="src" id="src" value="direct">
+          <input type="hidden" name="utm_source" id="utm_source" value="">
+          <input type="hidden" name="utm_medium" id="utm_medium" value="">
+          <input type="hidden" name="utm_campaign" id="utm_campaign" value="">
+          <input type="text" class="hp" name="company" id="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-grid">
+            <div class="field">
+              <label for="firstName">First name <span aria-hidden="true">*</span></label>
+              <input id="firstName" name="firstName" autocomplete="given-name" required maxlength="80" aria-describedby="err-firstName">
+              <p class="err" id="err-firstName" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="err-email">
+              <p class="err" id="err-email" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Mobile phone <span class="opt">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="err-phone">
+              <p class="err" id="err-phone" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="role">I am a <span aria-hidden="true">*</span></label>
+              <select id="role" name="role" required aria-describedby="err-role">
+                <option value="">Choose one</option>
+                <option value="Student">Student</option>
+                <option value="Parent of K-12 student">Parent of K-12 student</option>
+                <option value="Educator">Educator</option>
+                <option value="SMB owner">SMB owner</option>
+                <option value="Developer">Developer</option>
+                <option value="Other">Other</option>
+              </select>
+              <p class="err" id="err-role" aria-live="polite"></p>
+            </div>
+            <div class="field full">
+              <label for="interest">Session interest <span aria-hidden="true">*</span></label>
+              <select id="interest" name="interest" required aria-describedby="err-interest">
+                <option value="Free workshop (60 min)">Free workshop (60 min)</option>
+                <option value="Paid cohort — AI Smart Learner">Paid cohort — AI Smart Learner (Students)</option>
+                <option value="Paid cohort — The AI-Ready Teacher">Paid cohort — The AI-Ready Teacher (K-12)</option>
+                <option value="Paid cohort — AI for Academia">Paid cohort — AI for Academia (Higher-Ed)</option>
+                <option value="Paid cohort — Build Your First Business Agent">Paid cohort — Build Your First Business Agent (SMB)</option>
+                <option value="Paid cohort — Vibe Coding That Ships">Paid cohort — Vibe Coding That Ships</option>
+              </select>
+              <p class="err" id="err-interest" aria-live="polite"></p>
+            </div>
+            <div class="field full">
+              <label for="preferredDate">Preferred date <span aria-hidden="true">*</span></label>
+              <select id="preferredDate" name="preferredDate" required aria-describedby="err-preferredDate">
+                <option value="Any date">Any date</option>
+                <!-- Upcoming dates are generated from STRYKR_CONFIG.schedule. -->
+              </select>
+              <p class="err" id="err-preferredDate" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="checks" style="margin-top:16px">
+            <label class="check"><input type="checkbox" id="adult" name="adult" required aria-describedby="err-adult"><span>I am 18 or older, or I am a parent/guardian submitting for a student under 18. <span aria-hidden="true">*</span></span></label>
+            <p class="err" id="err-adult" aria-live="polite"></p>
+            <label class="check"><input type="checkbox" id="emailOptIn" name="emailOptIn" checked><span>Email me the prompt cheat sheet and workshop updates. You can unsubscribe anytime.</span></label>
+            <label class="check"><input type="checkbox" id="smsOptIn" name="smsOptIn"><span>Text me workshop reminders. Consent is not a condition of registration. Message and data rates may apply. Reply STOP to opt out.</span></label>
+            <label class="check"><input type="checkbox" id="terms" name="terms" required aria-describedby="err-terms"><span>I agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a> and to receive the workshop confirmation email. <span aria-hidden="true">*</span></span></label>
+            <p class="err" id="err-terms" aria-live="polite"></p>
+          </div>
+
+          <div class="submit-row">
+            <button class="btn" type="submit" id="submit-btn">Reserve my free spot</button>
+            <p class="form-note">We never sell your data. See the <a href="privacy.html">Privacy Notice</a>.</p>
+          </div>
+          <div id="form-alert" class="alert err" role="alert" hidden></div>
+        </form>
+
+        <div class="success" id="form-success" role="status" aria-live="polite">
+          <h3>You are on the list.</h3>
+          <p id="success-copy">Check your inbox for the cheat sheet and the Zoom link. If you do not see it, check spam or email <a href="mailto:sgp@summitwealth.vip">sgp@summitwealth.vip</a>.</p>
+          <p><a class="btn" id="success-booking" href="#" target="_blank" rel="noopener">Pick your session time</a></p>
+          <p><a id="success-cheatsheet" href="assets/prompt-cheat-sheet.pdf" target="_blank" rel="noopener">Download the prompt cheat sheet now</a></p>
+          <p class="fine" id="success-demo" hidden>Demo mode: the form endpoint is not connected yet. No data was sent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">Questions, answered</h2>
+        <p>Ask the assistant in the corner for English or Spanish. These are the same answers it uses.</p>
+      </div>
+      <div class="faq">
+        <details open><summary>When is the next session?</summary><p>The free workshop runs every Wednesday, Thursday and Friday from Dec 9, 2026 through Jun 30, 2027, 11:15 AM to 12:30 PM MT (75-minute block). There are no sessions on public holidays: Dec 24, 25 and 31, Jan 1, Mar 26 (Good Friday) and Jun 18. Pick any upcoming date on the registration form.</p></details>
+        <details><summary>How much does it cost?</summary><p>The 60-minute intro workshop is free. The 4-week cohorts are $299 for students, $399 for educators and professors, $799 for vibe coders, and $1,199 for small-business owners, with payment plans available.</p></details>
+        <details><summary>What do I need to attend?</summary><p>A browser or the Zoom app, a stable connection, and a notebook or doc for prompts. No AI experience is required.</p></details>
+        <details><summary>Is there a recording?</summary><p>Yes. Register and we will send the recording after the session if you cannot attend live.</p></details>
+        <details><summary>Can my child attend?</summary><p>Yes, with a parent or guardian. A K-12 signup must be submitted by a parent or guardian, and we do not knowingly collect data directly from anyone under 13.</p></details>
+        <details><summary>What is the refund policy?</summary><p>Full refund up to 7 days before your cohort starts. Email <a href="mailto:sgp@summitwealth.vip">sgp@summitwealth.vip</a> to request one.</p></details>
+        <details><summary>How do I get the Zoom link?</summary><p>It is emailed after you register. You can also book a time through the Cal.com link in the confirmation email.</p></details>
+        <details><summary>Is the workshop in Spanish?</summary><p>The live workshop is taught in English. Our chat assistant answers in English and Spanish, and we will add Spanish sessions if there is demand.</p></details>
+        <details><summary>How is my data used?</summary><p>We use your details to send the cheat sheet, the Zoom link, and workshop updates. We do not sell your data. See the <a href="privacy.html">Privacy Notice</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-inner">
+      <div>
+        <h2 id="contact-title">Talk to a human</h2>
+        <p>Email <a href="mailto:sgp@summitwealth.vip">sgp@summitwealth.vip</a> · Call or text <a href="tel:+14049090073">+1 (404) 909-0073</a> · Based in Lehi, Utah 84048</p>
+      </div>
+      <div class="socials" aria-label="Social links">
+        <a href="#" data-placeholder="linkedin">LinkedIn</a>
+        <a href="#" data-placeholder="instagram">Instagram</a>
+        <a href="#" data-placeholder="facebook">Facebook</a>
+        <a href="#" data-placeholder="youtube">YouTube</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-inner">
+    <div><img class="footer-mark" src="assets/logo-mark-white.png" alt="" width="30" height="24"> <span class="footer-brand">STRYKR AI</span> · Your AI Guru · Lehi, Utah 84048</div>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Notice</a>
+      <a href="#register">Register</a>
+      <a href="mailto:sgp@summitwealth.vip">Contact</a>
+      <span>© 2026 StRyKr Ai Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-launch" id="chat-launch" aria-expanded="false" aria-controls="chat-panel">
+  <span class="dot" aria-hidden="true"></span> Chat with us
+</button>
+
+<section class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+  <header class="chat-head">
+    <div>
+      <strong id="chat-title">STRYKR AI Assistant</strong>
+      <span class="status">Online 24/7 · English / Español</span>
+    </div>
+    <div class="chat-head-actions">
+      <button type="button" id="chat-lang" aria-label="Switch language to Spanish">ES</button>
+      <button type="button" id="chat-close" aria-label="Close chat">Close</button>
+    </div>
+  </header>
+  <div class="chat-log" id="chat-log" aria-live="polite" aria-relevant="additions"></div>
+  <div class="chat-quick" id="chat-quick" aria-label="Quick questions"></div>
+  <form class="chat-form" id="chat-form">
+    <label class="sr-only" for="chat-input">Your message</label>
+    <input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask about dates, pricing, or registration">
+    <button type="submit" id="chat-send" aria-label="Send message">Send</button>
+  </form>
+  <p class="chat-privacy">By chatting you agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>. Do not share passwords or payment details.</p>
+</section>
+
+<script>
+  window.STRYKR_CONFIG = {
+    leadEndpoint: "https://script.google.com/macros/s/AKfycbyJNAjrcKCNlYMnZqmnT7ss2NNYJi0d66PQMW21CA9GGmce3G9lZn4Jm1dhxUFILPve/exec",
+    hubspot: { portalId: "246924266", formGuid: "9bf18716-f601-4c70-8860-0de01e186809" },
+    bookingUrl: "https://cal.com/syd-gera-padala-9991/ai-prompt-engineering-campaign-free-workshop",
+    privacyUrl: "privacy.html",
+    cheatSheetUrl: "assets/prompt-cheat-sheet.pdf",
+    siteUrl: "https://www.strykrai.com/free-intro",
+    contactEmail: "sgp@summitwealth.vip",
+    contactPhone: "+1 (404) 909-0073",
+    physicalAddress: "StRyKr Ai Inc., Lehi, Utah 84048",
+    allowedSources: ["student","k12","professor","smb","vibe","direct","chatbot","qr"],
+    // AI Prompt Engineering Campaign free workshop: every Wed/Thu/Fri, 11:15 AM–12:30 PM MT.
+    schedule: {
+      start: "2026-12-09",
+      end: "2027-06-30",
+      weekdays: [3, 4, 5], // 0 = Sun … 6 = Sat
+      timeZone: "America/Denver",
+      // No sessions on public holidays (incl. Christmas Eve, New Year's Eve, Good Friday).
+      skip: ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01", "2027-03-26", "2027-06-18"]
+    },
+    bot: { endpoint: "" } // Defaults to leadEndpoint when blank.
+  };
+</script>
+<script src="hubspot.js"></script>
+<script src="kb.js"></script>
+<script src="chat.js"></script>
+<script>
+(function(){
+  "use strict";
+  var CFG = window.STRYKR_CONFIG;
+
+  // Build the preferred-date list from the schedule: upcoming dates only, grouped by month.
+  (function buildDates(){
+    var S = CFG.schedule, sel = document.getElementById("preferredDate");
+    if (!S || !sel) return;
+    var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var MONTH = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    var today;
+    try { today = new Intl.DateTimeFormat("en-CA", {timeZone: S.timeZone, year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()); }
+    catch (e) { today = new Date().toISOString().slice(0, 10); }
+    var p = S.start.split("-"), q = S.end.split("-");
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])), end = Date.UTC(+q[0], +q[1] - 1, +q[2]);
+    var group = null, groupKey = "";
+    for (; d.getTime() <= end; d.setUTCDate(d.getUTCDate() + 1)){
+      var iso = d.toISOString().slice(0, 10), wd = d.getUTCDay();
+      if (S.weekdays.indexOf(wd) === -1 || S.skip.indexOf(iso) !== -1 || iso < today) continue;
+      var key = iso.slice(0, 7);
+      if (key !== groupKey){
+        group = document.createElement("optgroup");
+        group.label = MONTH[d.getUTCMonth()] + " " + d.getUTCFullYear();
+        sel.appendChild(group);
+        groupKey = key;
+      }
+      var label = MON[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear();
+      var opt = document.createElement("option");
+      opt.value = label;
+      opt.textContent = DOW[wd] + ", " + label;
+      group.appendChild(opt);
+    }
+  })();
+
+  // Capture tracking source + UTMs from the URL.
+  var params = new URLSearchParams(location.search);
+  var src = (params.get("src") || "direct").toLowerCase();
+  if (CFG.allowedSources.indexOf(src) === -1) src = "direct";
+  document.getElementById("src").value = src;
+  ["utm_source","utm_medium","utm_campaign"].forEach(function(k){
+    var v = params.get(k) || "";
+    document.getElementById(k).value = v.slice(0,120);
+  });
+  // Preselect a track when the CTA carries data-track.
+  var trackMap = {
+    student: "Paid cohort — AI Smart Learner",
+    k12: "Paid cohort — The AI-Ready Teacher",
+    professor: "Paid cohort — AI for Academia",
+    smb: "Paid cohort — Build Your First Business Agent",
+    vibe: "Paid cohort — Vibe Coding That Ships"
+  };
+  document.querySelectorAll("[data-track]").forEach(function(a){
+    a.addEventListener("click", function(){
+      var t = a.getAttribute("data-track");
+      if (trackMap[t]) document.getElementById("interest").value = trackMap[t];
+      document.getElementById("src").value = t;
+    });
+  });
+
+  var form = document.getElementById("lead-form");
+  var alertBox = document.getElementById("form-alert");
+  var submitBtn = document.getElementById("submit-btn");
+  var success = document.getElementById("form-success");
+  var demoParam = params.get("demo");
+  var demo = demoParam === "1" || (demoParam !== "0" && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname));
+  window.STRYKR_DEMO = demo;
+
+  function setErr(id, msg){
+    var input = document.getElementById(id);
+    var box = document.getElementById("err-" + id);
+    if (box) box.textContent = msg || "";
+    if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
+    return !msg;
+  }
+  function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+  function validPhone(v){ return !v || /^[+()\d\s.\-]{7,30}$/.test(v); }
+
+  var attrs = ["firstName","email","phone","role","interest","preferredDate","adult","terms"];
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    alertBox.hidden = true;
+    var ok = true;
+    var first = document.getElementById("firstName").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var phone = document.getElementById("phone").value.trim();
+    ok = setErr("firstName", first ? "" : "Please enter your first name.") && ok;
+    ok = setErr("email", validEmail(email) ? "" : "Please enter a valid email address.") && ok;
+    ok = setErr("phone", validPhone(phone) ? "" : "Please enter a valid phone number or leave it blank.") && ok;
+    ok = setErr("role", document.getElementById("role").value ? "" : "Please choose one.") && ok;
+    ok = setErr("interest", document.getElementById("interest").value ? "" : "Please choose a session.") && ok;
+    ok = setErr("preferredDate", document.getElementById("preferredDate").value ? "" : "Please choose a date.") && ok;
+    ok = setErr("adult", document.getElementById("adult").checked ? "" : "Please confirm you are 18+ or a parent/guardian.") && ok;
+    ok = setErr("terms", document.getElementById("terms").checked ? "" : "Please agree to the Privacy Notice.") && ok;
+    if (!ok){
+      var bad = form.querySelector('[aria-invalid="true"]');
+      if (bad) bad.focus();
+      return;
+    }
+    if (document.getElementById("company").value){ return; } // honeypot
+
+    var payload = {
+      type: "lead",
+      firstName: first,
+      email: email,
+      phone: phone,
+      role: document.getElementById("role").value,
+      interest: document.getElementById("interest").value,
+      preferredDate: document.getElementById("preferredDate").value,
+      src: document.getElementById("src").value,
+      utm_source: document.getElementById("utm_source").value,
+      utm_medium: document.getElementById("utm_medium").value,
+      utm_campaign: document.getElementById("utm_campaign").value,
+      adultConfirmed: document.getElementById("adult").checked,
+      emailOptIn: document.getElementById("emailOptIn").checked,
+      smsOptIn: document.getElementById("smsOptIn").checked,
+      termsAccepted: document.getElementById("terms").checked,
+      pageUrl: location.href,
+      submittedAt: new Date().toISOString()
+    };
+
+    var endpoint = CFG.leadEndpoint;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+
+    function done(mode){
+      form.style.display = "none";
+      success.classList.add("show");
+      var bookingLink = document.getElementById("success-booking");
+      var bookingReady = CFG.bookingUrl && CFG.bookingUrl.indexOf("cal.com/strykrai/free-clinic") === -1;
+      if (bookingReady){
+        bookingLink.href = CFG.bookingUrl;
+        bookingLink.hidden = false;
+        bookingLink.style.display = "";
+      } else {
+        bookingLink.hidden = true;
+        bookingLink.style.display = "none";
+      }
+      document.getElementById("success-cheatsheet").href = CFG.cheatSheetUrl;
+      if (mode === "demo"){
+        document.getElementById("success-demo").hidden = false;
+        document.getElementById("success-copy").textContent = "Demo mode: the form endpoint is not connected yet, so no data was sent. The live form will email the cheat sheet and the Zoom link.";
+      } else {
+        document.getElementById("success-demo").hidden = true;
+        if (mode === "hubspot"){
+          document.getElementById("success-copy").textContent = "You are on the list. Download the cheat sheet below; we will follow up by email.";
+        }
+      }
+      success.scrollIntoView({behavior:"smooth", block:"center"});
+      window.dispatchEvent(new CustomEvent("strykr:lead", {detail:{src:payload.src}}));
+    }
+    function fail(msg){
+      alertBox.hidden = false;
+      alertBox.textContent = msg;
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Reserve my free spot";
+    }
+
+    if (endpoint){
+      fetch(endpoint, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify(payload)
+      }).then(function(){
+        setTimeout(function(){ done("endpoint"); }, 300);
+      }).catch(function(){
+        fail("We could not send that just now. Please try again, or email sgp@summitwealth.vip.");
+      });
+      return;
+    }
+    if (!demo && CFG.hubspot && CFG.hubspot.formGuid){
+      window.STRYKR_HUBSPOT(payload, CFG.hubspot).then(function(){
+        done("hubspot");
+      }).catch(function(err){
+        if (window.console) console.error(err);
+        fail("We could not send that just now. Please try again, or email sgp@summitwealth.vip.");
+      });
+      return;
+    }
+    if (demo){
+      setTimeout(function(){ done("demo"); }, 400);
+      return;
+    }
+    fail("The form is not connected yet. Email sgp@summitwealth.vip and we will register you.");
+  });
+
+  // Clear an error as the user fixes the field.
+  ["firstName","email","phone","role","interest","preferredDate","adult","terms"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", function(){ setErr(id, ""); });
+    el.addEventListener("change", function(){ setErr(id, ""); });
+  });
+
+  // Placeholder social links until real profiles are supplied.
+  document.querySelectorAll("[data-placeholder]").forEach(function(a){
+    a.addEventListener("click", function(ev){
+      ev.preventDefault();
+      a.title = "Add the real social profile before launch.";
+    });
+  });
+})();
+</script>
+</body>
+</html>
+

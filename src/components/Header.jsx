@@ -6,6 +6,8 @@ const NAV_ITEMS = [
   { id: 'education', label: 'AI in Education' },
   { id: 'automations', label: 'AI Automations' },
   { id: 'workforce', label: 'EB-5 & Workforce' },
+  { id: 'campaign', label: 'Free AI Workshop', href: '/free-intro/' },
+  { id: 'connect', label: 'Strykr Connect', href: '/connect' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ]
@@ -39,9 +41,7 @@ export default function Header({ page, onNavigate }) {
 
           {/* Logo */}
           <button onClick={() => go('home')} className="flex items-center gap-3 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#E8B4A0] to-[#C98B75] flex items-center justify-center shadow-lg shadow-[#E8B4A0]/20 group-hover:scale-105 transition-transform">
-              <div className="w-4 h-4 rounded-xs bg-[#050B18]" />
-            </div>
+            <img src="/logo-mark-white.png" alt="StRyKr Ai logo" width="411" height="334" className="h-9 w-auto group-hover:scale-105 transition-transform" />
             <span className="text-xl font-bold tracking-tight text-white flex items-center gap-1.5">
               <span><span className="text-[#E8B4A0]">S</span><span className="font-serif italic font-normal">t</span><span className="text-[#E8B4A0]">R</span><span className="font-serif italic font-normal">y</span><span className="text-[#E8B4A0]">K</span><span className="font-serif italic font-normal">r</span></span> <span className="font-serif italic font-normal text-[#E8B4A0]">Ai</span>
             </span>
@@ -49,19 +49,18 @@ export default function Header({ page, onNavigate }) {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-2">
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => go(item.id)}
-                className={`px-5 py-2.5 text-sm font-medium rounded-full transition-all backdrop-blur-sm ${
-                  page === item.id
-                    ? 'font-semibold text-white bg-[#2FC4B7]/15 border border-[#2FC4B7]/30 shadow-[0_0_20px_rgba(47,196,183,0.15)]'
-                    : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const cls = `px-5 py-2.5 text-sm font-medium rounded-full transition-all backdrop-blur-sm ${
+                page === item.id
+                  ? 'font-semibold text-white bg-[#2FC4B7]/15 border border-[#2FC4B7]/30 shadow-[0_0_20px_rgba(47,196,183,0.15)]'
+                  : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
+              }`
+              return item.href ? (
+                <a key={item.id} href={item.href} className={cls}>{item.label}</a>
+              ) : (
+                <button key={item.id} onClick={() => go(item.id)} className={cls}>{item.label}</button>
+              )
+            })}
           </nav>
 
           {/* Right Action Button */}
@@ -89,17 +88,16 @@ export default function Header({ page, onNavigate }) {
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#0A1426] border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => go(item.id)}
-              className={`block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors ${
-                page === item.id ? 'text-white bg-white/10' : 'text-slate-300 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const cls = `block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors ${
+              page === item.id ? 'text-white bg-white/10' : 'text-slate-300 hover:text-white hover:bg-white/5'
+            }`
+            return item.href ? (
+              <a key={item.id} href={item.href} className={cls}>{item.label}</a>
+            ) : (
+              <button key={item.id} onClick={() => go(item.id)} className={cls}>{item.label}</button>
+            )
+          })}
           <button
             onClick={() => go('contact')}
             className="block w-full text-center mt-4 px-5 py-3 rounded-full text-sm font-semibold btn-rose-glow"

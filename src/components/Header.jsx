@@ -5,10 +5,8 @@ const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'education', label: 'AI in Education' },
   { id: 'automations', label: 'AI Automations' },
-  { id: 'workforce', label: 'EB-5 & Workforce' },
   { id: 'campaign', label: 'AI Prompt Engineering', href: '/free-intro/' },
   { id: 'connect', label: 'Strykr Connect', href: '/connect' },
-  { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ]
 

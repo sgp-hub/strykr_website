@@ -74,7 +74,6 @@ export function Footer({ onNavigate }) {
             <ul className="space-y-2 text-xs font-light text-slate-400">
               <li><button onClick={() => onNavigate('automations')} className="hover:text-white transition-colors">AI Automations</button></li>
               <li><button onClick={() => onNavigate('automations')} className="hover:text-white transition-colors">Custom AI Agents</button></li>
-              <li><button onClick={() => onNavigate('workforce')} className="hover:text-white transition-colors">EB-5 & Workforce</button></li>
             </ul>
           </div>
 
@@ -84,8 +83,6 @@ export function Footer({ onNavigate }) {
               Firm
             </h4>
             <ul className="space-y-2 text-xs font-light text-slate-400">
-              <li><button onClick={() => onNavigate('about')} className="hover:text-white transition-colors">About</button></li>
-              <li><button onClick={() => onNavigate('about')} className="hover:text-white transition-colors">Evidence standard</button></li>
               <li><button onClick={() => onNavigate('contact')} className="hover:text-white transition-colors">Contact</button></li>
             </ul>
           </div>

@@ -21,16 +21,41 @@ export default function Header({ page, onNavigate }) {
 
   return (
     <header className="sticky top-0 z-50 bg-[#050B18]/45 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.06)]">
-      {/* Top Banner */}
-      <div className="bg-gradient-to-r from-[#0A1628] via-[#10223B] to-[#0A1628] py-2 text-center text-xs sm:text-sm font-medium border-b border-white/5 px-4 text-slate-300">
-        Have an expensive workflow, revenue gap, or workforce constraint?{' '}
-        <button
-          onClick={() => go('contact')}
-          className="text-[#E8B4A0] hover:underline inline-flex items-center gap-1 font-semibold transition-colors"
-        >
-          Start with a 30-minute Operational Constraint Review
-          <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+      {/* Top Banner — scrolling messages */}
+      <div className="top-marquee overflow-hidden bg-gradient-to-r from-[#0A1628] via-[#10223B] to-[#0A1628] border-b border-white/5">
+        <div className="top-marquee-track py-2 text-xs sm:text-sm font-medium text-slate-300">
+          {[0, 1].map((dup) => (
+            <span
+              key={dup}
+              className={dup ? 'top-marquee-dup inline-flex items-center' : 'inline-flex items-center'}
+              aria-hidden={dup ? true : undefined}
+            >
+              <span className="px-6">
+                Have an expensive workflow, revenue gap, or workforce constraint?{' '}
+                <button
+                  onClick={() => go('contact')}
+                  tabIndex={dup ? -1 : undefined}
+                  className="text-[#E8B4A0] hover:underline inline-flex items-center gap-1 font-semibold transition-colors"
+                >
+                  Start with a 30-minute Operational Constraint Review
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </span>
+              <span className="text-[#E8B4A0]">•</span>
+              <span className="px-6">
+                <a
+                  href="/free-intro/"
+                  tabIndex={dup ? -1 : undefined}
+                  className="text-[#E8B4A0] hover:underline inline-flex items-center gap-1 font-semibold transition-colors"
+                >
+                  AI Prompt Engineering — free live workshop session, every Wed–Fri. Reserve your spot
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </span>
+              <span className="text-[#E8B4A0]">•</span>
+            </span>
+          ))}
+        </div>
       </div>
 
       {/* Main Navbar */}

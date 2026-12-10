@@ -114,3 +114,33 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #E8B4A0;
 }
+
+/* Top announcement marquee */
+@keyframes topMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.top-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  width: max-content;
+  animation: topMarquee 38s linear infinite;
+  will-change: transform;
+}
+.top-marquee:hover .top-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .top-marquee-track {
+    animation: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
+    width: 100%;
+  }
+  .top-marquee-dup {
+    display: none !important;
+  }
+}

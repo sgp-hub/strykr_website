@@ -179,7 +179,7 @@
     <section class="w-full space-y-2.5 mb-6" aria-label="Connect with us">
       
       <!-- 1. Text Button -> Opens Phone Messaging App -->
-      <a href="sms:+18015550123" class="w-full glass-button group relative overflow-hidden rounded-xl p-3 flex items-center justify-between text-left">
+      <a href="sms:+14049090073" class="w-full glass-button group relative overflow-hidden rounded-xl p-3 flex items-center justify-between text-left">
         <div class="flex items-center space-x-3">
           <div class="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:bg-cyan-500 group-hover:text-white transition-all">
             <i class="fa-solid fa-comment-sms text-base"></i>
@@ -193,7 +193,7 @@
       </a>
 
       <!-- 2. Call Button -> Opens Phone Dialer App -->
-      <a href="tel:+18015550123" class="w-full glass-button group relative overflow-hidden rounded-xl p-3 flex items-center justify-between text-left">
+      <a href="tel:+14049090073" class="w-full glass-button group relative overflow-hidden rounded-xl p-3 flex items-center justify-between text-left">
         <div class="flex items-center space-x-3">
           <div class="w-9 h-9 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition-all">
             <i class="fa-solid fa-phone-volume text-base"></i>
@@ -364,66 +364,96 @@
 
   <!-- Form Handler Script -->
   <script>
-    // Open Dialog Modals
-    document.querySelectorAll("[data-open]").forEach(button => {
-      button.addEventListener("click", () => {
-        const dialog = document.getElementById(button.dataset.open);
+    // Shared StRyKr leads endpoint (Google Apps Script -> Google Sheet + HubSpot + email)
+    var LEADS_ENDPOINT = "https://script.google.com/macros/s/AKfycbyJNAjrcKCNlYMnZqmnT7ss2NNYJi0d66PQMW21CA9GGmce3G9lZn4Jm1dhxUFILPve/exec";
+
+    // Open dialog modals
+    document.querySelectorAll("[data-open]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var dialog = document.getElementById(button.dataset.open);
         if (dialog) dialog.showModal();
       });
     });
 
-    // Close Dialog Modals
-    document.querySelectorAll("[data-close]").forEach(button => {
-      button.addEventListener("click", () => {
-        const dialog = button.closest("dialog");
+    // Close dialog modals
+    document.querySelectorAll("[data-close]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var dialog = button.closest("dialog");
         if (dialog) dialog.close();
       });
     });
 
-    // Get source query param
-    const params = new URLSearchParams(location.search);
-    const source = (params.get("source") || "qr-connect").slice(0, 120);
+    // Source tag from ?source= (defaults for the QR/connect flows)
+    var params = new URLSearchParams(location.search);
+    var source = (params.get("source") || "qr-connect").slice(0, 120);
 
-    // Dynamic AJAX form submissions targeting /api/leads
-    document.querySelectorAll("[data-lead-form]").forEach(form => {
-      form.addEventListener("submit", async event => {
+    // Submit demo / subscribe requests to the shared leads endpoint
+    document.querySelectorAll("[data-lead-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
         event.preventDefault();
 
-        const button = form.querySelector('[type="submit"]');
-        const status = form.querySelector(".status");
-        const data = Object.fromEntries(new FormData(form));
+        var button = form.querySelector('[type="submit"]');
+        var status = form.querySelector(".status");
+        var data = Object.fromEntries(new FormData(form));
 
-        data.newsletterConsent = form.elements.newsletterConsent ? form.elements.newsletterConsent.checked : false;
-        data.source = source;
+        // Honeypot: silently ignore bots
+        if (data.website) { form.reset(); return; }
+
+        var kind = data.type || "lead";
+        var emailOptIn = form.elements.newsletterConsent ? form.elements.newsletterConsent.checked : false;
+
+        // Map to the schema the Apps Script expects (type: "lead")
+        var payload = {
+          type: "lead",
+          firstName: (data.name || "").trim(),
+          email: (data.email || "").trim(),
+          phone: (data.phone || "").trim(),
+          role: kind,
+          interest: data.topic || (kind === "subscribe" ? "AI tips" : ""),
+          preferredDate: "",
+          src: source,
+          utm_source: "",
+          utm_medium: "",
+          utm_campaign: "",
+          adultConfirmed: true,
+          emailOptIn: emailOptIn,
+          smsOptIn: false,
+          termsAccepted: true,
+          pageUrl: location.href,
+          submittedAt: new Date().toISOString(),
+          kind: kind,
+          company: data.company || "",
+          topic: data.topic || "",
+          message: data.message || ""
+        };
+
+        if (!payload.firstName || !payload.email) {
+          status.className = "status text-xs font-medium text-center text-rose-400 mt-2";
+          status.textContent = "Please add your name and email.";
+          return;
+        }
 
         button.disabled = true;
         status.className = "status text-xs font-medium text-center text-cyan-400 mt-2";
-        status.textContent = "Saving…";
+        status.textContent = "Saving...";
 
-        try {
-          const response = await fetch("/api/leads", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data)
-          });
-
-          const result = await response.json();
-
-          if (!response.ok) {
-            throw new Error(result.error || "Unable to save your request.");
-          }
-
+        fetch(LEADS_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).then(function () {
           status.className = "status text-xs font-medium text-center text-emerald-400 mt-2";
-          status.textContent = result.message;
+          status.textContent = kind === "subscribe"
+            ? "You're subscribed. Watch your inbox for AI tips."
+            : "Thank you! We received your demo request and will contact you shortly.";
           form.reset();
-        } catch (error) {
-          // If no backend endpoint exists, provide a friendly confirmation fallback
-          status.className = "status text-xs font-medium text-center text-emerald-400 mt-2";
-          status.textContent = "Thank you! Your request has been recorded.";
-          form.reset();
-        } finally {
+        }).catch(function () {
+          status.className = "status text-xs font-medium text-center text-rose-400 mt-2";
+          status.textContent = "We couldn't send that just now. Please try again or email sgp@summitwealth.vip.";
+        }).then(function () {
           button.disabled = false;
-        }
+        });
       });
     });
   </script>

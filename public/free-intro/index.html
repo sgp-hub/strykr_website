@@ -225,11 +225,12 @@
 
   @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="/site-chrome.css">
 </head>
-<body id="top">
+<body id="top" data-sc-page="campaign">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="site-header" data-sc-old>
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="STRYKR AI home">
       <img class="brand-eagle" src="assets/logo-mark-white.png" alt="" width="56" height="44">
@@ -507,7 +508,7 @@
   </section>
 </main>
 
-<footer class="site">
+<footer class="site" data-sc-old>
   <div class="wrap footer-inner">
     <div><img class="footer-mark" src="assets/logo-mark-white.png" alt="" width="30" height="24"> <span class="footer-brand">STRYKR AI</span> · Your AI Guru · Lehi, Utah 84048</div>
     <div class="footer-links">
@@ -779,6 +780,7 @@
   });
 })();
 </script>
+<script src="/site-chrome.js" defer></script>
 </body>
 </html>
 

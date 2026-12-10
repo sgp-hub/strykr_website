@@ -34,6 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/site-chrome.css">
   
   <style>
     body {
@@ -94,7 +95,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center relative overflow-x-hidden selection:bg-cyan-500 selection:text-white">
+<body class="min-h-screen flex flex-col items-center relative overflow-x-hidden selection:bg-cyan-500 selection:text-white" data-sc-page="connect">
 
   <!-- Glow Background Accents -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
@@ -105,7 +106,7 @@
   </div>
 
   <!-- ===== Site top chrome (consistent with main site) ===== -->
-  <div class="relative z-20 w-full">
+  <div class="relative z-20 w-full" data-sc-old>
     <div class="top-marquee overflow-hidden bg-gradient-to-r from-[#0A1628] via-[#10223B] to-[#0A1628] border-b border-white/10">
       <div class="top-marquee-track py-2 text-xs sm:text-sm font-medium text-slate-300">
         <span class="inline-flex items-center">
@@ -308,7 +309,7 @@
   </main>
 
   <!-- ===== Site footer (consistent with main site) ===== -->
-  <footer class="relative z-20 w-full border-t border-white/10 bg-[#050B18]/80 backdrop-blur mt-4">
+  <footer data-sc-old class="relative z-20 w-full border-t border-white/10 bg-[#050B18]/80 backdrop-blur mt-4">
     <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <div class="flex items-center gap-2 text-slate-300">
         <img src="/logo-mark-white.png" alt="StRyKr AI" class="h-5 w-5 rounded" />
@@ -496,6 +497,7 @@
       });
     });
   </script>
+<script src="/site-chrome.js" defer></script>
 </body>
 </html>
 

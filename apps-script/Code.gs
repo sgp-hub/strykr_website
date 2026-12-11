@@ -18,7 +18,7 @@
  * properties). Nothing secret is stored in this file. See SETUP.md.
  */
 
-var VERSION = '2026-12-11b-zoom-location';
+var VERSION = '2026-12-11c-hubspot';
 
 var CFG = {
   SPREADSHEET_NAME: 'Strykr AI - AI Prompt Engineering Campaign - Registrations',
@@ -31,7 +31,11 @@ var CFG = {
   CHEAT_SHEET_URL: 'https://www.strykrai.com/free-intro/assets/prompt-cheat-sheet.pdf',
   SESSION_START: '111500', // 11:15 AM MT
   SESSION_END: '123000',   // 12:30 PM MT (75-minute block)
-  MAX_EVENT_ROWS: 20000
+  MAX_EVENT_ROWS: 20000,
+  // Public HubSpot form (same IDs the website already contains). Override with the
+  // HUBSPOT_PORTAL / HUBSPOT_FORM script properties if the form ever changes.
+  HUBSPOT_PORTAL: '246924266',
+  HUBSPOT_FORM: '9bf18716-f601-4c70-8860-0de01e186809'
 };
 
 var REG_HEADERS = [
@@ -40,7 +44,7 @@ var REG_HEADERS = [
   'UTM medium', 'UTM campaign', 'Channel', 'Phone given (SMS notice shown)',
   'Marketing email opt-in', 'Payment status', 'Confirmation email',
   'Owner email', 'Owner SMS', 'Registrant SMS', 'Visitor time zone',
-  'Page URL', 'Company', 'Topic', 'Message', 'Notes'
+  'Page URL', 'Company', 'Topic', 'Message', 'Notes', 'HubSpot'
 ];
 var COL = {};
 REG_HEADERS.forEach(function (h, i) { COL[h] = i + 1; });
@@ -102,6 +106,7 @@ function handle_(p) {
   sh.getRange(rowNo, COL['Owner email']).setValue(status.ownerEmail);
   sh.getRange(rowNo, COL['Owner SMS']).setValue(status.ownerSms);
   sh.getRange(rowNo, COL['Registrant SMS']).setValue(status.registrantSms);
+  sh.getRange(rowNo, COL['HubSpot']).setValue(status.hubspot);
 
   // zoomUrl lets the success screen build a calendar link with the Zoom link as its Location.
   return { ok: true, id: id, duplicate: false, emailStatus: status.registrantEmail, zoomUrl: d.kind ? '' : prop_('ZOOM_URL') };
@@ -193,6 +198,7 @@ function buildRow_(d, id) {
   put('Owner email', 'pending');
   put('Owner SMS', 'pending');
   put('Registrant SMS', 'pending');
+  put('HubSpot', 'pending');
   put('Visitor time zone', d.tz);
   put('Page URL', d.pageUrl);
   put('Company', d.company);
@@ -207,8 +213,20 @@ function props_() { return PropertiesService.getScriptProperties(); }
 function prop_(k) { return props_().getProperty(k) || ''; }
 
 function notify_(d, id) {
-  var out = { registrantEmail: '', ownerEmail: '', ownerSms: '', registrantSms: '' };
+  var out = { registrantEmail: '', ownerEmail: '', ownerSms: '', registrantSms: '', hubspot: '' };
   var isConnect = !!d.kind;
+
+  // HubSpot contact (workshop, cohort and Connect leads). Never blocks the registration.
+  if (d.src === 'selftest') {
+    out.hubspot = 'skipped (selftest)';
+  } else {
+    try {
+      out.hubspot = pushHubspot_(d);
+    } catch (err) {
+      out.hubspot = 'FAILED: ' + String(err.message || err).slice(0, 120);
+      logError_('hubspot ' + id, err);
+    }
+  }
 
   // Registrant confirmation (workshop + cohort leads; Connect "demo"/"subscribe" get an owner alert only).
   if (isConnect) {
@@ -268,6 +286,44 @@ function notify_(d, id) {
     }
   }
   return out;
+}
+
+/* --------------------------------- HubSpot --------------------------------- */
+
+/**
+ * Submits the lead to the existing HubSpot form (public Forms API, no token needed).
+ * Field names match public/free-intro/hubspot.js, which the old flow used. The form
+ * has a single first-name field, so the full name goes there.
+ */
+function pushHubspot_(d) {
+  var portal = prop_('HUBSPOT_PORTAL') || CFG.HUBSPOT_PORTAL;
+  var form = prop_('HUBSPOT_FORM') || CFG.HUBSPOT_FORM;
+  if (!portal || !form) return 'skipped (not configured)';
+  var interest = d.kind ? 'Connect - ' + d.kind + (d.topic ? ' (' + d.topic + ')' : '') : d.interest;
+  var fields = [
+    ['firstname', d.fullName], ['email', d.email], ['phone', d.phone],
+    ['strykr_role', d.role], ['strykr_interest', interest],
+    ['strykr_preferred_date', d.dateISO || d.dateLabel], ['strykr_src', d.src],
+    ['strykr_utm_source', d.utmSource], ['strykr_utm_medium', d.utmMedium],
+    ['strykr_utm_campaign', d.utmCampaign], ['strykr_channel', d.channel || 'web'],
+    ['strykr_sms_opt_in', d.smsNoticeShown ? 'true' : 'false']
+  ].filter(function (f) { return f[1] !== '' && f[1] != null; })
+   .map(function (f) { return { name: f[0], value: String(f[1]) }; });
+  var res = UrlFetchApp.fetch('https://api.hsforms.com/submissions/v3/integration/submit/' +
+      encodeURIComponent(portal) + '/' + encodeURIComponent(form), {
+    method: 'post',
+    contentType: 'application/json',
+    muteHttpExceptions: true,
+    payload: JSON.stringify({
+      submittedAt: Date.now(),
+      fields: fields,
+      context: { pageUri: d.pageUrl || CFG.SITE, pageName: 'AI Prompt Engineering Campaign' },
+      legalConsentOptions: { consent: { consentToProcess: true, text: 'I agree to allow STRYKR AI to store and process my personal data.' } }
+    })
+  });
+  var code = res.getResponseCode();
+  if (code < 200 || code >= 300) throw new Error('HubSpot HTTP ' + code + ': ' + String(res.getContentText()).slice(0, 160));
+  return 'ok';
 }
 
 function ownerEmail_() {

@@ -207,7 +207,6 @@
   .success dl{margin:14px 0;display:grid;gap:4px}
   .success dt{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .success dd{margin:0 0 8px;color:var(--navy);font-weight:700}
-  .socials[hidden]{display:none}
 
   /* Contact */
   .contact{background:var(--navy);color:#fff}
@@ -215,9 +214,6 @@
   .contact h2{font-family:var(--serif);font-weight:400;font-size:34px;margin:0 0 6px}
   .contact p{margin:0;color:#C9D3DF;font-size:15px}
   .contact a{color:var(--peach)}
-  .socials{display:flex;gap:10px;flex-wrap:wrap}
-  .socials a{border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 12px;border-radius:999px;font-size:13px}
-  .socials a:hover{background:rgba(255,255,255,.1);text-decoration:none}
 
   /* FAQ */
   .faq{display:grid;gap:12px;max-width:860px}
@@ -551,7 +547,6 @@
         <h2 id="contact-title">Talk to a human</h2>
         <p>Email <a href="mailto:sgp@summitwealth.vip">sgp@summitwealth.vip</a> · Call or text <a href="tel:+14049090073">+1 (404) 909-0073</a> · Based in Lehi, Utah 84048</p>
       </div>
-      <div class="socials" id="socials" aria-label="Social links" hidden></div>
     </div>
   </section>
 </main>
@@ -615,8 +610,6 @@
       "Paid cohort — Build Your First Business Agent": "",
       "Paid cohort — Vibe Coding That Ships": ""
     },
-    // Add real profile URLs (https://...) to show the icon; empty ones stay hidden.
-    social: { linkedin: "", instagram: "", facebook: "", youtube: "" },
     // AI Prompt Engineering Campaign free workshop: every Wed/Thu/Fri, 11:15 AM–12:30 PM MT.
     schedule: {
       start: "2026-12-09",
@@ -996,20 +989,6 @@
     el.addEventListener("input", function(){ setErr(id, ""); });
     el.addEventListener("change", function(){ setErr(id, ""); });
   });
-
-  /* ---------- social links: only real profiles are shown ---------- */
-  (function socials(){
-    var box = document.getElementById("socials"), s = CFG.social || {}, n = 0;
-    if (!box) return;
-    [["linkedin","LinkedIn"],["instagram","Instagram"],["facebook","Facebook"],["youtube","YouTube"]].forEach(function(p){
-      if (/^https:\/\//.test(s[p[0]] || "")){
-        var a = document.createElement("a");
-        a.href = s[p[0]]; a.textContent = p[1]; a.target = "_blank"; a.rel = "noopener";
-        box.appendChild(a); n++;
-      }
-    });
-    box.hidden = n === 0;
-  })();
 
   /* ---------- init ---------- */
   if (sessions.length){

@@ -4,7 +4,7 @@ const src = fs.readFileSync(path.join(__dirname, '..', 'Code.gs'), 'utf8');
 
 function make(props, opts) {
   opts = opts || {};
-  const sheets = {}, mails = [], fetches = [], props_ = Object.assign({}, props);
+  const sheets = {}, mails = [], fetches = [], hsFetches = [], props_ = Object.assign({}, props);
   function Sheet(name) {
     const s = { name, rows: [[]], frozen: 0,
       getName: () => s.name, setName: n => { s.name = n; sheets[n] = s; },
@@ -33,7 +33,7 @@ function make(props, opts) {
     Session: { getEffectiveUser: () => ({ getEmail: () => 'owner@example.test' }) },
     SpreadsheetApp: { create: () => { Sheet('Sheet1'); return ss; }, openById: () => ss },
     MailApp: { sendEmail: m => { if (opts.mailFail && m.to === opts.mailFail) throw new Error('quota'); mails.push(m); } },
-    UrlFetchApp: { fetch: (u, o) => { fetches.push({ u, o }); return { getResponseCode: () => opts.twilioCode || 201, getContentText: () => 'x' }; } },
+    UrlFetchApp: { fetch: (u, o) => { const hs = /hsforms\.com/.test(u); (hs ? hsFetches : fetches).push({ u, o }); return { getResponseCode: () => hs ? (opts.hubspotCode || 200) : (opts.twilioCode || 201), getContentText: () => 'x' }; } },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: t => ({ text: t, setMimeType() { return this; } }) },
     Utilities: {
       formatDate: (d, tz, f) => { const iso = d.toISOString(); return f === 'yyyy-MM-dd' ? (opts.today || iso.slice(0, 10)) : f === 'yyMMdd' ? iso.slice(2, 10).replace(/-/g, '') : iso.slice(0, 19).replace('T', ' '); },
@@ -41,7 +41,7 @@ function make(props, opts) {
     }
   };
   vm.createContext(ctx); vm.runInContext(src, ctx);
-  return { ctx, sheets, mails, fetches, props: props_,
+  return { ctx, sheets, mails, fetches, hsFetches, props: props_,
     post: obj => JSON.parse(ctx.doPost({ postData: { contents: typeof obj === 'string' ? obj : JSON.stringify(obj) } }).text) };
 }
 
@@ -164,6 +164,47 @@ ok('bot_event goes to Chat events tab', () => {
   const t = make({});
   assert.strictEqual(t.post({ type: 'bot_event', event: 'intent', intent: 'jobs', sessionId: 's1', lang: 'en' }).ok, true);
   assert.strictEqual(t.sheets['Chat events'].rows[1][2], 'intent');
+});
+
+
+ok('HubSpot: lead is pushed to the public form with the full name, sheet shows ok', () => {
+  const t = make({}); t.props.SHEET_ID = 'SS1'; t.ctx.setup();
+  const r = t.post(lead({ fullName: 'Ada Lovelace', phone: '+1 404 909 0073', smsNoticeShown: true, utm_campaign: 'c1' }));
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(t.hsFetches.length, 1);
+  assert.match(t.hsFetches[0].u, /submissions\/v3\/integration\/submit\/246924266\/9bf18716-f601-4c70-8860-0de01e186809$/);
+  const body = JSON.parse(t.hsFetches[0].o.payload);
+  const f = {}; body.fields.forEach(x => f[x.name] = x.value);
+  assert.strictEqual(f.firstname, 'Ada Lovelace'); assert.strictEqual(f.email, 'ada@example.com');
+  assert.strictEqual(f.strykr_interest, 'Free workshop (60 min)'); assert.strictEqual(f.strykr_utm_campaign, 'c1');
+  assert.strictEqual(f.strykr_sms_opt_in, 'true'); assert.ok(!('company' in f));
+  assert.strictEqual(body.legalConsentOptions.consent.consentToProcess, true);
+  const reg = t.sheets['Registrations']; const hdr = reg.rows[0]; const row = reg.rows[1];
+  assert.strictEqual(row[hdr.indexOf('HubSpot')], 'ok');
+});
+
+ok('HubSpot failure: registration still saved and emailed, status FAILED, error logged', () => {
+  const t = make({}, { hubspotCode: 400 }); t.props.SHEET_ID = 'SS1'; t.ctx.setup();
+  const r = t.post(lead());
+  assert.strictEqual(r.ok, true);
+  const reg = t.sheets['Registrations']; const hdr = reg.rows[0]; const row = reg.rows[1];
+  assert.match(row[hdr.indexOf('HubSpot')], /^FAILED: HubSpot HTTP 400/);
+  assert.match(row[hdr.indexOf('Confirmation email')], /^sent/);
+  assert.ok(t.sheets['Errors'].rows.some(x => /hubspot/.test(String(x[1]))));
+});
+
+ok('HubSpot: connect leads are pushed too, selftest is not', () => {
+  const t = make({}); t.props.SHEET_ID = 'SS1'; t.ctx.setup();
+  t.post(lead({ kind: 'demo', topic: 'Automations', email: 'c@example.com', preferredDateISO: '' }));
+  const body = JSON.parse(t.hsFetches[0].o.payload); const f = {}; body.fields.forEach(x => f[x.name] = x.value);
+  assert.strictEqual(f.strykr_interest, 'Connect - demo (Automations)');
+  const before = t.hsFetches.length; t.ctx.selfTest();
+  assert.strictEqual(t.hsFetches.length, before);
+});
+
+ok('HubSpot property overrides are honoured', () => {
+  const t = make({ HUBSPOT_PORTAL: '111', HUBSPOT_FORM: 'abc' }); t.props.SHEET_ID = 'SS1'; t.ctx.setup();
+  t.post(lead()); assert.match(t.hsFetches[0].u, /\/111\/abc$/);
 });
 
 console.log('\n' + n + ' checks passed');

@@ -76,18 +76,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "strykr-website.vercel.app"
-        }
-      ],
-      "destination": "https://www.strykrai.com/:path*",
-      "permanent": false
-    }
   ]
 }

@@ -89,7 +89,7 @@ function handle_(p) {
   var sh = sheet_(CFG.TAB_REG);
 
   var dup = findDuplicate_(sh, d);
-  if (dup) return { ok: true, duplicate: true, id: dup };
+  if (dup) return { ok: true, duplicate: true, id: dup, zoomUrl: d.kind ? '' : prop_('ZOOM_URL') };
 
   var id = 'R' + Utilities.formatDate(new Date(), CFG.TZ, 'yyMMdd') + '-' +
            Utilities.getUuid().slice(0, 6).toUpperCase();
@@ -103,7 +103,8 @@ function handle_(p) {
   sh.getRange(rowNo, COL['Owner SMS']).setValue(status.ownerSms);
   sh.getRange(rowNo, COL['Registrant SMS']).setValue(status.registrantSms);
 
-  return { ok: true, id: id, duplicate: false, emailStatus: status.registrantEmail };
+  // zoomUrl lets the success screen build a calendar link with the Zoom link as its Location.
+  return { ok: true, id: id, duplicate: false, emailStatus: status.registrantEmail, zoomUrl: d.kind ? '' : prop_('ZOOM_URL') };
 }
 
 function clean_(p) {
@@ -384,7 +385,7 @@ function calendarUrl_(iso, zoom) {
     '&dates=' + day + 'T' + CFG.SESSION_START + '/' + day + 'T' + CFG.SESSION_END +
     '&ctz=' + encodeURIComponent(CFG.TZ) +
     '&details=' + encodeURIComponent(zoom ? 'Zoom: ' + zoom : 'Zoom link will be emailed by Strykr AI.') +
-    '&location=' + encodeURIComponent('Zoom');
+    '&location=' + encodeURIComponent(zoom || 'Zoom');
 }
 
 function prettyDate_(iso) {

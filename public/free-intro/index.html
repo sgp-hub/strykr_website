@@ -847,10 +847,13 @@
     return (typeof l === "string" && /^https:\/\/buy\.stripe\.com\//.test(l)) ? l : "";
   }
 
-  function googleCalUrl(iso){
+  function googleCalUrl(iso, zoom){
     var day = iso.replace(/-/g, "");
+    var z = (typeof zoom === "string" && /^https:\/\/[\w.-]*zoom\.us\//.test(zoom)) ? zoom : "";
     return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Strykr AI - Free AI Prompt Engineering workshop") +
-      "&dates=" + day + "T111500/" + day + "T123000&ctz=" + encodeURIComponent(S.timeZone) + "&location=Zoom";
+      "&dates=" + day + "T111500/" + day + "T123000&ctz=" + encodeURIComponent(S.timeZone) +
+      "&details=" + encodeURIComponent(z ? "Zoom: " + z : "Zoom link is in your confirmation email.") +
+      "&location=" + encodeURIComponent(z || "Zoom");
   }
 
   form.addEventListener("submit", function(ev){
@@ -928,7 +931,7 @@
       when.textContent = labelOf(selectedISO) + ", 11:15 AM–12:30 PM MT" + (lt ? " (" + lt.replace("Your time: ", "") + ")" : "");
 
       var cal = document.getElementById("success-cal");
-      cal.href = googleCalUrl(selectedISO);
+      cal.href = googleCalUrl(selectedISO, result && result.zoomUrl);
 
       var payBox = document.getElementById("success-pay");
       var payBtn = document.getElementById("success-pay-btn");

@@ -81,6 +81,11 @@ ok('valid free registration: row saved, confirmation FROM "Strykr AI", owner ema
   assert.strictEqual(conf.name, 'Strykr AI');
   assert.match(conf.body, /zoom\.us\/j\/123/); assert.match(conf.body, /prompt-cheat-sheet\.pdf/);
   assert.match(conf.body, /calendar\.google\.com.*20261216T111500\/20261216T123000/);
+  // The Zoom link must be the calendar event's Location (and in its details), and returned to the success screen.
+  const calLink = conf.body.match(/https:\/\/calendar\.google\.com\S+/)[0];
+  assert.strictEqual(new URL(calLink).searchParams.get('location'), 'https://zoom.us/j/123');
+  assert.match(new URL(calLink).searchParams.get('details'), /zoom\.us\/j\/123/);
+  assert.strictEqual(r.zoomUrl, 'https://zoom.us/j/123');
   assert.match(conf.subject, /Wed, Dec 16, 2026/);
   const own = t.mails.find(m => m.to === 'boss@example.test');
   assert.match(own.subject, /New registration: Ada Lovelace/);

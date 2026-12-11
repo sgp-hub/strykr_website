@@ -9,7 +9,16 @@
 <meta property="og:title" content="AI Prompt Engineering Campaign — Free Workshop | STRYKR AI">
 <meta property="og:description" content="Free live workshop on Zoom, every Wed–Fri through June 2027. Register and get the prompt cheat sheet.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="StRyKr Ai">
 <meta property="og:url" content="https://www.strykrai.com/free-intro">
+<meta property="og:image" content="https://www.strykrai.com/og/free-intro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free live AI Prompt Engineering workshop from StRyKr Ai. Every Wednesday to Friday, 11:15 AM MT, on Zoom.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Prompt Engineering Campaign — Free Live Workshop | STRYKR AI">
+<meta name="twitter:description" content="Free live workshop on Zoom, every Wed–Fri through June 2027. Register and get the prompt cheat sheet.">
+<meta name="twitter:image" content="https://www.strykrai.com/og/free-intro.png">
 <meta name="theme-color" content="#050B18">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,6 +175,40 @@
   @media (max-width:900px){.register-grid{grid-template-columns:1fr;gap:30px}}
   @media (max-width:560px){.form-grid{grid-template-columns:1fr}}
 
+  /* Cheat-sheet badge, date picker, notices */
+  .badge{display:inline-flex;align-items:center;gap:9px;background:#E8F2F7;border:1px solid #AFD8E9;color:#0E4C66;font-weight:700;font-size:13.5px;line-height:1.3;border-radius:999px;padding:8px 15px;margin:0 0 20px}
+  .badge svg{flex:0 0 auto}
+  .date-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:inherit;font-size:14px;font-weight:700;color:var(--blue-dark);background:#fff;border:1.5px solid #C9D2DC;border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
+  .chip:hover{background:#EEF3F7}
+  .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .link-btn{background:none;border:0;color:var(--blue);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer;padding:8px 0 0;align-self:flex-start}
+  .date-selected{font-size:13px;color:var(--muted);margin:4px 0 0;min-height:1em}
+  .cal{border:1.5px solid #C9D2DC;border-radius:12px;padding:12px;margin-top:6px;background:#fff}
+  .cal[hidden]{display:none}
+  .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--navy)}
+  .cal-nav{font:inherit;font-size:20px;line-height:1;border:1px solid #C9D2DC;background:#fff;border-radius:8px;width:38px;height:38px;cursor:pointer;color:var(--navy)}
+  .cal-nav:disabled{color:#B8C1CB;background:#F2F4F6;cursor:not-allowed}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .cal-dow{font-size:11px;font-weight:700;color:var(--muted);padding:4px 0}
+  .cal-day{font:inherit;font-size:14px;min-height:38px;border-radius:8px;border:1px solid transparent;background:#fff;color:var(--navy);cursor:pointer}
+  .cal-day:hover:not(:disabled){background:#EEF3F7;border-color:#C9D2DC}
+  .cal-day[aria-pressed="true"]{background:var(--blue);color:#fff}
+  .cal-day:disabled{color:#B8C1CB;background:#F2F4F6;cursor:not-allowed}
+  .cal-legend{font-size:12px;color:var(--muted);margin:10px 0 0}
+  .local-time{display:block;font-size:12.5px;color:var(--blue-dark);margin-top:3px;font-weight:700}
+  .local-time[hidden]{display:none}
+  .sms-note{font-size:12px;color:var(--muted);margin:2px 0 0;line-height:1.4}
+  .sms-note[hidden]{display:none}
+  .fine-print{font-size:12px;color:var(--muted);margin:14px 0 0;line-height:1.45}
+  .pay-box{background:#fff;border:1.5px solid var(--blue);border-radius:12px;padding:16px;margin:16px 0 0}
+  .pay-box[hidden]{display:none}
+  .pay-box p{margin:0 0 10px}
+  .success dl{margin:14px 0;display:grid;gap:4px}
+  .success dt{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .success dd{margin:0 0 8px;color:var(--navy);font-weight:700}
+  .socials[hidden]{display:none}
+
   /* Contact */
   .contact{background:var(--navy);color:#fff}
   .contact-inner{display:flex;justify-content:space-between;gap:30px;align-items:center;padding:44px 0;flex-wrap:wrap}
@@ -259,7 +302,7 @@
         </div>
         <ul class="hero-facts">
           <li><b>Every Wed–Fri</b><span>Dec 9, 2026 – Jun 30, 2027</span></li>
-          <li><b>11:15 AM–12:30 PM MT</b><span>75 minutes each</span></li>
+          <li><b>11:15 AM–12:30 PM MT</b><span>75 minutes each</span><span class="local-time js-local-time" hidden></span></li>
           <li><b>Live on Zoom</b><span>Link sent after you register</span></li>
         </ul>
       </div>
@@ -371,12 +414,12 @@
     <div class="wrap register-grid">
       <div class="register-copy">
         <h2 id="register-title">Reserve your free spot</h2>
-        <p>Tell us who you are and which date works. We will email the Zoom link, the prompt cheat sheet, and a booking link.</p>
+        <p>Tell us who you are and which date works. We will email your confirmation, the Zoom link, and the prompt cheat sheet.</p>
         <ul>
           <li>60-minute live workshop, 75-minute calendar block</li>
           <li>Every Wed, Thu &amp; Fri, Dec 9, 2026 – Jun 30, 2027</li>
           <li>No sessions on public holidays (Dec 24, 25, 31 · Jan 1 · Mar 26 · Jun 18)</li>
-          <li>11:15 AM–12:30 PM MT</li>
+          <li>11:15 AM–12:30 PM MT <span class="local-time js-local-time" hidden></span></li>
           <li>Zoom link sent after registration</li>
           <li>Recording available if you cannot attend live</li>
         </ul>
@@ -390,11 +433,12 @@
           <input type="hidden" name="utm_medium" id="utm_medium" value="">
           <input type="hidden" name="utm_campaign" id="utm_campaign" value="">
           <input type="text" class="hp" name="company" id="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Your free prompt cheat sheet is emailed to you when you sign up</span></p>
           <div class="form-grid">
             <div class="field">
-              <label for="firstName">First name <span aria-hidden="true">*</span></label>
-              <input id="firstName" name="firstName" autocomplete="given-name" required maxlength="80" aria-describedby="err-firstName">
-              <p class="err" id="err-firstName" aria-live="polite"></p>
+              <label for="fullName">Full name <span aria-hidden="true">*</span></label>
+              <input id="fullName" name="fullName" autocomplete="name" required maxlength="120" aria-describedby="err-fullName">
+              <p class="err" id="err-fullName" aria-live="polite"></p>
             </div>
             <div class="field">
               <label for="email">Email <span aria-hidden="true">*</span></label>
@@ -405,6 +449,7 @@
               <label for="phone">Mobile phone <span class="opt">(optional)</span></label>
               <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="err-phone">
               <p class="err" id="err-phone" aria-live="polite"></p>
+              <p class="sms-note" id="sms-note" hidden>By adding your number you agree to receive text messages about this workshop. Message and data rates may apply. Reply STOP to opt out.</p>
             </div>
             <div class="field">
               <label for="role">I am a <span aria-hidden="true">*</span></label>
@@ -432,21 +477,18 @@
               <p class="err" id="err-interest" aria-live="polite"></p>
             </div>
             <div class="field full">
-              <label for="preferredDate">Preferred date <span aria-hidden="true">*</span></label>
-              <select id="preferredDate" name="preferredDate" required aria-describedby="err-preferredDate">
-                <option value="Any date">Any date</option>
-                <!-- Upcoming dates are generated from STRYKR_CONFIG.schedule. -->
-              </select>
+              <label id="date-label" for="preferredDate">Preferred date <span aria-hidden="true">*</span></label>
+              <input type="hidden" id="preferredDate" name="preferredDate" aria-describedby="err-preferredDate">
+              <div class="date-chips" id="date-chips" role="group" aria-labelledby="date-label"></div>
+              <button type="button" class="link-btn" id="cal-toggle" aria-expanded="false" aria-controls="cal">See all dates</button>
+              <div class="cal" id="cal" hidden></div>
+              <p class="date-selected" id="date-selected" aria-live="polite"></p>
               <p class="err" id="err-preferredDate" aria-live="polite"></p>
             </div>
           </div>
 
           <div class="checks" style="margin-top:16px">
-            <label class="check"><input type="checkbox" id="adult" name="adult" required aria-describedby="err-adult"><span>I am 18 or older, or I am a parent/guardian submitting for a student under 18. <span aria-hidden="true">*</span></span></label>
-            <p class="err" id="err-adult" aria-live="polite"></p>
-            <label class="check"><input type="checkbox" id="emailOptIn" name="emailOptIn" checked><span>Email me the prompt cheat sheet and workshop updates. You can unsubscribe anytime.</span></label>
-            <label class="check"><input type="checkbox" id="smsOptIn" name="smsOptIn"><span>Text me workshop reminders. Consent is not a condition of registration. Message and data rates may apply. Reply STOP to opt out.</span></label>
-            <label class="check"><input type="checkbox" id="terms" name="terms" required aria-describedby="err-terms"><span>I agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a> and to receive the workshop confirmation email. <span aria-hidden="true">*</span></span></label>
+            <label class="check"><input type="checkbox" id="terms" name="terms" required aria-describedby="err-terms"><span>I agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>. <span aria-hidden="true">*</span></span></label>
             <p class="err" id="err-terms" aria-live="polite"></p>
           </div>
 
@@ -454,15 +496,25 @@
             <button class="btn" type="submit" id="submit-btn">Reserve my free spot</button>
             <p class="form-note">We never sell your data. See the <a href="privacy.html">Privacy Notice</a>.</p>
           </div>
+          <p class="fine-print">By registering you confirm you are 18 or older, or a parent/guardian registering a student. You will get one confirmation email with the cheat sheet and Zoom link. We will not add you to a newsletter unless you ask.</p>
           <div id="form-alert" class="alert err" role="alert" hidden></div>
         </form>
 
         <div class="success" id="form-success" role="status" aria-live="polite">
-          <h3>You are on the list.</h3>
-          <p id="success-copy">Check your inbox for the cheat sheet and the Zoom link. If you do not see it, check spam or email <a href="mailto:sgp@summitwealth.vip">sgp@summitwealth.vip</a>.</p>
-          <p><a class="btn" id="success-booking" href="#" target="_blank" rel="noopener">Pick your session time</a></p>
-          <p><a id="success-cheatsheet" href="assets/prompt-cheat-sheet.pdf" target="_blank" rel="noopener">Download the prompt cheat sheet now</a></p>
-          <p class="fine" id="success-demo" hidden>Demo mode: the form endpoint is not connected yet. No data was sent.</p>
+          <h3 id="success-title">You are registered.</h3>
+          <p id="success-copy"></p>
+          <dl>
+            <dt>Your session</dt>
+            <dd id="success-when"></dd>
+          </dl>
+          <div class="pay-box" id="success-pay" hidden>
+            <p id="success-pay-copy"></p>
+            <a class="btn" id="success-pay-btn" href="#" hidden>Continue to secure payment</a>
+          </div>
+          <p style="margin-top:16px"><a class="btn" id="success-cheatsheet" href="assets/prompt-cheat-sheet.pdf" target="_blank" rel="noopener">Download the prompt cheat sheet now</a></p>
+          <p><a id="success-cal" href="#" target="_blank" rel="noopener">Add this session to your Google Calendar</a></p>
+          <p class="fine" id="success-sms" hidden>You added a phone number, so you may receive text messages about this workshop. Message and data rates may apply. Reply STOP to opt out.</p>
+          <p class="fine" id="success-demo" hidden>Demo mode: nothing was sent.</p>
         </div>
       </div>
     </div>
@@ -481,12 +533,13 @@
         <details><summary>Is there a recording?</summary><p>Yes. Register and we will send the recording after the session if you cannot attend live.</p></details>
         <details><summary>Can my child attend?</summary><p>Yes, with a parent or guardian. A K-12 signup must be submitted by a parent or guardian, and we do not knowingly collect data directly from anyone under 13.</p></details>
         <details><summary>What is the refund policy?</summary><p>Full refund up to 7 days before your cohort starts. Email <a href="mailto:sgp@summitwealth.vip">sgp@summitwealth.vip</a> to request one.</p></details>
-        <details><summary>How do I get the Zoom link?</summary><p>It is emailed after you register. You can also book a time through the Cal.com link in the confirmation email.</p></details>
+        <details><summary>How do I get the Zoom link?</summary><p>It is in the confirmation email we send as soon as you register, along with the cheat sheet and an add-to-calendar link. If it does not arrive within a few minutes, check spam or email us.</p></details>
         <details><summary>Is the workshop in Spanish?</summary><p>The live workshop is taught in English. Our chat assistant answers in English and Spanish, and we will add Spanish sessions if there is demand.</p></details>
         <details><summary>How is my data used?</summary><p>We use your details to send the cheat sheet, the Zoom link, and workshop updates. We do not sell your data. See the <a href="privacy.html">Privacy Notice</a>.</p></details>
         <details><summary>What will I learn?</summary><p>Prompt fundamentals — role, context, constraints, and examples — plus a repeatable method to turn a vague request into a reliable prompt. You get copy-paste patterns for writing, research, admin work, and coding, and we improve one of your real tasks live.</p></details>
         <details><summary>How will this session help me?</summary><p>You leave with a working prompt playbook and the one-page cheat sheet, a clear read on where AI can save you time, and a path into a 4-week cohort if you want to go deeper. No prior AI experience is needed.</p></details>
-        <details><summary>How much time can this save me?</summary><p>Most attendees cut repetitive drafting, summarizing, and research by roughly 30–60% once they apply the patterns. Even one saved hour a week more than pays back the time you spend in the workshop.</p></details>
+        <details><summary>How much time can this save me?</summary><p>It depends on your work, so we do not promise a number. The patterns are built for repetitive drafting, summarizing, and research, and in the session we time one of your own tasks so you can see your own before-and-after.</p></details>
+        <details><summary>Do you guarantee a job after the course?</summary><p>No. We do not guarantee a job, a promotion, or any income. What we teach is practical AI skills you can show: prompts, agents, and workflows. Outcomes depend on your effort, background, and the job market. The free workshop is the no-risk way to judge whether this fits your goals.</p></details>
         <details><summary>Who is this for?</summary><p>Students, educators and professors, small-business owners, and vibe coders. If you want practical, usable AI skills rather than theory, this is built for you.</p></details>
       </div>
     </div>
@@ -498,12 +551,7 @@
         <h2 id="contact-title">Talk to a human</h2>
         <p>Email <a href="mailto:sgp@summitwealth.vip">sgp@summitwealth.vip</a> · Call or text <a href="tel:+14049090073">+1 (404) 909-0073</a> · Based in Lehi, Utah 84048</p>
       </div>
-      <div class="socials" aria-label="Social links">
-        <a href="#" data-placeholder="linkedin">LinkedIn</a>
-        <a href="#" data-placeholder="instagram">Instagram</a>
-        <a href="#" data-placeholder="facebook">Facebook</a>
-        <a href="#" data-placeholder="youtube">YouTube</a>
-      </div>
+      <div class="socials" id="socials" aria-label="Social links" hidden></div>
     </div>
   </section>
 </main>
@@ -530,7 +578,7 @@
   <header class="chat-head">
     <div>
       <strong id="chat-title">STRYKR AI Assistant</strong>
-      <span class="status">Online 24/7 · English / Español</span>
+      <span class="status" id="chat-status">Online 24/7 · English / Español</span>
     </div>
     <div class="chat-head-actions">
       <button type="button" id="chat-lang" aria-label="Switch language to Spanish">ES</button>
@@ -540,18 +588,17 @@
   <div class="chat-log" id="chat-log" aria-live="polite" aria-relevant="additions"></div>
   <div class="chat-quick" id="chat-quick" aria-label="Quick questions"></div>
   <form class="chat-form" id="chat-form">
-    <label class="sr-only" for="chat-input">Your message</label>
+    <label class="sr-only" for="chat-input" id="chat-input-label">Your message</label>
     <input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask about dates, pricing, or registration">
     <button type="submit" id="chat-send" aria-label="Send message">Send</button>
   </form>
-  <p class="chat-privacy">By chatting you agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>. Do not share passwords or payment details.</p>
+  <p class="chat-privacy" id="chat-privacy">By chatting you agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>. Do not share passwords or payment details.</p>
 </section>
 
 <script>
   window.STRYKR_CONFIG = {
     leadEndpoint: "https://script.google.com/macros/s/AKfycbyJNAjrcKCNlYMnZqmnT7ss2NNYJi0d66PQMW21CA9GGmce3G9lZn4Jm1dhxUFILPve/exec",
     hubspot: { portalId: "246924266", formGuid: "9bf18716-f601-4c70-8860-0de01e186809" },
-    bookingUrl: "https://cal.com/syd-gera-padala-9991/ai-prompt-engineering-campaign-free-workshop",
     privacyUrl: "privacy.html",
     cheatSheetUrl: "assets/prompt-cheat-sheet.pdf",
     siteUrl: "https://www.strykrai.com/free-intro",
@@ -559,6 +606,17 @@
     contactPhone: "+1 (404) 909-0073",
     physicalAddress: "StRyKr Ai Inc., Lehi, Utah 84048",
     allowedSources: ["student","k12","professor","smb","vibe","direct","chatbot","qr"],
+    // Paid cohorts: paste each cohort's Stripe Payment Link (https://buy.stripe.com/...) here.
+    // While a link is empty, the visitor is told a payment link will be emailed and you are alerted.
+    paymentLinks: {
+      "Paid cohort — AI Smart Learner": "",
+      "Paid cohort — The AI-Ready Teacher": "",
+      "Paid cohort — AI for Academia": "",
+      "Paid cohort — Build Your First Business Agent": "",
+      "Paid cohort — Vibe Coding That Ships": ""
+    },
+    // Add real profile URLs (https://...) to show the icon; empty ones stay hidden.
+    social: { linkedin: "", instagram: "", facebook: "", youtube: "" },
     // AI Prompt Engineering Campaign free workshop: every Wed/Thu/Fri, 11:15 AM–12:30 PM MT.
     schedule: {
       start: "2026-12-09",
@@ -571,6 +629,7 @@
     bot: { endpoint: "" } // Defaults to leadEndpoint when blank.
   };
 </script>
+<script src="/lead-client.js"></script>
 <script src="hubspot.js"></script>
 <script src="kb.js"></script>
 <script src="chat.js"></script>
@@ -578,48 +637,169 @@
 (function(){
   "use strict";
   var CFG = window.STRYKR_CONFIG;
+  var S = CFG.schedule;
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var MONTH = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var START_H = 11, START_M = 15, END_H = 12, END_M = 30;
 
-  // Build the preferred-date list from the schedule: upcoming dates only, grouped by month.
-  (function buildDates(){
-    var S = CFG.schedule, sel = document.getElementById("preferredDate");
-    if (!S || !sel) return;
-    var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    var MONTH = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-    var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-    var today;
-    try { today = new Intl.DateTimeFormat("en-CA", {timeZone: S.timeZone, year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()); }
-    catch (e) { today = new Date().toISOString().slice(0, 10); }
+  /* ---------- time helpers (Denver is the session clock; visitors see their own too) ---------- */
+  function partsIn(tz, ms){
+    var f = new Intl.DateTimeFormat("en-US", {timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit"});
+    var p = {};
+    f.formatToParts(new Date(ms)).forEach(function(x){ p[x.type] = x.value; });
+    return p;
+  }
+  function tzOffsetMin(ms, tz){
+    var p = partsIn(tz, ms);
+    return (Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - ms) / 60000;
+  }
+  function zonedToUtc(y, mo, d, h, mi, tz){
+    var guess = Date.UTC(y, mo - 1, d, h, mi);
+    var off = tzOffsetMin(guess, tz), t = guess - off * 60000;
+    var off2 = tzOffsetMin(t, tz);
+    if (off2 !== off) t = guess - off2 * 60000;
+    return t;
+  }
+  function denverNow(){
+    try {
+      var p = partsIn(S.timeZone, Date.now());
+      return {iso: p.year + "-" + p.month + "-" + p.day, minutes: (+p.hour) * 60 + (+p.minute)};
+    } catch (e) {
+      var d = new Date();
+      return {iso: d.toISOString().slice(0, 10), minutes: 0};
+    }
+  }
+  function labelOf(iso){
+    var p = iso.split("-"), dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    return DOW[dt.getUTCDay()] + ", " + MON[dt.getUTCMonth()] + " " + dt.getUTCDate() + ", " + dt.getUTCFullYear();
+  }
+  function visitorTz(){
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; }
+  }
+  // "Your time: 1:15 PM – 2:30 PM EST", or "" when the visitor is on Mountain Time.
+  function localTimeText(iso){
+    try {
+      var tz = visitorTz();
+      if (!tz) return "";
+      var p = iso.split("-").map(Number);
+      var a = zonedToUtc(p[0], p[1], p[2], START_H, START_M, S.timeZone);
+      var b = zonedToUtc(p[0], p[1], p[2], END_H, END_M, S.timeZone);
+      var fmt = function(ms, zone, withName){
+        return new Intl.DateTimeFormat("en-US", {timeZone: zone, hour: "numeric", minute: "2-digit", timeZoneName: withName ? "short" : undefined}).format(new Date(ms));
+      };
+      if (fmt(a, tz) === fmt(a, S.timeZone) && tzOffsetMin(a, tz) === tzOffsetMin(a, S.timeZone)) return "";
+      return "Your time: " + fmt(a, tz) + " – " + fmt(b, tz, true);
+    } catch (e) { return ""; }
+  }
+  function setLocalTime(iso){
+    var txt = iso ? localTimeText(iso) : "";
+    document.querySelectorAll(".js-local-time").forEach(function(el){
+      el.textContent = txt;
+      el.hidden = !txt;
+    });
+  }
+
+  /* ---------- sessions: only future, schedule-valid dates are ever offered ---------- */
+  function listSessions(){
+    var now = denverNow(), out = [];
     var p = S.start.split("-"), q = S.end.split("-");
     var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])), end = Date.UTC(+q[0], +q[1] - 1, +q[2]);
-    var group = null, groupKey = "";
     for (; d.getTime() <= end; d.setUTCDate(d.getUTCDate() + 1)){
       var iso = d.toISOString().slice(0, 10), wd = d.getUTCDay();
-      if (S.weekdays.indexOf(wd) === -1 || S.skip.indexOf(iso) !== -1 || iso < today) continue;
-      var key = iso.slice(0, 7);
-      if (key !== groupKey){
-        group = document.createElement("optgroup");
-        group.label = MONTH[d.getUTCMonth()] + " " + d.getUTCFullYear();
-        sel.appendChild(group);
-        groupKey = key;
-      }
-      var label = MON[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear();
-      var opt = document.createElement("option");
-      opt.value = label;
-      opt.textContent = DOW[wd] + ", " + label;
-      group.appendChild(opt);
+      if (S.weekdays.indexOf(wd) === -1 || S.skip.indexOf(iso) !== -1) continue;
+      if (iso < now.iso) continue;
+      if (iso === now.iso && now.minutes >= END_H * 60 + END_M) continue; // today's session is over
+      out.push(iso);
     }
-  })();
+    return out;
+  }
+  var sessions = listSessions();
+  var sessionSet = {};
+  sessions.forEach(function(i){ sessionSet[i] = true; });
+  var selectedISO = "";
 
-  // Capture tracking source + UTMs from the URL.
+  var dateInput = document.getElementById("preferredDate");
+  var chipsBox = document.getElementById("date-chips");
+  var calBox = document.getElementById("cal");
+  var calToggle = document.getElementById("cal-toggle");
+  var selectedNote = document.getElementById("date-selected");
+  var CHIP_COUNT = 8;
+  var calMonth = null; // {y, m} currently displayed
+
+  function selectDate(iso){
+    selectedISO = iso;
+    dateInput.value = iso ? labelOf(iso) : "";
+    setErr("preferredDate", "");
+    renderChips();
+    if (!calBox.hidden) renderCal();
+    selectedNote.textContent = iso ? "Selected: " + labelOf(iso) + ", 11:15 AM–12:30 PM MT" : "";
+    setLocalTime(iso || sessions[0]);
+  }
+  function renderChips(){
+    chipsBox.innerHTML = "";
+    sessions.slice(0, CHIP_COUNT).forEach(function(iso){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = labelOf(iso);
+      b.setAttribute("aria-pressed", iso === selectedISO ? "true" : "false");
+      b.addEventListener("click", function(){ selectDate(iso); });
+      chipsBox.appendChild(b);
+    });
+    if (selectedISO && sessions.indexOf(selectedISO) >= CHIP_COUNT){
+      var b2 = document.createElement("button");
+      b2.type = "button"; b2.className = "chip"; b2.textContent = labelOf(selectedISO);
+      b2.setAttribute("aria-pressed", "true");
+      chipsBox.appendChild(b2);
+    }
+  }
+  function renderCal(){
+    if (!calMonth){
+      var first = (selectedISO || sessions[0] || S.start).split("-");
+      calMonth = {y: +first[0], m: +first[1] - 1};
+    }
+    var firstSession = sessions[0] || S.start, lastSession = sessions[sessions.length - 1] || S.end;
+    var minM = +firstSession.slice(0, 4) * 12 + (+firstSession.slice(5, 7) - 1);
+    var maxM = +lastSession.slice(0, 4) * 12 + (+lastSession.slice(5, 7) - 1);
+    var cur = calMonth.y * 12 + calMonth.m;
+    var h = '<div class="cal-head"><button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month"' + (cur <= minM ? " disabled" : "") + '>‹</button>' +
+            '<strong id="cal-title" aria-live="polite">' + MONTH[calMonth.m] + " " + calMonth.y + '</strong>' +
+            '<button type="button" class="cal-nav" id="cal-next" aria-label="Next month"' + (cur >= maxM ? " disabled" : "") + '>›</button></div>';
+    h += '<div class="cal-grid" role="grid">';
+    DOW.forEach(function(d){ h += '<div class="cal-dow">' + d + '</div>'; });
+    var lead = new Date(Date.UTC(calMonth.y, calMonth.m, 1)).getUTCDay();
+    var days = new Date(Date.UTC(calMonth.y, calMonth.m + 1, 0)).getUTCDate();
+    for (var i = 0; i < lead; i++) h += '<div></div>';
+    for (var d = 1; d <= days; d++){
+      var iso = calMonth.y + "-" + String(calMonth.m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+      var ok = !!sessionSet[iso];
+      h += '<button type="button" class="cal-day" data-iso="' + iso + '"' + (ok ? "" : " disabled") +
+           ' aria-label="' + labelOf(iso) + (ok ? "" : " (unavailable)") + '" aria-pressed="' + (iso === selectedISO ? "true" : "false") + '">' + d + '</button>';
+    }
+    h += '</div><p class="cal-legend">Greyed-out days are unavailable: they have passed, or there is no session that day.</p>';
+    calBox.innerHTML = h;
+    calBox.querySelectorAll(".cal-day:not(:disabled)").forEach(function(b){
+      b.addEventListener("click", function(){ selectDate(b.getAttribute("data-iso")); });
+    });
+    var prev = document.getElementById("cal-prev"), next = document.getElementById("cal-next");
+    prev.addEventListener("click", function(){ calMonth.m--; if (calMonth.m < 0){ calMonth.m = 11; calMonth.y--; } renderCal(); });
+    next.addEventListener("click", function(){ calMonth.m++; if (calMonth.m > 11){ calMonth.m = 0; calMonth.y++; } renderCal(); });
+  }
+  calToggle.addEventListener("click", function(){
+    var open = calBox.hidden;
+    calBox.hidden = !open;
+    calToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    calToggle.textContent = open ? "Hide calendar" : "See all dates";
+    if (open) renderCal();
+  });
+
+  /* ---------- tracking source + UTMs ---------- */
   var params = new URLSearchParams(location.search);
   var src = (params.get("src") || "direct").toLowerCase();
   if (CFG.allowedSources.indexOf(src) === -1) src = "direct";
   document.getElementById("src").value = src;
   ["utm_source","utm_medium","utm_campaign"].forEach(function(k){
-    var v = params.get(k) || "";
-    document.getElementById(k).value = v.slice(0,120);
+    document.getElementById(k).value = (params.get(k) || "").slice(0,120);
   });
-  // Preselect a track when the CTA carries data-track.
   var trackMap = {
     student: "Paid cohort — AI Smart Learner",
     k12: "Paid cohort — The AI-Ready Teacher",
@@ -635,12 +815,16 @@
     });
   });
 
+  /* ---------- form ---------- */
   var form = document.getElementById("lead-form");
   var alertBox = document.getElementById("form-alert");
   var submitBtn = document.getElementById("submit-btn");
   var success = document.getElementById("form-success");
+  var phoneEl = document.getElementById("phone");
+  var smsNote = document.getElementById("sms-note");
   var demoParam = params.get("demo");
-  var demo = demoParam === "1" || (demoParam !== "0" && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname));
+  var demo = (demoParam === "1" || demoParam === "fail" || demoParam === "timeout") ||
+             (demoParam !== "0" && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname));
   window.STRYKR_DEMO = demo;
 
   function setErr(id, msg){
@@ -653,131 +837,184 @@
   function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
   function validPhone(v){ return !v || /^[+()\d\s.\-]{7,30}$/.test(v); }
 
-  var attrs = ["firstName","email","phone","role","interest","preferredDate","adult","terms"];
+  // Text-message notice: shown right at the phone field, only once a number is typed.
+  function syncSmsNote(){ smsNote.hidden = !phoneEl.value.trim(); }
+  phoneEl.addEventListener("input", syncSmsNote);
+  syncSmsNote();
+
+  function paidLink(interest){
+    var l = CFG.paymentLinks && CFG.paymentLinks[interest];
+    return (typeof l === "string" && /^https:\/\/buy\.stripe\.com\//.test(l)) ? l : "";
+  }
+
+  function googleCalUrl(iso){
+    var day = iso.replace(/-/g, "");
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Strykr AI - Free AI Prompt Engineering workshop") +
+      "&dates=" + day + "T111500/" + day + "T123000&ctz=" + encodeURIComponent(S.timeZone) + "&location=Zoom";
+  }
 
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     alertBox.hidden = true;
     var ok = true;
-    var first = document.getElementById("firstName").value.trim();
+    var full = document.getElementById("fullName").value.trim().replace(/\s+/g, " ");
     var email = document.getElementById("email").value.trim();
-    var phone = document.getElementById("phone").value.trim();
-    ok = setErr("firstName", first ? "" : "Please enter your first name.") && ok;
+    var phone = phoneEl.value.trim();
+    ok = setErr("fullName", full.length >= 2 ? "" : "Please enter your full name.") && ok;
     ok = setErr("email", validEmail(email) ? "" : "Please enter a valid email address.") && ok;
     ok = setErr("phone", validPhone(phone) ? "" : "Please enter a valid phone number or leave it blank.") && ok;
     ok = setErr("role", document.getElementById("role").value ? "" : "Please choose one.") && ok;
     ok = setErr("interest", document.getElementById("interest").value ? "" : "Please choose a session.") && ok;
-    ok = setErr("preferredDate", document.getElementById("preferredDate").value ? "" : "Please choose a date.") && ok;
-    ok = setErr("adult", document.getElementById("adult").checked ? "" : "Please confirm you are 18+ or a parent/guardian.") && ok;
+    ok = setErr("preferredDate", selectedISO && sessionSet[selectedISO] ? "" : "Please choose an upcoming date.") && ok;
     ok = setErr("terms", document.getElementById("terms").checked ? "" : "Please agree to the Privacy Notice.") && ok;
     if (!ok){
       var bad = form.querySelector('[aria-invalid="true"]');
-      if (bad) bad.focus();
+      if (bad && bad.type !== "hidden") bad.focus();
+      else { var c = document.getElementById("date-chips"); if (c && c.firstChild) c.firstChild.focus(); }
       return;
     }
     if (document.getElementById("company").value){ return; } // honeypot
 
+    var interest = document.getElementById("interest").value;
+    var parts = full.split(" ");
+    var payUrl = /^Paid cohort/.test(interest) ? paidLink(interest) : "";
     var payload = {
       type: "lead",
-      firstName: first,
+      fullName: full,
+      firstName: parts[0],
+      lastName: parts.slice(1).join(" "),
       email: email,
       phone: phone,
       role: document.getElementById("role").value,
-      interest: document.getElementById("interest").value,
-      preferredDate: document.getElementById("preferredDate").value,
+      interest: interest,
+      preferredDate: labelOf(selectedISO),
+      preferredDateISO: selectedISO,
       src: document.getElementById("src").value,
       utm_source: document.getElementById("utm_source").value,
       utm_medium: document.getElementById("utm_medium").value,
       utm_campaign: document.getElementById("utm_campaign").value,
-      adultConfirmed: document.getElementById("adult").checked,
-      emailOptIn: document.getElementById("emailOptIn").checked,
-      smsOptIn: document.getElementById("smsOptIn").checked,
-      termsAccepted: document.getElementById("terms").checked,
+      marketingOptIn: false,
+      smsNoticeShown: !!phone,
+      paymentUrl: payUrl,
+      tz: visitorTz(),
+      channel: "web",
       pageUrl: location.href,
       submittedAt: new Date().toISOString()
     };
 
-    var endpoint = CFG.leadEndpoint;
     submitBtn.disabled = true;
-    submitBtn.textContent = "Sending…";
+    submitBtn.textContent = "Reserving…";
 
-    function done(mode){
+    function done(result){
+      var isPaid = /^Paid cohort/.test(interest);
       form.style.display = "none";
       success.classList.add("show");
-      var bookingLink = document.getElementById("success-booking");
-      var bookingReady = CFG.bookingUrl && CFG.bookingUrl.indexOf("cal.com/strykrai/free-clinic") === -1;
-      if (bookingReady){
-        bookingLink.href = CFG.bookingUrl;
-        bookingLink.hidden = false;
-        bookingLink.style.display = "";
+      var emailFailed = result && /^FAILED/.test(result.emailStatus || "");
+      document.getElementById("success-title").textContent = isPaid ? "Your spot is saved." : "You are registered.";
+      var copy;
+      if (demo){
+        copy = "Demo mode: nothing was sent. On the live site we email your confirmation, the Zoom link and the cheat sheet to " + email + ".";
+      } else if (result && result.duplicate){
+        copy = "You were already registered for this date, so we did not send a second email. Check " + email + " (and spam) for your confirmation.";
+      } else if (emailFailed){
+        copy = "Your spot is saved, but we could not send the confirmation email just now. Download the cheat sheet below and we will email you the Zoom link, or write to " + CFG.contactEmail + ".";
       } else {
-        bookingLink.hidden = true;
-        bookingLink.style.display = "none";
+        copy = "We are emailing your confirmation, the Zoom link and the prompt cheat sheet to " + email + ". If it does not arrive in a few minutes, check spam or email " + CFG.contactEmail + ".";
       }
-      document.getElementById("success-cheatsheet").href = CFG.cheatSheetUrl;
-      if (mode === "demo"){
-        document.getElementById("success-demo").hidden = false;
-        document.getElementById("success-copy").textContent = "Demo mode: the form endpoint is not connected yet, so no data was sent. The live form will email the cheat sheet and the Zoom link.";
-      } else {
-        document.getElementById("success-demo").hidden = true;
-        if (mode === "hubspot"){
-          document.getElementById("success-copy").textContent = "You are on the list. Download the cheat sheet below; we will follow up by email.";
+      document.getElementById("success-copy").textContent = copy;
+
+      var when = document.getElementById("success-when");
+      var lt = localTimeText(selectedISO);
+      when.textContent = labelOf(selectedISO) + ", 11:15 AM–12:30 PM MT" + (lt ? " (" + lt.replace("Your time: ", "") + ")" : "");
+
+      var cal = document.getElementById("success-cal");
+      cal.href = googleCalUrl(selectedISO);
+
+      var payBox = document.getElementById("success-pay");
+      var payBtn = document.getElementById("success-pay-btn");
+      if (isPaid){
+        payBox.hidden = false;
+        if (payUrl){
+          var sep = payUrl.indexOf("?") === -1 ? "?" : "&";
+          var target = payUrl + sep + "prefilled_email=" + encodeURIComponent(email);
+          payBtn.href = target;
+          payBtn.hidden = false;
+          document.getElementById("success-pay-copy").textContent = "Next step: complete your payment to secure your cohort seat. Taking you to secure checkout…";
+          if (!demo) setTimeout(function(){ window.location.href = target; }, 1800);
+        } else {
+          payBtn.hidden = true;
+          document.getElementById("success-pay-copy").textContent = "Next step: payment. We will email you a secure payment link for this cohort shortly. You do not need to do anything else right now.";
         }
+      } else {
+        payBox.hidden = true;
       }
-      success.scrollIntoView({behavior:"smooth", block:"center"});
-      window.dispatchEvent(new CustomEvent("strykr:lead", {detail:{src:payload.src}}));
+
+      document.getElementById("success-cheatsheet").href = CFG.cheatSheetUrl;
+      document.getElementById("success-sms").hidden = !phone;
+      document.getElementById("success-demo").hidden = !demo;
+      success.scrollIntoView({behavior: "smooth", block: "center"});
+      window.dispatchEvent(new CustomEvent("strykr:lead", {detail: {src: payload.src}}));
     }
     function fail(msg){
       alertBox.hidden = false;
       alertBox.textContent = msg;
       submitBtn.disabled = false;
       submitBtn.textContent = "Reserve my free spot";
+      alertBox.scrollIntoView({behavior: "smooth", block: "center"});
     }
 
-    if (endpoint){
-      fetch(endpoint, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {"Content-Type": "text/plain;charset=utf-8"},
-        body: JSON.stringify(payload)
-      }).then(function(){
-        setTimeout(function(){ done("endpoint"); }, 300);
-      }).catch(function(){
-        fail("We could not send that just now. Please try again, or email sgp@summitwealth.vip.");
-      });
-      return;
-    }
-    if (!demo && CFG.hubspot && CFG.hubspot.formGuid){
-      window.STRYKR_HUBSPOT(payload, CFG.hubspot).then(function(){
-        done("hubspot");
-      }).catch(function(err){
-        if (window.console) console.error(err);
-        fail("We could not send that just now. Please try again, or email sgp@summitwealth.vip.");
-      });
-      return;
-    }
     if (demo){
-      setTimeout(function(){ done("demo"); }, 400);
+      setTimeout(function(){
+        if (demoParam === "fail") fail(window.StrykrLead.message({ok: false, reason: "server", error: "x"}, CFG.contactEmail));
+        else if (demoParam === "timeout") fail(window.StrykrLead.message({ok: false, reason: "timeout"}, CFG.contactEmail));
+        else done({ok: true, emailStatus: "demo"});
+      }, 500);
       return;
     }
-    fail("The form is not connected yet. Email sgp@summitwealth.vip and we will register you.");
+    if (CFG.leadEndpoint){
+      window.StrykrLead.send(CFG.leadEndpoint, payload, {timeoutMs: 25000}).then(function(result){
+        if (result.ok) done(result);
+        else fail(window.StrykrLead.message(result, CFG.contactEmail));
+      });
+      return;
+    }
+    if (CFG.hubspot && CFG.hubspot.formGuid){
+      window.STRYKR_HUBSPOT(payload, CFG.hubspot).then(function(){ done({ok: true, emailStatus: "hubspot"}); })
+        .catch(function(err){ if (window.console) console.error(err); fail(window.StrykrLead.message({ok: false, reason: "network"}, CFG.contactEmail)); });
+      return;
+    }
+    fail("Registration is not connected right now. Please email " + CFG.contactEmail + " and we will register you.");
   });
 
   // Clear an error as the user fixes the field.
-  ["firstName","email","phone","role","interest","preferredDate","adult","terms"].forEach(function(id){
+  ["fullName","email","phone","role","interest","terms"].forEach(function(id){
     var el = document.getElementById(id);
     if (!el) return;
     el.addEventListener("input", function(){ setErr(id, ""); });
     el.addEventListener("change", function(){ setErr(id, ""); });
   });
 
-  // Placeholder social links until real profiles are supplied.
-  document.querySelectorAll("[data-placeholder]").forEach(function(a){
-    a.addEventListener("click", function(ev){
-      ev.preventDefault();
-      a.title = "Add the real social profile before launch.";
+  /* ---------- social links: only real profiles are shown ---------- */
+  (function socials(){
+    var box = document.getElementById("socials"), s = CFG.social || {}, n = 0;
+    if (!box) return;
+    [["linkedin","LinkedIn"],["instagram","Instagram"],["facebook","Facebook"],["youtube","YouTube"]].forEach(function(p){
+      if (/^https:\/\//.test(s[p[0]] || "")){
+        var a = document.createElement("a");
+        a.href = s[p[0]]; a.textContent = p[1]; a.target = "_blank"; a.rel = "noopener";
+        box.appendChild(a); n++;
+      }
     });
-  });
+    box.hidden = n === 0;
+  })();
+
+  /* ---------- init ---------- */
+  if (sessions.length){
+    selectDate(sessions[0]); // sensible default: the next session
+  } else {
+    chipsBox.innerHTML = '<p class="form-note">The scheduled run has ended. Email ' + CFG.contactEmail + ' for upcoming dates.</p>';
+    calToggle.hidden = true;
+  }
 })();
 </script>
 <script src="/site-chrome.js" defer></script>

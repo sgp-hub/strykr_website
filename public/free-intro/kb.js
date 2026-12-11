@@ -120,8 +120,8 @@ window.STRYKR_KB = {
     {
       id: "refund",
       keys: {
-        en: ["refund", "cancel", "cancellation", "money back", "guarantee"],
-        es: ["reembolso", "cancelar", "cancelacion", "cancelación", "devolucion", "devolución", "garantia", "garantía"]
+        en: ["refund", "cancel", "cancellation", "money back"],
+        es: ["reembolso", "cancelar", "cancelacion", "cancelación", "devolucion", "devolución", "dinero de vuelta"]
       },
       answer: {
         en: "Full refund up to 7 days before your cohort starts. Email sgp@summitwealth.vip to request one.",
@@ -133,14 +133,29 @@ window.STRYKR_KB = {
       }
     },
     {
+      id: "jobs",
+      keys: {
+        en: ["job", "guarantee", "guaranteed", "career", "placement", "employment", "get hired", "hired", "income", "salary"],
+        es: ["trabajo", "empleo", "garantia", "garantizado", "garantizan", "carrera", "colocacion", "contratado", "ingresos", "salario"]
+      },
+      answer: {
+        en: "No. We do not guarantee a job, a promotion, or any income, and anyone who does is overpromising. What we teach is practical AI skills you can show: prompts, agents, and workflows. Outcomes depend on your effort, your background, and the job market. The free workshop is the no-risk way to see whether this fits your goals.",
+        es: "No. No garantizamos un empleo, un ascenso ni ingresos, y quien lo haga está prometiendo de más. Enseñamos habilidades prácticas de IA que puedes mostrar: prompts, agentes y flujos de trabajo. Los resultados dependen de tu esfuerzo, tu experiencia y el mercado laboral. El taller gratuito es la forma sin riesgo de ver si esto encaja con tus metas."
+      },
+      quick: {
+        en: ["Is it free?", "Reserve my spot"],
+        es: ["¿Es gratis?", "Reservar mi lugar"]
+      }
+    },
+    {
       id: "zoom",
       keys: {
         en: ["zoom link", "link", "join", "meeting", "invite", "calendar"],
         es: ["enlace de zoom", "enlace", "unirme", "reunion", "reunión", "invitacion", "invitación", "calendario"]
       },
       answer: {
-        en: "The Zoom link is emailed after you register. The confirmation email also includes a Cal.com link so you can pick or change your session time.",
-        es: "El enlace de Zoom se envía por correo después de registrarte. El correo de confirmación también incluye un enlace de Cal.com para elegir o cambiar la fecha de tu sesión."
+        en: "The Zoom link is in the confirmation email we send as soon as you register, along with the cheat sheet and an add-to-calendar link. If it does not arrive in a few minutes, check spam or contact a human.",
+        es: "El enlace de Zoom viene en el correo de confirmación que enviamos apenas te registras, junto con la hoja de referencia y un enlace para agregarlo a tu calendario. Si no llega en unos minutos, revisa spam o habla con una persona."
       },
       quick: {
         en: ["Reserve my spot", "Contact a human"],
@@ -245,14 +260,13 @@ window.STRYKR_KB = {
         es: ["agendar", "cal.com", "calcom", "cita", "elegir hora", "reprogramar", "cambiar mi hora"]
       },
       answer: {
-        en: "Use the Cal.com booking link in your confirmation email, or I can open it for you now.",
-        es: "Usa el enlace de Cal.com en tu correo de confirmación, o puedo abrirlo por ti ahora."
+        en: "To pick or change your session date, use the registration form on this page: choose one of the next dates or open the full calendar. You will get the Zoom link and an add-to-calendar link by email.",
+        es: "Para elegir o cambiar la fecha de tu sesión, usa el formulario de esta página: elige una de las próximas fechas o abre el calendario completo. Recibirás el enlace de Zoom y un enlace para agregarlo a tu calendario por correo."
       },
       quick: {
-        en: ["Open booking", "Reserve my spot"],
-        es: ["Abrir reserva", "Reservar mi lugar"]
-      },
-      action: "book"
+        en: ["Use the form on the page", "Reserve my spot"],
+        es: ["Usar el formulario de la página", "Reservar mi lugar"]
+      }
     },
     {
       id: "human",
@@ -313,12 +327,13 @@ window.STRYKR_KB = {
   },
   lead: {
     prompts: {
-      name: { en: "Great. What is your first name?", es: "Perfecto. ¿Cuál es tu nombre?" },
+      name: { en: "Great. What is your full name?", es: "Perfecto. ¿Cuál es tu nombre completo?" },
       email: { en: "Thanks, {name}. What email should we send the cheat sheet and Zoom link to?", es: "Gracias, {name}. ¿A qué correo enviamos la hoja de referencia y el enlace de Zoom?" },
       phone: { en: "Add a mobile number for text reminders (optional), or type SKIP.", es: "Agrega un número de celular para recordatorios por mensaje (opcional), o escribe OMITIR." },
-      sms: { en: "Reply YES to receive text reminders (message and data rates may apply), or type SKIP.", es: "Responde SÍ para recibir recordatorios por mensaje (pueden aplicar tarifas), o escribe OMITIR." },
-      consent: { en: "Last step: reply YES to confirm you are 18+ (or a parent/guardian) and agree to the Privacy Notice.", es: "Último paso: responde SÍ para confirmar que tienes 18 años o más (o que eres padre/madre/tutor) y aceptas el Aviso de Privacidad." },
-      done: { en: "You are on the list, {name}. Check {email} for the cheat sheet and the Zoom link. You can book a time now:", es: "Ya estás en la lista, {name}. Revisa {email} para la hoja de referencia y el enlace de Zoom. Puedes reservar una hora ahora:" },
+      sms: { en: "Reply YES to receive text messages about this workshop (message and data rates may apply; reply STOP anytime to opt out), or type SKIP.", es: "Responde SÍ para recibir mensajes de texto sobre este taller (pueden aplicar tarifas; responde STOP para dejar de recibirlos), o escribe OMITIR." },
+      consent: { en: "Last step: reply YES to agree to the Privacy Notice. By registering you confirm you are 18 or older, or a parent/guardian registering a student.", es: "Último paso: responde SÍ para aceptar el Aviso de Privacidad. Al registrarte confirmas que tienes 18 años o más, o que eres padre/madre/tutor y registras a un estudiante." },
+      done: { en: "You are registered, {name}. We are emailing the cheat sheet and the Zoom link to {email}. Sessions run every Wed–Fri at 11:15 AM MT; to choose a specific date, use the form on this page.", es: "Ya estás registrado, {name}. Te enviamos la hoja de referencia y el enlace de Zoom a {email}. Las sesiones son de miércoles a viernes a las 11:15 a. m. MT; para elegir una fecha específica, usa el formulario de esta página." },
+      savedNoEmail: { en: "Your details are saved, {name}, but I could not send the confirmation email just now. Please contact a human and we will send the Zoom link and cheat sheet.", es: "Tus datos están guardados, {name}, pero no pude enviar el correo de confirmación en este momento. Habla con una persona y te enviaremos el enlace de Zoom y la hoja de referencia." },
       cancelled: { en: "No problem. You can register on the page whenever you are ready.", es: "No hay problema. Puedes registrarte en la página cuando quieras." },
       badEmail: { en: "That email does not look right. Please type it again.", es: "Ese correo no parece correcto. Escríbelo de nuevo." },
       badPhone: { en: "That number does not look right. Type it again, or type SKIP.", es: "Ese número no parece correcto. Escríbelo de nuevo, o escribe OMITIR." },

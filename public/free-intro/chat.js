@@ -11,8 +11,8 @@
 
   var endpoint = (CFG.bot && CFG.bot.endpoint) || CFG.leadEndpoint || "";
   var hubspot = CFG.hubspot || null;
-  var demo = window.STRYKR_DEMO === true;
-  var bookingUrl = CFG.bookingUrl || "https://cal.com/syd-gera-padala-9991/ai-prompt-engineering-campaign-free-workshop";
+  // Read lazily: the page script that sets STRYKR_DEMO runs AFTER this file loads.
+  function isDemo() { return window.STRYKR_DEMO === true; }
   var storageKey = "strykr.chat.v1";
   var langKey = "strykr.lang";
   var sessionId = "s_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -26,7 +26,10 @@
     quick: document.getElementById("chat-quick"),
     form: document.getElementById("chat-form"),
     input: document.getElementById("chat-input"),
-    send: document.getElementById("chat-send")
+    send: document.getElementById("chat-send"),
+    status: document.getElementById("chat-status"),
+    inputLabel: document.getElementById("chat-input-label"),
+    privacy: document.getElementById("chat-privacy")
   };
   if (!el.launch || !el.panel) return;
 
@@ -48,17 +51,22 @@
       placeholder: "Ask about dates, pricing, or registration",
       langBtn: "ES",
       langAria: "Switch language to Spanish",
-      rc: "Reply YES to confirm you are 18+ (or a parent/guardian) and agree to the Privacy Notice.",
+      rc: "Reply YES to agree to the Privacy Notice.",
       rcNo: "Please reply YES to continue, or type CANCEL to stop.",
       cancel: "Cancelled. You can register on the page anytime.",
       slow: "One moment — you are sending messages quickly. Please wait a few seconds.",
       demo: "Demo mode: no endpoint is connected, so this lead was not sent. The live form will email the cheat sheet and Zoom link.",
-      sendFail: "I could not send that just now. Please try again, or email sgp@summitwealth.vip.",
+      sendFail: "I could not save that just now, so you are not registered yet. Please try again, or email sgp@summitwealth.vip.",
+      send: "Send", sendAria: "Send message", closeBtn: "Close", closeAria: "Close chat",
+      status: "Online 24/7 · English / Español", inputLabel: "Your message",
+      launch: "Chat with us", launchClose: "Close chat",
+      privacyHtml: 'By chatting you agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>. Do not share passwords or payment details.',
+      midFlow: "You are in the middle of registering. Answer the question above, or type CANCEL to stop.",
+      namePlaceholder: "Your full name",
       leadPrompt: "You can also use the form on this page:",
       humanPrompt: "Email sgp@summitwealth.vip or call/text +1 (404) 909-0073.",
       consent: "By continuing you agree to the Privacy Notice at /privacy.html. We do not sell your data.",
       langSet: "Language: English.",
-      book: "Open Cal.com booking",
       form: "Use the form on the page",
       human: "Contact a human",
       yes: ["yes", "y", "si", "sí", "yeah", "yep", "ok", "okay", "claro", "dale"],
@@ -69,17 +77,22 @@
       placeholder: "Pregunta por fechas, precios o inscripción",
       langBtn: "EN",
       langAria: "Cambiar idioma a inglés",
-      rc: "Responde SÍ para confirmar que tienes 18 años o más (o que eres padre/madre/tutor) y aceptas el Aviso de Privacidad.",
+      rc: "Responde SÍ para aceptar el Aviso de Privacidad.",
       rcNo: "Responde SÍ para continuar, o escribe CANCELAR para detenerte.",
       cancel: "Cancelado. Puedes registrarte en la página cuando quieras.",
       slow: "Un momento — estás enviando mensajes muy rápido. Espera unos segundos.",
       demo: "Modo demostración: no hay un endpoint conectado, así que este lead no se envió. El formulario en vivo enviará la hoja de referencia y el enlace de Zoom.",
-      sendFail: "No pude enviar eso en este momento. Inténtalo de nuevo o escribe a sgp@summitwealth.vip.",
+      sendFail: "No pude guardar eso en este momento, así que todavía no estás registrado. Inténtalo de nuevo o escribe a sgp@summitwealth.vip.",
+      send: "Enviar", sendAria: "Enviar mensaje", closeBtn: "Cerrar", closeAria: "Cerrar chat",
+      status: "En línea 24/7 · English / Español", inputLabel: "Tu mensaje",
+      launch: "Chatea con nosotros", launchClose: "Cerrar chat",
+      privacyHtml: 'Al chatear aceptas el <a href="privacy.html" target="_blank" rel="noopener">Aviso de Privacidad</a>. No compartas contraseñas ni datos de pago.',
+      midFlow: "Estás a mitad de tu registro. Responde la pregunta de arriba, o escribe CANCELAR para detenerte.",
+      namePlaceholder: "Tu nombre completo",
       leadPrompt: "También puedes usar el formulario de esta página:",
       humanPrompt: "Escribe a sgp@summitwealth.vip o llama/envía un mensaje al +1 (404) 909-0073.",
       consent: "Al continuar aceptas el Aviso de Privacidad en /privacy.html. No vendemos tus datos.",
       langSet: "Idioma: Español.",
-      book: "Abrir reserva en Cal.com",
       form: "Usar el formulario de la página",
       human: "Hablar con una persona",
       yes: ["si", "sí", "yes", "y", "claro", "dale", "ok", "okay"],
@@ -184,15 +197,13 @@
   }
 
   function onQuick(label) {
+    if (mode === "lead") { addSys(t().midFlow); return; }
     var n = normalize(label);
     if (n.indexOf("take my details") !== -1 || n.indexOf("tomar mis datos") !== -1) {
       addMsg(label, "user"); startLead(false); return;
     }
     if (n.indexOf("use the form") !== -1 || n.indexOf("usar el formulario") !== -1) {
       addMsg(label, "user"); addSys(t().leadPrompt); scrollToForm(); return;
-    }
-    if (n.indexOf("open booking") !== -1 || n.indexOf("abrir reserva") !== -1) {
-      addMsg(label, "user"); openBooking(); return;
     }
     if (n.indexOf("leave my email") !== -1 || n.indexOf("dejar mi correo") !== -1) {
       addMsg(label, "user"); startLead(true); return;
@@ -212,16 +223,37 @@
     handleUser(label);
   }
 
+  function applyChrome() {
+    el.lang.textContent = t().langBtn;
+    el.lang.setAttribute("aria-label", t().langAria);
+    el.send.textContent = t().send;
+    el.send.setAttribute("aria-label", t().sendAria);
+    el.close.textContent = t().closeBtn;
+    el.close.setAttribute("aria-label", t().closeAria);
+    if (el.status) el.status.textContent = t().status;
+    if (el.inputLabel) el.inputLabel.textContent = t().inputLabel;
+    if (el.privacy) el.privacy.innerHTML = t().privacyHtml;
+    if (isOpen) el.launch.textContent = t().launchClose;
+    else el.launch.innerHTML = '<span class="dot" aria-hidden="true"></span> ' + t().launch;
+    el.input.placeholder = leadPlaceholder();
+  }
+
+  function leadPlaceholder() {
+    if (mode !== "lead") return t().placeholder;
+    if (leadStep === "name") return t().namePlaceholder;
+    if (leadStep === "email") return "you@example.com";
+    if (leadStep === "phone") return lang === "es" ? "Número o OMITIR" : "Number or SKIP";
+    return t().placeholder;
+  }
+
   function setLang(next, manual) {
     if (next !== "en" && next !== "es") return;
     lang = next;
     if (manual) langLocked = true;
     localStorage.setItem(langKey, lang);
-    el.lang.textContent = t().langBtn;
-    el.lang.setAttribute("aria-label", t().langAria);
-    el.input.placeholder = t().placeholder;
+    applyChrome();
     if (manual) addSys(t().langSet);
-    showQuick(KB.quickStart[lang]);
+    if (mode !== "lead") showQuick(KB.quickStart[lang]);
     el.input.focus();
   }
 
@@ -235,7 +267,7 @@
       ts: new Date().toISOString()
     };
     if (data) for (var k in data) if (Object.prototype.hasOwnProperty.call(data, k)) payload[k] = data[k];
-    if (endpoint) {
+    if (endpoint && !isDemo()) {
       fetch(endpoint, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -250,21 +282,12 @@
     }
   }
 
-  function openBooking() {
-    var q = [];
-    if (lead.name) q.push("name=" + encodeURIComponent(lead.name));
-    if (lead.email) q.push("email=" + encodeURIComponent(lead.email));
-    var url = bookingUrl + (bookingUrl.indexOf("?") === -1 ? "?" : "&") + q.join("&");
-    analytics("booking_clicked", { intent: lastIntent });
-    window.open(url, "_blank", "noopener");
-  }
-
   function scrollToForm() {
     closeChat();
     var form = document.getElementById("register");
     if (form) form.scrollIntoView({ behavior: "smooth", block: "start" });
     setTimeout(function () {
-      var first = document.getElementById("firstName");
+      var first = document.getElementById("fullName");
       if (first) first.focus({ preventScroll: true });
     }, 450);
   }
@@ -283,7 +306,8 @@
     leadStep = "name";
     lead = { name: "", email: "", phone: "", smsOptIn: false };
     addMsg(KB.lead.prompts.name[lang], "bot");
-    el.input.placeholder = lang === "es" ? "Tu nombre" : "Your first name";
+    el.input.placeholder = t().namePlaceholder;
+    showQuick([]); // quick replies must not be tappable mid-registration
     el.input.focus();
     analytics("lead_started", { handoff: handoff });
   }
@@ -301,7 +325,6 @@
 
   function finishLead(doneText, meta) {
     addMsg(doneText, "bot");
-    addLinkMsg("", t().book, bookingUrl);
     analytics("lead_captured", meta || { handoff: handoff, sms: !!lead.smsOptIn });
     mode = "chat";
     el.input.placeholder = t().placeholder;
@@ -310,60 +333,60 @@
   }
 
   function submitLead() {
+    var parts = String(lead.name || "").trim().split(/\s+/);
     var payload = {
       type: "lead",
-      firstName: lead.name,
+      fullName: lead.name,
+      firstName: parts[0] || "",
+      lastName: parts.slice(1).join(" "),
       email: lead.email,
       phone: lead.phone || "",
       role: handoff ? "Chat handoff" : "Chat visitor",
       interest: handoff ? "Human follow-up" : "Free workshop (60 min)",
       preferredDate: "Any date",
+      preferredDateISO: "",
       src: "chatbot",
       utm_source: "chatbot",
       utm_medium: "chatbot",
       utm_campaign: "ai-prompt-engineering",
-      adultConfirmed: true,
-      emailOptIn: true,
-      smsOptIn: !!lead.smsOptIn,
+      marketingOptIn: false,
+      smsNoticeShown: !!lead.smsOptIn,
+      tz: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })(),
       pageUrl: location.href,
       submittedAt: new Date().toISOString(),
       channel: "chatbot"
     };
-    if (!endpoint) {
-      if (!demo && hubspot && hubspot.formGuid && window.STRYKR_HUBSPOT) {
-        el.send.disabled = true;
-        window.STRYKR_HUBSPOT(payload, hubspot).then(function () {
-          var msg = lang === "es"
-            ? "Ya estás en la lista, " + lead.name + ". Descarga la hoja de referencia en la página; te escribiremos a " + lead.email + "."
-            : "You're on the list, " + lead.name + ". Download the cheat sheet on the page; we'll follow up at " + lead.email + ".";
-          finishLead(msg, { handoff: handoff, sms: !!lead.smsOptIn, hubspot: true });
-        }).catch(function () {
-          addMsg(t().sendFail, "bot");
-          analytics("lead_failed", { hubspot: true });
-        }).then(function () {
-          el.send.disabled = false;
-        });
-        return;
-      }
-      addMsg((KB.lead.prompts.done[lang] || "").replace("{name}", lead.name).replace("{email}", lead.email), "bot");
+    var doneText = function () { return (KB.lead.prompts.done[lang] || "").replace("{name}", lead.name).replace("{email}", lead.email); };
+
+    if (isDemo() || (!endpoint && !(hubspot && hubspot.formGuid && window.STRYKR_HUBSPOT))) {
+      addMsg(doneText(), "bot");
       addMsg(t().demo, "sys");
-      addLinkMsg("", t().book, bookingUrl);
       analytics("lead_captured", { demo: true, handoff: handoff });
       mode = "chat";
+      leadStep = "name";
       el.input.placeholder = t().placeholder;
       showQuick(KB.quickStart[lang]);
       return;
     }
+
     el.send.disabled = true;
-    fetch(endpoint, {
-      method: "POST", mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    }).then(function () {
-      finishLead((KB.lead.prompts.done[lang] || "").replace("{name}", lead.name).replace("{email}", lead.email));
-    }).catch(function () {
-      addMsg(t().sendFail, "bot");
-      analytics("lead_failed");
+    var request = endpoint
+      ? window.StrykrLead.send(endpoint, payload, { timeoutMs: 25000 })
+      : window.STRYKR_HUBSPOT(payload, hubspot).then(function () { return { ok: true, emailStatus: "hubspot" }; })
+          .catch(function () { return { ok: false, reason: "network" }; });
+
+    request.then(function (result) {
+      if (result.ok) {
+        var failedEmail = /^FAILED/.test(result.emailStatus || "");
+        finishLead(failedEmail
+          ? (KB.lead.prompts.savedNoEmail[lang] || "").replace("{name}", lead.name)
+          : doneText(), { handoff: handoff, sms: !!lead.smsOptIn });
+      } else {
+        // Keep the conversation in the consent step so the visitor can simply say YES again.
+        leadStep = "consent";
+        addMsg(window.StrykrLead.message(result, "sgp@summitwealth.vip"), "bot");
+        analytics("lead_failed", { reason: result.reason });
+      }
     }).then(function () {
       el.send.disabled = false;
     });
@@ -462,12 +485,6 @@
       showQuick(intent.quick[lang]);
       return;
     }
-    if (intent.action === "book") {
-      addMsg(intent.answer[lang], "bot");
-      addLinkMsg("", t().book, bookingUrl);
-      showQuick(intent.quick[lang]);
-      return;
-    }
     if (intent.action === "handoff") {
       showHuman();
       return;
@@ -498,7 +515,7 @@
     isOpen = true;
     el.panel.hidden = false;
     el.launch.setAttribute("aria-expanded", "true");
-    el.launch.textContent = "Close chat";
+    el.launch.textContent = t().launchClose;
     if (!greeted) {
       greeted = true;
       if (!restore()) {
@@ -513,7 +530,7 @@
     isOpen = false;
     el.panel.hidden = true;
     el.launch.setAttribute("aria-expanded", "false");
-    el.launch.innerHTML = '<span class="dot" aria-hidden="true"></span> Chat with us';
+    el.launch.innerHTML = '<span class="dot" aria-hidden="true"></span> ' + t().launch;
     el.launch.focus();
   }
 
@@ -530,9 +547,7 @@
     if (ev.key === "Escape" && isOpen) closeChat();
   });
 
-  el.lang.textContent = t().langBtn;
-  el.lang.setAttribute("aria-label", t().langAria);
-  el.input.placeholder = t().placeholder;
+  applyChrome();
   showQuick(KB.quickStart[lang]);
 })();
 

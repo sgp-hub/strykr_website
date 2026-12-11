@@ -25,8 +25,7 @@
       field("strykr_utm_medium", payload.utm_medium),
       field("strykr_utm_campaign", payload.utm_campaign),
       field("strykr_channel", payload.channel || "web"),
-      field("strykr_sms_opt_in", payload.smsOptIn ? "true" : "false"),
-      field("strykr_adult_confirmed", payload.adultConfirmed ? "true" : "false")
+      field("strykr_sms_opt_in", payload.smsNoticeShown ? "true" : "false")
     ].filter(function (f) { return f.value !== ""; });
 
     var body = {

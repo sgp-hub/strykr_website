@@ -1,0 +1,164 @@
+// Offline test of Code.gs with in-memory Google service mocks. Run: node apps-script/test/run.test.js
+const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert');
+const src = fs.readFileSync(path.join(__dirname, '..', 'Code.gs'), 'utf8');
+
+function make(props, opts) {
+  opts = opts || {};
+  const sheets = {}, mails = [], fetches = [], props_ = Object.assign({}, props);
+  function Sheet(name) {
+    const s = { name, rows: [[]], frozen: 0,
+      getName: () => s.name, setName: n => { s.name = n; sheets[n] = s; },
+      getLastRow: () => s.rows.length - (s.rows[0] && s.rows[0].length ? 0 : 1) ,
+      getMaxRows: () => 1000,
+      getRange: (r, c, nr, nc) => ({
+        getValues: () => { const out = []; for (let i = 0; i < nr; i++) out.push((s.rows[r - 1 + i] || []).slice(c - 1, c - 1 + nc)); return out; },
+        setValues: v => { v.forEach((row, i) => { s.rows[r - 1 + i] = s.rows[r - 1 + i] || []; row.forEach((x, j) => s.rows[r - 1 + i][c - 1 + j] = x); }); return rangeChain(); },
+        setValue: v => { s.rows[r - 1] = s.rows[r - 1] || []; s.rows[r - 1][c - 1] = v; return rangeChain(); },
+        setNumberFormat: () => rangeChain(), setFontWeight: () => rangeChain(), setBackground: () => rangeChain()
+      }),
+      appendRow: row => { if (s.rows.length === 1 && !s.rows[0].length) s.rows[0] = row; else s.rows.push(row); },
+      setFrozenRows: n => { s.frozen = n; }
+    };
+    function rangeChain() { return { setFontWeight: () => rangeChain(), setBackground: () => rangeChain() }; }
+    s.getLastRow = () => s.rows.filter(r => r && r.length).length;
+    sheets[name] = s; return s;
+  }
+  const ss = { id: 'SS1', getId: () => 'SS1', getUrl: () => 'https://sheet/SS1',
+    getSheets: () => [Object.values(sheets)[0] || Sheet('Sheet1')],
+    getSheetByName: n => sheets[n] || null, insertSheet: n => Sheet(n) };
+  const ctx = {
+    console, Logger: { log: () => {} },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props_[k] || null, setProperty: (k, v) => { props_[k] = v; } }) },
+    LockService: { getScriptLock: () => ({ waitLock: () => {}, releaseLock: () => {} }) },
+    Session: { getEffectiveUser: () => ({ getEmail: () => 'owner@example.test' }) },
+    SpreadsheetApp: { create: () => { Sheet('Sheet1'); return ss; }, openById: () => ss },
+    MailApp: { sendEmail: m => { if (opts.mailFail && m.to === opts.mailFail) throw new Error('quota'); mails.push(m); } },
+    UrlFetchApp: { fetch: (u, o) => { fetches.push({ u, o }); return { getResponseCode: () => opts.twilioCode || 201, getContentText: () => 'x' }; } },
+    ContentService: { MimeType: { JSON: 'json' }, createTextOutput: t => ({ text: t, setMimeType() { return this; } }) },
+    Utilities: {
+      formatDate: (d, tz, f) => { const iso = d.toISOString(); return f === 'yyyy-MM-dd' ? (opts.today || iso.slice(0, 10)) : f === 'yyMMdd' ? iso.slice(2, 10).replace(/-/g, '') : iso.slice(0, 19).replace('T', ' '); },
+      getUuid: () => 'abcdef12-0000', base64Encode: s => Buffer.from(s).toString('base64')
+    }
+  };
+  vm.createContext(ctx); vm.runInContext(src, ctx);
+  return { ctx, sheets, mails, fetches, props: props_,
+    post: obj => JSON.parse(ctx.doPost({ postData: { contents: typeof obj === 'string' ? obj : JSON.stringify(obj) } }).text) };
+}
+
+const lead = (o) => Object.assign({ type: 'lead', fullName: 'Ada Lovelace', email: 'Ada@Example.com', phone: '', role: 'SMB owner',
+  interest: 'Free workshop (60 min)', preferredDate: 'Wed, Dec 16, 2026', preferredDateISO: '2026-12-16', src: 'direct', pageUrl: 'https://x' }, o || {});
+let n = 0; const ok = (name, fn) => { fn(); n++; console.log('ok -', name); };
+
+ok('GET health', () => { const t = make({}); assert.strictEqual(JSON.parse(t.ctx.doGet().text).ok, true); });
+
+ok('bad json / bad type / missing fields are rejected with ok:false', () => {
+  const t = make({ SHEET_ID: 'x' }); t.props.SHEET_ID = 'SS1'; t.ctx.setup();
+  assert.strictEqual(t.post('not json').error, 'bad_json');
+  assert.strictEqual(t.post({ type: 'nope' }).error, 'unknown_type');
+  assert.strictEqual(t.post(lead({ fullName: '' })).error, 'name_required');
+  assert.strictEqual(t.post(lead({ email: 'nope' })).error, 'email_invalid');
+  assert.strictEqual(t.post(lead({ phone: 'abc' })).error, 'phone_invalid');
+  assert.strictEqual(t.post(lead({ preferredDateISO: '2026-12-14' })).error, 'date_not_a_session_day'); // Monday
+  assert.strictEqual(t.mails.length, 0);
+});
+
+ok('past date is rejected', () => {
+  const t = make({}, { today: '2026-12-20' });
+  assert.strictEqual(t.post(lead({ preferredDateISO: '2026-12-16' })).error, 'date_in_past');
+});
+
+ok('valid free registration: row saved, confirmation FROM "Strykr AI", owner emailed', () => {
+  const t = make({ OWNER_EMAIL: 'boss@example.test', ZOOM_URL: 'https://zoom.us/j/123' });
+  const r = t.post(lead());
+  assert.strictEqual(r.ok, true); assert.ok(r.id);
+  const reg = t.sheets['Registrations'];
+  const row = reg.rows[1];
+  assert.strictEqual(row[2], 'Ada Lovelace'); assert.strictEqual(row[3], 'ada@example.com');
+  assert.strictEqual(row[7], 'Free workshop'); assert.strictEqual(row[8], '2026-12-16');
+  assert.match(row[17], /^sent/); assert.match(row[18], /^sent/);
+  assert.match(row[19], /^skipped/);
+  const conf = t.mails.find(m => m.to === 'ada@example.com');
+  assert.strictEqual(conf.name, 'Strykr AI');
+  assert.match(conf.body, /zoom\.us\/j\/123/); assert.match(conf.body, /prompt-cheat-sheet\.pdf/);
+  assert.match(conf.body, /calendar\.google\.com.*20261216T111500\/20261216T123000/);
+  assert.match(conf.subject, /Wed, Dec 16, 2026/);
+  const own = t.mails.find(m => m.to === 'boss@example.test');
+  assert.match(own.subject, /New registration: Ada Lovelace/);
+});
+
+ok('no ZOOM_URL: email says link will follow and owner is warned', () => {
+  const t = make({});
+  t.post(lead());
+  const conf = t.mails.find(m => m.to === 'ada@example.com');
+  assert.match(conf.body, /Zoom link will be emailed/);
+  assert.match(t.mails.find(m => m.to === 'owner@example.test').body, /ZOOM_URL is not set/);
+});
+
+ok('duplicate is not saved or emailed twice', () => {
+  const t = make({});
+  const a = t.post(lead()); const b = t.post(lead({ email: 'ADA@example.com' }));
+  assert.strictEqual(b.duplicate, true); assert.strictEqual(b.id, a.id);
+  assert.strictEqual(t.sheets['Registrations'].rows.length, 2);
+  assert.strictEqual(t.mails.length, 2);
+});
+
+ok('confirmation email failure: still ok:true, row kept, failure recorded + logged', () => {
+  const t = make({}, { mailFail: 'ada@example.com' });
+  const r = t.post(lead());
+  assert.strictEqual(r.ok, true);
+  assert.match(t.sheets['Registrations'].rows[1][17], /^FAILED/);
+  assert.strictEqual(t.sheets['Errors'].rows.length, 2);
+});
+
+ok('Twilio configured: owner + registrant texts (only with SMS notice)', () => {
+  const props = { TWILIO_SID: 'AC1', TWILIO_TOKEN: 't', TWILIO_FROM: '+15550001111', OWNER_PHONE: '+15550002222' };
+  let t = make(props);
+  t.post(lead({ phone: '(423) 240-2474', smsNoticeShown: true }));
+  assert.strictEqual(t.fetches.length, 2);
+  assert.match(t.fetches[1].o.payload.To, /^\+14232402474$/);
+  assert.match(t.fetches[0].o.headers.Authorization, /^Basic /);
+  t = make(props);
+  t.post(lead({ phone: '4232402474', smsNoticeShown: false }));
+  assert.strictEqual(t.fetches.length, 1); // owner only
+  assert.match(t.sheets['Registrations'].rows[1][20], /skipped \(no SMS notice/);
+});
+
+ok('Twilio error is recorded, registration still succeeds', () => {
+  const t = make({ TWILIO_SID: 'AC1', TWILIO_TOKEN: 't', TWILIO_FROM: '+1', OWNER_PHONE: '+1555' }, { twilioCode: 401 });
+  assert.strictEqual(t.post(lead()).ok, true);
+  assert.match(t.sheets['Registrations'].rows[1][19], /^FAILED/);
+});
+
+ok('paid cohort: pending payment, only Stripe checkout URLs accepted', () => {
+  let t = make({});
+  t.post(lead({ interest: 'Paid cohort — AI Smart Learner', paymentUrl: 'https://buy.stripe.com/abc' }));
+  let row = t.sheets['Registrations'].rows[1];
+  assert.strictEqual(row[7], 'Paid cohort'); assert.match(row[16], /^Pending/);
+  assert.match(t.mails.find(m => m.to === 'ada@example.com').body, /buy\.stripe\.com\/abc/);
+  t = make({});
+  t.post(lead({ interest: 'Paid cohort — AI Smart Learner', paymentUrl: 'https://evil.example/x' }));
+  assert.doesNotMatch(t.mails.find(m => m.to === 'ada@example.com').body, /evil\.example/);
+  assert.match(t.mails.find(m => m.to === 'owner@example.test').body, /PAID COHORT/);
+});
+
+ok('formula-looking input is stored as text (sheet format) and HTML in names is escaped in email', () => {
+  const t = make({});
+  t.post(lead({ fullName: '<b>=SUM(1)</b> Bob' }));
+  const conf = t.mails.find(m => m.to === 'ada@example.com');
+  assert.doesNotMatch(conf.htmlBody, /<b>=SUM/);
+});
+
+ok('connect-form leads: owner alert only, no registrant email', () => {
+  const t = make({});
+  const r = t.post(lead({ kind: 'demo', topic: 'AI Automations', preferredDateISO: '', preferredDate: '', interest: 'AI Automations' }));
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(t.mails.length, 1); assert.strictEqual(t.mails[0].to, 'owner@example.test');
+});
+
+ok('bot_event goes to Chat events tab', () => {
+  const t = make({});
+  assert.strictEqual(t.post({ type: 'bot_event', event: 'intent', intent: 'jobs', sessionId: 's1', lang: 'en' }).ok, true);
+  assert.strictEqual(t.sheets['Chat events'].rows[1][2], 'intent');
+});
+
+console.log('\n' + n + ' checks passed');

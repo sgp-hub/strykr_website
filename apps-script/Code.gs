@@ -18,7 +18,7 @@
  * properties). Nothing secret is stored in this file. See SETUP.md.
  */
 
-var VERSION = '2026-12-11';
+var VERSION = '2026-12-11b-zoom-location';
 
 var CFG = {
   SPREADSHEET_NAME: 'Strykr AI - AI Prompt Engineering Campaign - Registrations',

@@ -846,7 +846,8 @@
   /* ---------- tracking source + UTMs ---------- */
   var params = new URLSearchParams(location.search);
   var src = (params.get("src") || "direct").toLowerCase();
-  if (CFG.allowedSources.indexOf(src) === -1) src = "direct";
+  // Print flyers tag every scan as flyer-<placement>; keep those, not "direct".
+  if (CFG.allowedSources.indexOf(src) === -1 && !/^flyer-[a-z0-9-]{1,40}$/.test(src)) src = "direct";
   document.getElementById("src").value = src;
   ["utm_source","utm_medium","utm_campaign"].forEach(function(k){
     document.getElementById(k).value = (params.get(k) || "").slice(0,120);

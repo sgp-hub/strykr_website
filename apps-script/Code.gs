@@ -1028,3 +1028,33 @@ function selfTestPaid() {
   });
   Logger.log('Paid path exercised for ' + me);
 }
+
+/**
+ * Run once to clear test junk from the Registrations tab.
+ * Deletes: @example.com addresses, names starting with TEST / ZZTEST / SelfTest,
+ * and completely blank rows. Never touches a real registration.
+ * Logs every row it removes.
+ */
+function cleanTestRows() {
+  var sh = sheet_(CFG.TAB_REG);
+  var row = sh.getLastRow();
+  if (row < 2) { Logger.log('Sheet is empty. Nothing to clean.'); return; }
+  var values = sh.getRange(2, 1, row - 1, COL['Email']).getValues();
+  var nameCol = COL['Full name'] - 1;
+  var emailCol = COL['Email'] - 1;
+  var removed = [];
+  for (var i = values.length - 1; i >= 0; i--) {
+    var cells = values[i];
+    var name = String(cells[nameCol] || '').trim();
+    var email = String(cells[emailCol] || '').trim().toLowerCase();
+    var blank = cells.every(function (c) { return String(c || '').trim() === ''; });
+    var junk = /@example\.com$/.test(email) || /^(TEST|ZZTEST|SelfTest|Strykr SelfTest|Paid SelfTest)/i.test(name);
+    if (blank || junk) {
+      removed.push((name || '(blank)') + ' / ' + (email || '(no email)'));
+      sh.deleteRow(i + 2);
+    }
+  }
+  Logger.log(removed.length
+    ? 'Removed ' + removed.length + ' test row(s):\n' + removed.join('\n')
+    : 'No test rows found. Nothing removed.');
+}

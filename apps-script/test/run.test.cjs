@@ -42,7 +42,11 @@ function make(props, opts) {
   };
   vm.createContext(ctx); vm.runInContext(src, ctx);
   return { ctx, sheets, mails, fetches, hsFetches, props: props_,
-    post: obj => JSON.parse(ctx.doPost({ postData: { contents: typeof obj === 'string' ? obj : JSON.stringify(obj) } }).text) };
+    post: obj => JSON.parse(ctx.doPost({ postData: { contents: typeof obj === 'string' ? obj : JSON.stringify(obj) } }).text),
+    postStripe: (obj, params) => JSON.parse(ctx.doPost({
+      parameter: params || { stripe: '1', k: props_.STRIPE_HOOK_TOKEN },
+      postData: { contents: typeof obj === 'string' ? obj : JSON.stringify(obj) }
+    }).text) };
 }
 
 const lead = (o) => Object.assign({ type: 'lead', fullName: 'Ada Lovelace', email: 'Ada@Example.com', phone: '', role: 'SMB owner',
@@ -205,6 +209,102 @@ ok('HubSpot: connect leads are pushed too, selftest is not', () => {
 ok('HubSpot property overrides are honoured', () => {
   const t = make({ HUBSPOT_PORTAL: '111', HUBSPOT_FORM: 'abc' }); t.props.SHEET_ID = 'SS1'; t.ctx.setup();
   t.post(lead()); assert.match(t.hsFetches[0].u, /\/111\/abc$/);
+});
+
+ok('one free session per person: a second free date is refused', () => {
+  const t = make({});
+  assert.strictEqual(t.post(lead()).ok, true);
+  const r = t.post(lead({ preferredDate: 'Thu, Dec 17, 2026', preferredDateISO: '2026-12-17' }));
+  assert.strictEqual(r.error, 'free_already_used');
+  assert.strictEqual(t.sheets['Registrations'].rows.length, 2); // header + one row
+  assert.strictEqual(t.mails.length, 2);
+});
+
+ok('the same request id is idempotent, so a double click cannot duplicate a lead', () => {
+  const t = make({});
+  const a = t.post(lead({ requestId: 'req12345678' }));
+  const b = t.post(lead({ requestId: 'req12345678' }));
+  assert.strictEqual(b.duplicate, true); assert.strictEqual(b.id, a.id);
+  assert.strictEqual(t.sheets['Registrations'].rows.length, 2);
+  assert.strictEqual(t.mails.length, 2);
+});
+
+ok('paid buyer gets exactly one free refresher, then the free rule closes', () => {
+  const t = make({});
+  assert.strictEqual(t.post(lead({ interest: 'Paid cohort — AI Smart Learner' })).ok, true);
+  const first = t.post(lead({ preferredDate: 'Thu, Dec 17, 2026', preferredDateISO: '2026-12-17' }));
+  assert.strictEqual(first.ok, true);
+  const refresher = t.post(lead({ preferredDate: 'Fri, Dec 18, 2026', preferredDateISO: '2026-12-18' }));
+  assert.strictEqual(refresher.ok, true); assert.strictEqual(refresher.refresher, true);
+  const third = t.post(lead({ preferredDate: 'Wed, Dec 23, 2026', preferredDateISO: '2026-12-23' }));
+  assert.strictEqual(third.error, 'free_already_used');
+});
+
+ok('phone must contain digits, not just punctuation', () => {
+  const t = make({});
+  assert.strictEqual(t.post(lead({ phone: '() -. () -.' })).error, 'phone_invalid');
+});
+
+ok('refund deadline is exactly 48 hours before the first session, 11:15 MT', () => {
+  const t = make({});
+  const ms = t.ctx.refundDeadlineMs_('2026-12-16');
+  assert.strictEqual(ms, Date.UTC(2026, 11, 16, 11, 15) - 48 * 3600 * 1000);
+});
+
+ok('Stripe webhook: a bad token is rejected', () => {
+  const t = make({ STRIPE_HOOK_TOKEN: 'tok123' });
+  const r = t.postStripe({ type: 'checkout.session.completed', data: { object: { id: 'cs_1' } } }, { stripe: '1', k: 'wrong' });
+  assert.strictEqual(r.ok, false);
+  assert.strictEqual(r.error, 'unauthorized');
+  assert.strictEqual(t.mails.length, 0); // nothing written, nobody emailed
+  assert.ok(!t.sheets['Registrations'] || t.sheets['Registrations'].rows.length <= 1);
+});
+
+ok('Stripe webhook: paid event confirms the seat, emails once, and retries are ignored', () => {
+  const t = make({ STRIPE_HOOK_TOKEN: 'tok123' });
+  t.post(lead({ interest: 'Paid cohort — Vibe Coding That Ships' }));
+  const before = t.mails.length;
+  const ev = { type: 'checkout.session.completed', data: { object: {
+    id: 'cs_test_1', amount_total: 79900, payment_status: 'paid',
+    customer_details: { email: 'ada@example.com', name: 'Ada Lovelace' }
+  } } };
+
+  assert.strictEqual(t.postStripe(ev).ok, true);
+  const reg = t.sheets['Registrations']; const hdr = reg.rows[0]; const row = reg.rows[1];
+  assert.strictEqual(row[hdr.indexOf('Payment status')], 'Paid');
+  assert.strictEqual(row[hdr.indexOf('Seat status')], 'Seat confirmed');
+  assert.strictEqual(row[hdr.indexOf('Amount paid')], '799.00 USD');
+  assert.strictEqual(row[hdr.indexOf('Stripe session')], 'cs_test_1');
+  assert.strictEqual(t.mails.length, before + 2); // buyer + owner
+  assert.match(t.mails.filter(m => m.to === 'ada@example.com').pop().subject, /You are in/);
+
+  assert.strictEqual(t.postStripe(ev).ok, true);
+  assert.strictEqual(t.mails.length, before + 2);
+});
+
+ok('Stripe webhook: unpaid sessions are ignored', () => {
+  const t = make({ STRIPE_HOOK_TOKEN: 'tok123' });
+  t.post(lead({ interest: 'Paid cohort — AI for Academia' }));
+  const r = t.postStripe({ type: 'checkout.session.completed', data: { object: {
+    id: 'cs_unpaid', amount_total: 39900, payment_status: 'unpaid',
+    customer_details: { email: 'ada@example.com' }
+  } } });
+  assert.strictEqual(r.ignored, 'unpaid');
+  assert.match(t.sheets['Registrations'].rows[1][16], /^Pending/);
+});
+
+ok('Stripe webhook: a payment with no registration is recorded, never lost', () => {
+  const t = make({ STRIPE_HOOK_TOKEN: 'tok123' });
+  t.postStripe({ type: 'checkout.session.completed', data: { object: {
+    id: 'cs_x', amount_total: 39900, payment_status: 'paid',
+    customer_details: { email: 'stranger@example.com', name: 'Stranger' }
+  } } });
+  const reg = t.sheets['Registrations']; const hdr = reg.rows[0]; const row = reg.rows[1];
+  assert.strictEqual(row[hdr.indexOf('Payment status')], 'Paid - no registration on file');
+  assert.strictEqual(row[hdr.indexOf('Seat status')], 'Needs registration');
+  assert.strictEqual(row[hdr.indexOf('Amount paid')], '399.00 USD');
+  // The owner must hear about money that arrived without a matching registration.
+  assert.ok(t.mails.some(m => /owner@example\.test/.test(m.to) && /stranger@example\.com/.test(m.body)));
 });
 
 console.log('\n' + n + ' checks passed');

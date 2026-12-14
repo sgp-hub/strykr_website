@@ -18,7 +18,7 @@
  * properties). Nothing secret is stored in this file. See SETUP.md.
  */
 
-var VERSION = '2026-12-11c-hubspot';
+var VERSION = '2026-12-13a-paid-cohorts';
 
 var CFG = {
   SPREADSHEET_NAME: 'Strykr AI - AI Prompt Engineering Campaign - Registrations',
@@ -35,8 +35,32 @@ var CFG = {
   // Public HubSpot form (same IDs the website already contains). Override with the
   // HUBSPOT_PORTAL / HUBSPOT_FORM script properties if the form ever changes.
   HUBSPOT_PORTAL: '246924266',
-  HUBSPOT_FORM: '9bf18716-f601-4c70-8860-0de01e186809'
+  HUBSPOT_FORM: '9bf18716-f601-4c70-8860-0de01e186809',
+  // No refunds inside this many hours of the cohort's first session.
+  REFUND_HOURS: 48,
+  // Re-clicking submit inside this window is treated as the same registration.
+  IDEMPOTENT_MINUTES: 10
 };
+
+var FREE_INTEREST = 'Free workshop (60 min)';
+
+/**
+ * Paid cohorts. `price` is in cents (Stripe amount_total); `link` is the live
+ * Stripe Payment Link. Keep this table and CFG.paymentLinks in index.html in sync.
+ * Refund deadline = first session start (the free workshop the cohort opens with)
+ * minus CFG.REFUND_HOURS.
+ */
+var COHORTS = {
+  'Paid cohort — AI Smart Learner':                { label: 'AI Smart Learner',                price: 29900, link: 'https://buy.stripe.com/fZudR2eXAb3E56UgzfaEE01' },
+  'Paid cohort — The AI-Ready Teacher':            { label: 'The AI-Ready Teacher',            price: 39900, link: 'https://buy.stripe.com/28E3co5n06No42QfvbaEE00' },
+  'Paid cohort — AI for Academia':                 { label: 'AI for Academia',                 price: 39900, link: 'https://buy.stripe.com/28E6oA3eSc7I6aYaaRaEE03' },
+  'Paid cohort — Build Your First Business Agent': { label: 'Build Your First Business Agent', price: 119900, link: 'https://buy.stripe.com/3cI6oAdTw7Rs0QEer7aEE02' },
+  'Paid cohort — Vibe Coding That Ships':          { label: 'Vibe Coding That Ships',          price: 79900, link: 'https://buy.stripe.com/14A14g3eS1t47f25UBaEE04' }
+};
+
+function cohort_(interest) {
+  return COHORTS[String(interest || '')] || null;
+}
 
 var REG_HEADERS = [
   'Submitted (MT)', 'Registration ID', 'Full name', 'Email', 'Phone', 'Role',
@@ -44,8 +68,12 @@ var REG_HEADERS = [
   'UTM medium', 'UTM campaign', 'Channel', 'Phone given (SMS notice shown)',
   'Marketing email opt-in', 'Payment status', 'Confirmation email',
   'Owner email', 'Owner SMS', 'Registrant SMS', 'Visitor time zone',
-  'Page URL', 'Company', 'Topic', 'Message', 'Notes', 'HubSpot'
+  'Page URL', 'Company', 'Topic', 'Message', 'Notes', 'HubSpot',
+  // Appended (never insert above: existing rows would shift).
+  'Request ID', 'Seat status', 'Paid at', 'Amount paid', 'Stripe session',
+  'Refund deadline', 'Refresher'
 ];
+
 var COL = {};
 REG_HEADERS.forEach(function (h, i) { COL[h] = i + 1; });
 
@@ -56,6 +84,11 @@ function doGet() {
 }
 
 function doPost(e) {
+  // Stripe posts here too, on the same deployment: /exec?stripe=1&k=<token>.
+  // Apps Script web apps cannot read request headers, so the shared token in the
+  // URL (plus an optional Stripe API re-check) is the authenticity check.
+  if (e && e.parameter && String(e.parameter.stripe) === '1') return stripeHook_(e);
+
   var lock = LockService.getScriptLock();
   try {
     lock.waitLock(20000);
@@ -84,6 +117,7 @@ function handle_(p) {
     appendEvent_(p);
     return { ok: true };
   }
+  if (p.type === 'paid_status') return paidStatus_(p);
   if (p.type !== 'lead') return { ok: false, error: 'unknown_type' };
 
   var d = clean_(p);
@@ -92,12 +126,46 @@ function handle_(p) {
 
   var sh = sheet_(CFG.TAB_REG);
 
-  var dup = findDuplicate_(sh, d);
-  if (dup) return { ok: true, duplicate: true, id: dup, zoomUrl: d.kind ? '' : prop_('ZOOM_URL') };
+  // Idempotency: the same request id always returns the same answer, so a double
+  // click or a retried timeout never creates a second row or a second email.
+  if (d.requestId) {
+    var same = findByRequestId_(sh, d.requestId);
+    if (same) return okRow_(same, d, true);
+  }
+
+  var history = rowsForEmail_(sh, d.email);
+  var freeCount = history.filter(function (r) { return !r.paid; }).length;
+  var paidCount = history.filter(function (r) { return r.paid; }).length;
+
+  // Same email + same interest: a fast repeat is the same registration, anything
+  // later is a real duplicate and must be shown as an error, not a success.
+  var dup = history.filter(function (r) {
+    return r.interest === d.interest && r.date === (d.dateISO || d.dateLabel);
+  }).pop();
+  if (dup) {
+    if (minutesSince_(dup.when) <= CFG.IDEMPOTENT_MINUTES) return okRow_(dup, d, true);
+    return { ok: false, error: 'already_registered', id: dup.id, interest: d.interest };
+  }
+
+  // One free session per person. A paid buyer earns exactly one free refresher.
+  if (!d.paid) {
+    if (freeCount >= 2 || (freeCount >= 1 && paidCount === 0)) {
+      return {
+        ok: false,
+        error: 'free_already_used',
+        firstFreeDate: (history.filter(function (r) { return !r.paid; })[0] || {}).date || '',
+        paidCohort: paidCount > 0,
+        message: freeCount >= 2
+          ? 'You have already used your free session and your one refresher.'
+          : 'Each person gets one free session.'
+      };
+    }
+  }
 
   var id = 'R' + Utilities.formatDate(new Date(), CFG.TZ, 'yyMMdd') + '-' +
            Utilities.getUuid().slice(0, 6).toUpperCase();
-  var row = buildRow_(d, id);
+  var isRefresher = !d.paid && freeCount >= 1 && paidCount >= 1;
+  var row = buildRow_(d, id, isRefresher);
   sh.appendRow(row);
   var rowNo = sh.getLastRow();
 
@@ -109,8 +177,48 @@ function handle_(p) {
   sh.getRange(rowNo, COL['HubSpot']).setValue(status.hubspot);
 
   // zoomUrl lets the success screen build a calendar link with the Zoom link as its Location.
-  return { ok: true, id: id, duplicate: false, emailStatus: status.registrantEmail, zoomUrl: d.kind ? '' : prop_('ZOOM_URL') };
+  return {
+    ok: true, id: id, duplicate: false, refresher: isRefresher,
+    emailStatus: status.registrantEmail,
+    paid: d.paid,
+    price: d.paid ? cohort_(d.interest).price : 0,
+    paymentUrl: d.paid ? (cohort_(d.interest) || {}).link || '' : '',
+    refundDeadline: d.paid ? refundDeadlineLabel_(d.dateISO) : '',
+    zoomUrl: d.kind || d.paid ? '' : prop_('ZOOM_URL')
+  };
 }
+
+function okRow_(r, d, idempotent) {
+  return {
+    ok: true, duplicate: true, idempotent: !!idempotent, id: r.id,
+    emailStatus: 'already sent',
+    paid: r.paid,
+    price: r.paid && cohort_(r.interest) ? cohort_(r.interest).price : 0,
+    paymentUrl: r.paid && cohort_(r.interest) ? cohort_(r.interest).link : '',
+    refundDeadline: r.paid ? refundDeadlineLabel_(r.date) : '',
+    zoomUrl: r.paid ? '' : prop_('ZOOM_URL')
+  };
+}
+
+/** Lets the success screen confirm a payment that landed a few seconds ago. */
+function paidStatus_(p) {
+  var email = String(p.email || '').trim().toLowerCase();
+  var id = String(p.id || '').trim();
+  if (!email && !id) return { ok: false, error: 'email_required' };
+  var rows = rowsForEmail_(sheet_(CFG.TAB_REG), email);
+  var row = rows.filter(function (r) { return !id || r.id === id; }).pop();
+  if (!row) return { ok: false, error: 'not_found' };
+  var paid = /^paid/i.test(row.payment);
+  return {
+    ok: true,
+    id: row.id,
+    paymentStatus: row.payment,
+    paid: paid,
+    refundDeadline: row.refundDeadline,
+    seat: row.seat
+  };
+}
+
 
 function clean_(p) {
   function s(v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n || 200); }
@@ -142,14 +250,16 @@ function clean_(p) {
     company: s(p.company, 160),
     topic: s(p.topic, 160),
     message: s(p.message, 1000),
-    paymentUrl: /^https:\/\/buy\.stripe\.com\//.test(String(p.paymentUrl || '')) ? String(p.paymentUrl).slice(0, 300) : ''
+    paymentUrl: /^https:\/\/buy\.stripe\.com\//.test(String(p.paymentUrl || '')) ? String(p.paymentUrl).slice(0, 300) : '',
+    requestId: /^[A-Za-z0-9_-]{8,64}$/.test(String(p.requestId || '')) ? String(p.requestId) : ''
   };
 }
 
 function validate_(d) {
   if (!d.fullName || d.fullName.length < 2) return 'name_required';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return 'email_invalid';
-  if (d.phone && !/^[+()\d\s.\-]{7,30}$/.test(d.phone)) return 'phone_invalid';
+  if (d.phone && !validPhone_(d.phone)) return 'phone_invalid';
+  if (!d.kind && d.interest !== FREE_INTEREST && !cohort_(d.interest)) return 'interest_invalid';
   if (d.dateISO) {
     var today = Utilities.formatDate(new Date(), CFG.TZ, 'yyyy-MM-dd');
     if (d.dateISO < today) return 'date_in_past';
@@ -159,22 +269,76 @@ function validate_(d) {
   return '';
 }
 
-function findDuplicate_(sh, d) {
-  var last = sh.getLastRow();
-  if (last < 2) return '';
-  var vals = sh.getRange(2, 1, last - 1, REG_HEADERS.length).getValues();
-  for (var i = vals.length - 1; i >= 0; i--) {
-    var r = vals[i];
-    if (String(r[COL['Email'] - 1]).toLowerCase() === d.email &&
-        String(r[COL['Session interest'] - 1]) === d.interest &&
-        String(r[COL['Preferred date'] - 1]) === (d.dateISO || d.dateLabel)) {
-      return String(r[COL['Registration ID'] - 1]);
-    }
-  }
-  return '';
+/** A phone number must contain at least 7 digits; punctuation alone is not a number. */
+function validPhone_(v) {
+  var s = String(v || '').trim();
+  if (!/^[+()\d\s.\-]{7,30}$/.test(s)) return false;
+  return (s.replace(/\D/g, '').length >= 7);
 }
 
-function buildRow_(d, id) {
+function findDuplicate_(sh, d) {
+  var rows = rowsForEmail_(sh, d.email);
+  var hit = rows.filter(function (r) { return r.interest === d.interest; })[0];
+  return hit ? hit.id : '';
+}
+
+/** One sheet row -> the shape the rest of the script uses. Single source of truth. */
+function regFromRow_(r, rowNumber) {
+  var interest = String(r[COL['Session interest'] - 1]);
+  return {
+    row: rowNumber,
+    id: String(r[COL['Registration ID'] - 1]),
+    name: String(r[COL['Full name'] - 1]),
+    email: String(r[COL['Email'] - 1]).trim().toLowerCase(),
+    interest: interest,
+    paid: /^Paid cohort/i.test(interest),
+    type: String(r[COL['Type'] - 1]),
+    when: String(r[COL['Submitted (MT)'] - 1]),
+    date: String(r[COL['Preferred date'] - 1]),
+    payment: String(r[COL['Payment status'] - 1]),
+    seat: String(r[COL['Seat status'] - 1]),
+    refundDeadline: String(r[COL['Refund deadline'] - 1]),
+    stripeSession: String(r[COL['Stripe session'] - 1]),
+    amount: r[COL['Amount paid'] - 1],
+    requestId: String(r[COL['Request ID'] - 1])
+  };
+}
+
+function allRows_(sh) {
+  var last = sh.getLastRow();
+  if (last < 2) return [];
+  var vals = sh.getRange(2, 1, last - 1, REG_HEADERS.length).getValues();
+  var out = [];
+  for (var i = 0; i < vals.length; i++) {
+    if (!String(vals[i][COL['Email'] - 1]).trim()) continue; // blank/trailing row
+    out.push(regFromRow_(vals[i], i + 2));
+  }
+  return out;
+}
+
+function rowsForEmail_(sh, email) {
+  var want = String(email || '').trim().toLowerCase();
+  if (!want) return [];
+  return allRows_(sh).filter(function (r) { return r.email === want; });
+}
+
+function findByRequestId_(sh, requestId) {
+  if (!requestId) return null;
+  var hits = allRows_(sh).filter(function (r) { return r.requestId === requestId; });
+  return hits.length ? hits[hits.length - 1] : null;
+}
+
+/** Minutes since a 'yyyy-MM-dd HH:mm:ss' stamp written by this script (MT). */
+function minutesSince_(stamp) {
+  try {
+    var parts = String(stamp).split(' ');
+    var ymd = parts[0].split('-'), hms = parts[1].split(':');
+    var ms = zonedToUtc_(+ymd[0], +ymd[1], +ymd[2], +hms[0], +hms[1], CFG.TZ);
+    return (Date.now() - ms) / 60000;
+  } catch (e) { return 1e9; }
+}
+
+function buildRow_(d, id, isRefresher) {
   var r = new Array(REG_HEADERS.length).fill('');
   function put(h, v) { r[COL[h] - 1] = v; }
   put('Submitted (MT)', Utilities.formatDate(new Date(), CFG.TZ, 'yyyy-MM-dd HH:mm:ss'));
@@ -184,7 +348,7 @@ function buildRow_(d, id) {
   put('Phone', d.phone);
   put('Role', d.role);
   put('Session interest', d.interest);
-  put('Type', d.kind ? 'Connect: ' + d.kind : (d.paid ? 'Paid cohort' : 'Free workshop'));
+  put('Type', d.kind ? 'Connect: ' + d.kind : (d.paid ? 'Paid cohort' : (isRefresher ? 'Free refresher' : 'Free workshop')));
   put('Preferred date', d.dateISO || d.dateLabel);
   put('Source', d.src);
   put('UTM source', d.utmSource);
@@ -193,7 +357,7 @@ function buildRow_(d, id) {
   put('Channel', d.channel);
   put('Phone given (SMS notice shown)', d.phone ? (d.smsNoticeShown ? 'yes' : 'no') : '');
   put('Marketing email opt-in', d.marketingOptIn ? 'yes' : 'no');
-  put('Payment status', d.paid ? 'Pending - send/confirm payment' : 'n/a (free)');
+  put('Payment status', d.paid ? 'Pending - awaiting Stripe' : 'n/a (free)');
   put('Confirmation email', 'pending');
   put('Owner email', 'pending');
   put('Owner SMS', 'pending');
@@ -204,8 +368,13 @@ function buildRow_(d, id) {
   put('Company', d.company);
   put('Topic', d.topic);
   put('Message', d.message);
+  put('Request ID', d.requestId);
+  put('Seat status', d.paid ? 'Reserved - unpaid' : 'Confirmed');
+  put('Refund deadline', d.paid ? refundDeadlineLabel_(d.dateISO) : '');
+  put('Refresher', isRefresher ? 'used' : '');
   return r;
 }
+
 
 /* ------------------------------- notifications ------------------------------- */
 
@@ -345,8 +514,15 @@ function sendOwnerEmail_(d, id, regStatus) {
     'Confirmation email to registrant: ' + (regStatus || 'n/a')
   ];
   if (d.message) lines.push('Message: ' + d.message);
-  if (d.paid) lines.push('', 'PAID COHORT - payment is pending. ' +
-    (d.paymentUrl ? 'Checkout link was shown to them.' : 'No checkout link is configured yet: send them a payment link.'));
+  if (d.paid) {
+    var c = cohort_(d.interest);
+    lines.push('', 'PAID COHORT - payment is pending.',
+      'Cohort: ' + (c ? c.label : d.interest),
+      'Price: ' + (c ? '$' + (c.price / 100).toFixed(2) : 'unknown'),
+      'Checkout: ' + ((c && c.link) || d.paymentUrl || 'none configured'),
+      'Refund deadline: ' + (refundDeadlineLabel_(d.dateISO) || 'n/a'),
+      'Seat unlocks automatically when Stripe confirms the payment.');
+  }
   if (!d.kind && !prop_('ZOOM_URL')) lines.push('', 'WARNING: ZOOM_URL is not set, so the confirmation email told them the Zoom link will follow.');
   var sheetUrl = prop_('SHEET_ID') ? 'https://docs.google.com/spreadsheets/d/' + prop_('SHEET_ID') + '/edit' : '';
   if (sheetUrl) lines.push('', 'Sheet: ' + sheetUrl);
@@ -362,6 +538,8 @@ function sendConfirmation_(d, id) {
   var zoom = prop_('ZOOM_URL');
   var replyTo = prop_('REPLY_TO') || ownerEmail_();
   var pretty = d.dateISO ? prettyDate_(d.dateISO) : '';
+  var payLink = d.paymentUrl || (cohort_(d.interest) ? cohort_(d.interest).link : '');
+  var deadline = refundDeadlineLabel_(d.dateISO);
   var subject = d.paid
     ? 'Your spot is saved: ' + d.interest.replace(/^Paid cohort\s*[—-]\s*/i, '')
     : (pretty ? 'You are registered: free AI workshop, ' + pretty : 'You are registered: free AI Prompt Engineering workshop');
@@ -379,7 +557,7 @@ function sendConfirmation_(d, id) {
     '',
     d.paid
       ? 'Thanks for choosing ' + d.interest.replace(/^Paid cohort\s*[—-]\s*/i, '') + '. We saved your spot.' +
-        (d.paymentUrl ? ' Complete your payment here: ' + d.paymentUrl : ' We will email you a secure payment link shortly.')
+        (payLink ? ' Complete your payment here: ' + payLink : ' We will email you a secure payment link shortly.')
       : 'You are registered for the free AI Prompt Engineering workshop.',
     '',
     'When: ' + whenLine,
@@ -390,6 +568,7 @@ function sendConfirmation_(d, id) {
     '',
     'If you cannot attend live, reply to this email and we will send the recording.',
     d.paid ? 'Every cohort starts with this same free workshop.' : '',
+    d.paid && deadline ? 'Refundable until ' + deadline + ' (48 hours before your first session).' : '',
     '',
     'Questions? Just reply to this email.',
     '',
@@ -406,8 +585,8 @@ function sendConfirmation_(d, id) {
     '<p style="margin:0 0 14px">Hi ' + esc_(d.firstName) + ',</p>' +
     '<p style="margin:0 0 14px">' + (d.paid
       ? 'Thanks for choosing <b>' + esc_(d.interest.replace(/^Paid cohort\s*[—-]\s*/i, '')) + '</b>. We saved your spot.' +
-        (d.paymentUrl
-          ? ' <a href="' + esc_(d.paymentUrl) + '" style="color:#1E6C93;font-weight:700">Complete your payment</a>.'
+        (payLink
+          ? ' <a href="' + esc_(payLink) + '" style="color:#047857;font-weight:700">Complete your payment</a>.'
           : ' We will email you a secure payment link shortly.')
       : 'You are registered for the <b>free AI Prompt Engineering workshop</b>.') + '</p>' +
     '<table style="border:1px solid #E3E7EB;border-radius:10px;padding:12px 16px;width:100%;background:#F7F9FB"><tr><td style="font-size:14px">' +
@@ -419,6 +598,7 @@ function sendConfirmation_(d, id) {
     (calUrl ? '<p style="margin:0 0 14px;font-size:14px"><a href="' + esc_(calUrl) + '" style="color:#1E6C93">Add the session to your Google Calendar</a></p>' : '') +
     '<p style="font-size:14px;color:#3C4653">Cannot attend live? Reply to this email and we will send the recording.' +
     (d.paid ? ' Every cohort starts with this same free workshop.' : '') + '</p>' +
+    (d.paid && deadline ? '<p style="font-size:14px;color:#047857"><b>Refundable until ' + esc_(deadline) + '</b> — 48 hours before your first session.</p>' : '') +
     '<p style="font-size:14px;color:#3C4653">Questions? Just reply to this email.</p>' +
     '<p style="margin:18px 0 0;font-size:14px">' + esc_(CFG.SENDER_NAME) + '<br>Lehi, Utah</p>' +
     '<p style="margin:18px 0 0;font-size:11.5px;color:#5B6673">You received this because you registered at ' + CFG.SITE + '/free-intro. This is a one-time confirmation, not a newsletter.</p>' +
@@ -455,7 +635,252 @@ function esc_(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/* ---------------------------------- Twilio ---------------------------------- */
+/* ---------------------------------- Stripe ---------------------------------- */
+
+/**
+ * Stripe webhook. Deploy URL: <web app>/exec?stripe=1&k=<STRIPE_HOOK_TOKEN>.
+ * Subscribe to: checkout.session.completed, checkout.session.async_payment_succeeded,
+ * charge.refunded. Set STRIPE_HOOK_TOKEN (any long random string) in Script
+ * Properties and paste the same value into the webhook URL.
+ *
+ * Optional hardening: set STRIPE_SECRET_KEY and every event is re-read from the
+ * Stripe API before a seat is confirmed, so a spoofed POST cannot mark anyone paid.
+ */
+function stripeHook_(e) {
+  var token = prop_('STRIPE_HOOK_TOKEN');
+  var given = String((e.parameter && e.parameter.k) || '');
+  if (!token || given !== token) {
+    logError_('stripe webhook', 'rejected: bad or missing token');
+    return json_({ ok: false, error: 'unauthorized' });
+  }
+  var raw = (e && e.postData && e.postData.contents) || '';
+  var event;
+  try { event = JSON.parse(raw); } catch (err) {
+    logError_('stripe webhook', 'unreadable body');
+    return json_({ ok: false, error: 'bad_json' });
+  }
+  var type = String(event.type || '');
+  var obj = (event.data && event.data.object) || {};
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(20000); } catch (err) { return json_({ ok: false, error: 'busy' }); }
+  try {
+    if (type === 'checkout.session.completed' || type === 'checkout.session.async_payment_succeeded') {
+      if (String(obj.payment_status || '') !== 'paid') return json_({ ok: true, ignored: 'unpaid' });
+      applyPaid_(verifySession_(obj));
+    } else if (type === 'charge.refunded') {
+      applyRefund_(obj);
+    } else {
+      return json_({ ok: true, ignored: type });
+    }
+  } catch (err) {
+    logError_('stripe ' + type, err);
+    return json_({ ok: false, error: 'handler' });
+  } finally {
+    lock.releaseLock();
+  }
+  return json_({ ok: true });
+}
+
+function verifySession_(obj) {
+  var key = prop_('STRIPE_SECRET_KEY');
+  if (!key || !obj.id) return obj;
+  var res = UrlFetchApp.fetch('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(obj.id), {
+    method: 'get', muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + key }
+  });
+  if (res.getResponseCode() !== 200) throw new Error('Stripe session lookup HTTP ' + res.getResponseCode());
+  return JSON.parse(res.getContentText());
+}
+
+function applyPaid_(s) {
+  var email = String((s.customer_details && s.customer_details.email) || s.customer_email || '').trim().toLowerCase();
+  var name = String((s.customer_details && s.customer_details.name) || '').trim();
+  var amount = Number(s.amount_total || 0);
+  var sessionId = String(s.id || '');
+  var sh = sheet_(CFG.TAB_REG);
+  var rows = email ? rowsForEmail_(sh, email) : [];
+
+  if (rows.some(function (r) { return r.stripeSession === sessionId; })) {
+    return; // Stripe retried the same event: nothing to do.
+  }
+
+  var target = rows.filter(function (r) { return r.paid && !/^paid/i.test(r.payment); }).pop();
+  var now = Utilities.formatDate(new Date(), CFG.TZ, 'yyyy-MM-dd HH:mm:ss');
+
+  if (!target) {
+    // Paid but no matching registration: record it so the money is never lost.
+    var guessed = cohortByAmount_(amount);
+    var id = 'P' + Utilities.formatDate(new Date(), CFG.TZ, 'yyMMdd') + '-' + Utilities.getUuid().slice(0, 6).toUpperCase();
+    var row = new Array(REG_HEADERS.length).fill('');
+    var put = function (h, v) { row[COL[h] - 1] = v; };
+    put('Submitted (MT)', now);
+    put('Registration ID', id);
+    put('Full name', name || '(paid, no name)');
+    put('Email', email);
+    put('Session interest', guessed || 'Paid cohort — unmatched');
+    put('Type', 'Paid cohort');
+    put('Channel', 'stripe');
+    put('Payment status', 'Paid - no registration on file');
+    put('Seat status', 'Needs registration');
+    put('Paid at', now);
+    put('Amount paid', (amount / 100).toFixed(2) + ' USD');
+    put('Stripe session', sessionId);
+    put('HubSpot', 'skipped (payment only)');
+    sh.appendRow(row);
+    sendOwnerEmail_({
+      fullName: name || '(paid, no name)', email: email, phone: '', role: '',
+      interest: guessed || 'Paid cohort — unmatched', paid: true, kind: '', topic: '',
+      dateISO: '', dateLabel: '', src: 'stripe', utmCampaign: '', message: '',
+      paymentUrl: ''
+    }, id, 'n/a (payment only)');
+    logError_('stripe paid without registration', email + ' / ' + sessionId);
+    return;
+  }
+
+  var cohort = cohort_(target.interest);
+  var note = cohort && amount && amount !== cohort.price
+    ? 'Paid - AMOUNT MISMATCH (' + (amount / 100).toFixed(2) + ' vs ' + (cohort.price / 100).toFixed(2) + ')'
+    : 'Paid';
+
+  sh.getRange(target.row, COL['Payment status']).setValue(note);
+  sh.getRange(target.row, COL['Seat status']).setValue('Seat confirmed');
+  sh.getRange(target.row, COL['Paid at']).setValue(now);
+  sh.getRange(target.row, COL['Amount paid']).setValue((amount / 100).toFixed(2) + ' USD');
+  sh.getRange(target.row, COL['Stripe session']).setValue(sessionId);
+
+  sendPaidEmail_(target, cohort, amount, s);
+}
+
+function applyRefund_(charge) {
+  var email = String((charge.billing_details && charge.billing_details.email) || '').trim().toLowerCase();
+  if (!email) return;
+  var sh = sheet_(CFG.TAB_REG);
+  var target = rowsForEmail_(sh, email).filter(function (r) { return /^paid/i.test(r.payment); }).pop();
+  if (!target) { logError_('stripe refund', 'no paid row for ' + email); return; }
+  sh.getRange(target.row, COL['Payment status']).setValue('Refunded');
+  sh.getRange(target.row, COL['Seat status']).setValue('Released (refunded)');
+  try {
+    MailApp.sendEmail({
+      to: ownerEmail_(),
+      subject: 'Refunded: ' + email,
+      body: 'Stripe reports a refund for ' + email + ' (' + target.interest + ', registration ' + target.id + ').\n' +
+            'The seat is released in the Sheet and the refund deadline was ' + (target.refundDeadline || 'not set') + '.',
+      name: CFG.SENDER_NAME + ' payments'
+    });
+  } catch (err) { logError_('refund owner email', err); }
+}
+
+function cohortByAmount_(amount) {
+  var keys = Object.keys(COHORTS);
+  for (var i = 0; i < keys.length; i++) if (COHORTS[keys[i]].price === amount) return keys[i];
+  return '';
+}
+
+function tzOffsetMin_(ms, tz) {
+  var p = Utilities.formatDate(new Date(ms), tz, 'yyyy-MM-dd HH:mm:ss').split(/[- :]/);
+  return (Date.UTC(+p[0], +p[1] - 1, +p[2], +p[3], +p[4], +p[5]) - ms) / 60000;
+}
+
+function zonedToUtc_(y, mo, d, h, mi, tz) {
+  var guess = Date.UTC(y, mo - 1, d, h, mi);
+  var off = tzOffsetMin_(guess, tz), t = guess - off * 60000;
+  var off2 = tzOffsetMin_(t, tz);
+  if (off2 !== off) t = guess - off2 * 60000;
+  return t;
+}
+
+function refundDeadlineMs_(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ''))) return 0;
+  var p = iso.split('-');
+  return zonedToUtc_(+p[0], +p[1], +p[2], 11, 15, CFG.TZ) - CFG.REFUND_HOURS * 3600000;
+}
+
+function refundDeadlineLabel_(iso) {
+  var ms = refundDeadlineMs_(iso);
+  if (!ms) return '';
+  return Utilities.formatDate(new Date(ms), CFG.TZ, 'EEE, MMM d, yyyy h:mm a') + ' MT';
+}
+
+function sendPaidEmail_(reg, cohort, amount, session) {
+  var label = cohort ? cohort.label : reg.interest;
+  var zoom = prop_('ZOOM_URL');
+  var money = (amount / 100).toFixed(2);
+  var when = reg.date ? prettyDate_(reg.date) + ', 11:15 AM - 12:30 PM Mountain Time' : 'your cohort kickoff (we will confirm the date by email)';
+  var deadline = reg.refundDeadline || refundDeadlineLabel_(reg.date);
+
+  var text = [
+    'Hi ' + (reg.name || '').split(' ')[0] + ',',
+    '',
+    'Payment received: $' + money + ' for ' + label + '. Your seat is confirmed.',
+    '',
+    'What you get:',
+    '- 4 live weekly sessions with the instructor',
+    '- Your prompts, agents and workflows reviewed in the room',
+    '- The full prompt library and session recordings',
+    '- One free refresher seat in any cohort within 12 months',
+    '',
+    'Your cohort opens with the free workshop: ' + when + '.',
+    zoom ? 'Zoom link: ' + zoom : 'We will email your Zoom link before the first session.',
+    '',
+    'Refunds: full refund until ' + deadline + ' (48 hours before your first session). After that the seat is committed.',
+    'To request a refund, reply to this email.',
+    '',
+    'Questions? Just reply.',
+    '',
+    CFG.SENDER_NAME,
+    '(A Strykr AI program operated by Summit Wealth Builders LLC)'
+  ].join('\n');
+
+  var html =
+    '<div style="font-family:Arial,Helvetica,sans-serif;color:#212121;max-width:560px;margin:0 auto;line-height:1.55">' +
+    '<div style="background:#050B18;padding:18px 24px;border-radius:12px 12px 0 0;color:#fff;font-weight:900;letter-spacing:.04em">STRYKR AI</div>' +
+    '<div style="border:1px solid #E3E7EB;border-top:0;border-radius:0 0 12px 12px;padding:24px">' +
+    '<p style="margin:0 0 6px;color:#047857;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px">Payment received</p>' +
+    '<h2 style="margin:0 0 12px;font-size:24px;color:#050B18">You are in: ' + esc_(label) + '</h2>' +
+    '<p style="margin:0 0 14px">$' + esc_(money) + ' paid. Your seat is confirmed and your name is on the roster.</p>' +
+    '<table style="border:1px solid #E3E7EB;border-radius:10px;padding:12px 16px;width:100%;background:#F7F9FB"><tr><td style="font-size:14px">' +
+    '<b>First session:</b> ' + esc_(when) + '<br>' +
+    (zoom ? '<b>Zoom:</b> <a href="' + esc_(zoom) + '" style="color:#047857">' + esc_(zoom) + '</a>' : '<b>Zoom:</b> emailed before the first session') +
+    '</td></tr></table>' +
+    '<p style="margin:16px 0 8px;font-weight:700">What you get</p>' +
+    '<ul style="margin:0 0 16px;padding-left:20px;font-size:14px">' +
+    '<li>4 live weekly sessions with the instructor</li>' +
+    '<li>Your prompts, agents and workflows reviewed in the room</li>' +
+    '<li>The full prompt library and every session recording</li>' +
+    '<li>One free refresher seat in any cohort within 12 months</li>' +
+    '</ul>' +
+    '<p style="margin:0 0 8px;font-size:14px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:12px">' +
+    '<b>Refunds:</b> full refund until <b>' + esc_(deadline) + '</b> (48 hours before your cohort’s first session). ' +
+    'After that the seat is committed. Reply to this email to request one.</p>' +
+    '<p style="font-size:14px;color:#3C4653">Questions? Just reply to this email.</p>' +
+    '<p style="margin:18px 0 0;font-size:14px">' + esc_(CFG.SENDER_NAME) + '</p>' +
+    '<p style="margin:6px 0 0;font-size:11.5px;color:#5B6673">A Strykr AI program operated by Summit Wealth Builders LLC. ' +
+    'Stripe session ' + esc_(String(session && session.id || '')) + '.</p>' +
+    '</div></div>';
+
+  MailApp.sendEmail({
+    to: String((session.customer_details && session.customer_details.email) || '').toLowerCase(),
+    subject: 'You are in: ' + label + ' (payment received)',
+    body: text, htmlBody: html,
+    name: CFG.SENDER_NAME,
+    replyTo: prop_('REPLY_TO') || ownerEmail_()
+  });
+
+  try {
+    MailApp.sendEmail({
+      to: ownerEmail_(),
+      subject: 'PAID: ' + label + ' — $' + money,
+      body: 'Stripe confirmed a payment.\n\nName: ' + String((session.customer_details && session.customer_details.name) || '') +
+        '\nEmail: ' + String((session.customer_details && session.customer_details.email) || '') +
+        '\nCohort: ' + label + '\nAmount: $' + money +
+        '\nRegistration: ' + reg.id + '\nRefund deadline: ' + deadline +
+        '\nStripe session: ' + String(session.id || ''),
+      name: CFG.SENDER_NAME + ' payments'
+    });
+  } catch (err) { logError_('paid owner email', err); }
+}
+
+
 
 function twilioReady_() {
   return !!(prop_('TWILIO_SID') && prop_('TWILIO_TOKEN') && prop_('TWILIO_FROM'));
@@ -572,4 +997,34 @@ function selfTest() {
     pageUrl: 'apps-script-editor'
   });
   Logger.log(JSON.stringify(res));
+}
+
+/** Run once: prints the exact Stripe webhook URL and stores STRIPE_HOOK_TOKEN. */
+function showWebhookUrl() {
+  var token = prop_('STRIPE_HOOK_TOKEN');
+  if (!token) {
+    token = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
+    props_().setProperty('STRIPE_HOOK_TOKEN', token);
+  }
+  var url = ScriptApp.getService().getUrl();
+  Logger.log('Paste this into Stripe > Developers > Webhooks (add endpoint):\n' +
+    url + '?stripe=1&k=' + token);
+  Logger.log('Events: checkout.session.completed, checkout.session.async_payment_succeeded, charge.refunded');
+}
+
+/** Dry run of the paid path: registers a cohort seat for YOUR email, then marks it paid. */
+function selfTestPaid() {
+  var me = ownerEmail_();
+  var interest = 'Paid cohort — Vibe Coding That Ships';
+  var res = handle_({
+    type: 'lead', fullName: 'Paid SelfTest', email: me, interest: interest,
+    preferredDate: 'Any date', src: 'selftest', channel: 'selftest',
+    pageUrl: 'apps-script-editor'
+  });
+  Logger.log(JSON.stringify(res));
+  applyPaid_({
+    id: 'cs_test_' + Date.now(), amount_total: 79900,
+    customer_details: { email: me, name: 'Paid SelfTest' }
+  });
+  Logger.log('Paid path exercised for ' + me);
 }

@@ -17,34 +17,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.strykrai.com/og/connect.png">
   
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            cyber: {
-              50: '#f0f9ff',
-              400: '#38bdf8',
-              500: '#06b6d4',
-              accent: '#8b5cf6',
-              orange: '#f97316'
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Tailwind CSS (prebuilt, see tailwind.connect.config.js) -->
+  <link rel="stylesheet" href="/connect.css">
   <!-- FontAwesome & Google Fonts -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/site-chrome.css">
   
   <style>
@@ -327,7 +306,7 @@
       </div>
 
       <p class="text-[10px] text-slate-500">
-        We’ll use these details to respond to your demo request. <a href="https://www.strykrai.com/" class="text-orange-400 underline">Privacy policy</a>
+        We’ll use these details to respond to your demo request. <a href="/privacy.html" target="_blank" rel="noopener" class="text-orange-400 underline">Privacy Notice</a>
       </p>
 
       <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 font-bold text-xs text-white transition-all">Request free demo</button>
@@ -365,7 +344,7 @@
       </div>
 
       <p class="text-[10px] text-slate-500">
-        <a href="https://www.strykrai.com/" class="text-cyan-400 underline">Read our privacy policy</a>
+        <a href="/privacy.html" target="_blank" rel="noopener" class="text-cyan-400 underline">Read our Privacy Notice</a>
       </p>
 
       <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 font-bold text-xs text-white transition-all">Subscribe</button>
@@ -395,21 +374,37 @@
       });
     });
 
+    // Click the dimmed backdrop to close (clicks inside the card do not close it)
+    document.querySelectorAll("dialog").forEach(function (dialog) {
+      dialog.addEventListener("click", function (ev) {
+        if (ev.target !== dialog) return;
+        var r = dialog.getBoundingClientRect();
+        var inside = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+        if (!inside) dialog.close();
+      });
+    });
+
     // Source tag from ?source= (defaults for the QR/connect flows)
     var params = new URLSearchParams(location.search);
     var source = (params.get("source") || "qr-connect").slice(0, 120);
 
     // Submit demo / subscribe requests to the shared leads endpoint
     document.querySelectorAll("[data-lead-form]").forEach(function (form) {
+      var inFlight = false;
       form.addEventListener("submit", function (event) {
         event.preventDefault();
+        if (inFlight) return; // Enter twice must not send twice
 
         var button = form.querySelector('[type="submit"]');
         var status = form.querySelector(".status");
         var data = Object.fromEntries(new FormData(form));
 
-        // Honeypot: silently ignore bots
-        if (data.website) { form.reset(); return; }
+        // Honeypot: bots get nothing useful, humans get told why nothing sent.
+        if (data.website) {
+          status.className = "status text-xs font-medium text-center text-rose-400 mt-2";
+          status.textContent = "We could not verify this form, so nothing was sent. Refresh the page and try again, or email sgp@summitwealth.vip.";
+          return;
+        }
 
         var kind = data.type || "lead";
         var emailOptIn = form.elements.newsletterConsent ? form.elements.newsletterConsent.checked : false;
@@ -446,6 +441,7 @@
           return;
         }
 
+        inFlight = true;
         button.disabled = true;
         status.className = "status text-xs font-medium text-center text-cyan-400 mt-2";
         status.textContent = "Saving...";
@@ -462,6 +458,7 @@
             status.className = "status text-xs font-medium text-center text-rose-400 mt-2";
             status.textContent = window.StrykrLead.message(result);
           }
+          inFlight = false;
           button.disabled = false;
         });
       });

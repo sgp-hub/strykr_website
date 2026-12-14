@@ -124,8 +124,8 @@ window.STRYKR_KB = {
         es: ["reembolso", "cancelar", "cancelacion", "cancelación", "devolucion", "devolución", "dinero de vuelta"]
       },
       answer: {
-        en: "Full refund up to 7 days before your cohort starts. Email sgp@summitwealth.vip to request one.",
-        es: "Reembolso completo hasta 7 días antes de que comience tu cohorte. Escribe a sgp@summitwealth.vip para solicitarlo."
+        en: "Paid cohorts are fully refundable until 48 hours before your cohort's first session. After that the seat is committed, because the cohort is capped. Email sgp@summitwealth.vip to request one. The free workshop has nothing to refund.",
+        es: "Las cohortes pagadas son totalmente reembolsables hasta 48 horas antes de la primera sesión de tu cohorte. Después de eso el lugar queda comprometido, porque la cohorte es limitada. Escribe a sgp@summitwealth.vip para solicitarlo. El taller gratuito no tiene nada que reembolsar."
       },
       quick: {
         en: ["How much does it cost?", "Contact a human"],
@@ -340,8 +340,8 @@ window.STRYKR_KB = {
       yesNo: { en: "Please reply YES or SKIP.", es: "Responde SÍ u OMITIR." }
     },
     consentText: {
-      en: "By continuing you agree to the Privacy Notice at /privacy.html. We do not sell your data.",
-      es: "Al continuar aceptas el Aviso de Privacidad en /privacy.html. No vendemos tus datos."
+      en: "By continuing you agree to our Privacy Notice (the link is at the bottom of the chat and in the page footer). We do not sell your data.",
+      es: "Al continuar aceptas nuestro Aviso de Privacidad (el enlace está al pie del chat y en el pie de la página). No vendemos tus datos."
     }
   }
 };

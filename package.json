@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:connect": "tailwindcss -c tailwind.connect.config.js -i tailwind/connect.src.css -o public/connect.css --minify",
     "preview": "vite preview"
   },
   "dependencies": {

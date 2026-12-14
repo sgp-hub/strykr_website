@@ -65,7 +65,7 @@
       namePlaceholder: "Your full name",
       leadPrompt: "You can also use the form on this page:",
       humanPrompt: "Email sgp@summitwealth.vip or call/text +1 (404) 909-0073.",
-      consent: "By continuing you agree to the Privacy Notice at /privacy.html. We do not sell your data.",
+      consent: "By continuing you agree to our Privacy Notice (the link is at the bottom of the chat). We do not sell your data.",
       langSet: "Language: English.",
       form: "Use the form on the page",
       human: "Contact a human",
@@ -114,16 +114,34 @@
   function isNo(s) { var n = normalize(s); return t().no.indexOf(n) !== -1; }
   function isSkip(s) { var n = normalize(s); return t().skip.indexOf(n) !== -1; }
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim()); }
-  function validPhone(v) { return /^[+()\d\s.\-]{7,30}$/.test(String(v || "").trim()); }
+  function validPhone(v) {
+    var s = String(v || "").trim();
+    return /^[+()\d\s.\-]{7,30}$/.test(s) && s.replace(/\D/g, "").length >= 7;
+  }
+
+  /* Whole-word matching only: "hi" must never match inside "which", and "hola"
+     must never match inside "scholarship". */
+  function hasTerm(n, term) {
+    if (!term) return false;
+    var i = n.indexOf(term);
+    while (i !== -1) {
+      var before = i === 0 ? " " : n.charAt(i - 1);
+      var after = i + term.length >= n.length ? " " : n.charAt(i + term.length);
+      if (!/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after)) return true;
+      i = n.indexOf(term, i + 1);
+    }
+    return false;
+  }
 
   var ES_MARKERS = ["hola", "buenas", "cuando", "cuándo", "precio", "cuesta", "gratis", "sesion", "sesión", "necesito", "puedo", "donde", "dónde", "gracias", "correo", "telefono", "teléfono", "reservar", "inscribir", "hablar", "persona", "nino", "niño", "hijo", "hija", "reembolso", "grabacion", "grabación", "espanol", "español", "cuanto", "cuánto", "idioma", "clase", "curso"];
   var EN_MARKERS = ["hello", "when", "price", "cost", "free", "need", "register", "refund", "recording", "privacy", "contact", "human", "spanish", "session", "date", "time", "class", "course", "book", "link"];
   function detectLang(text) {
     var n = normalize(text), es = 0, en = 0, i;
-    for (i = 0; i < ES_MARKERS.length; i++) if (n.indexOf(normalize(ES_MARKERS[i])) !== -1) es++;
-    for (i = 0; i < EN_MARKERS.length; i++) if (n.indexOf(normalize(EN_MARKERS[i])) !== -1) en++;
-    if (es > en && es > 0) return "es";
-    if (en > es && en > 0) return "en";
+    for (i = 0; i < ES_MARKERS.length; i++) if (hasTerm(n, normalize(ES_MARKERS[i]))) es++;
+    for (i = 0; i < EN_MARKERS.length; i++) if (hasTerm(n, normalize(EN_MARKERS[i]))) en++;
+    if (es === 0 && en === 0) return null;
+    if (es > en) return "es";
+    if (en > es) return "en";
     return null;
   }
 
@@ -135,7 +153,7 @@
       var weight = (L === lang) ? 1 : 0.55;
       keys.forEach(function (k) {
         var nk = normalize(k);
-        if (nk && n.indexOf(nk) !== -1) {
+        if (nk && hasTerm(n, nk)) {
           score += weight * (nk.indexOf(" ") !== -1 ? 2.2 : 1);
         }
       });
@@ -249,8 +267,11 @@
   function setLang(next, manual) {
     if (next !== "en" && next !== "es") return;
     lang = next;
-    if (manual) langLocked = true;
-    localStorage.setItem(langKey, lang);
+    if (manual) {
+      langLocked = true;
+      // Only a deliberate choice is remembered; a guess must never stick.
+      localStorage.setItem(langKey, lang);
+    }
     applyChrome();
     if (manual) addSys(t().langSet);
     if (mode !== "lead") showQuick(KB.quickStart[lang]);

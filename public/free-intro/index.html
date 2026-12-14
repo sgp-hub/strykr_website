@@ -9,7 +9,7 @@
 <meta property="og:title" content="AI Prompt Engineering Campaign — Free Workshop | STRYKR AI">
 <meta property="og:description" content="Free live workshop on Zoom, every Wed–Fri through June 2027. Register and get the prompt cheat sheet.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="StRyKr Ai">
+<meta property="og:site_name" content="Strykr AI">
 <meta property="og:url" content="https://www.strykrai.com/free-intro">
 <meta property="og:image" content="https://www.strykrai.com/og/free-intro.png">
 <meta property="og:image:width" content="1200">
@@ -23,16 +23,23 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#050B18;
     --navy-2:#0B1526;
-    --blue:#1E6C93;
-    --blue-2:#226E93;
-    --blue-dark:#175873;
-    --cyan:#49AAD4;
-    --peach:#E8B4A0;
+    --emerald:#047857;
+    --emerald-2:#059669;
+    --emerald-dark:#065F46;
+    --mint:#ECFDF5;
+    --mint-line:#A7F3D0;
+    --rose:#B76E79;
+    --rose-light:#E8C4C4;
+    --blue:#047857;
+    --blue-2:#047857;
+    --blue-dark:#065F46;
+    --cyan:#10B981;
+    --peach:#E8C4C4;
     --peach-ink:#2A120B;
     --ink:#212121;
     --muted:#5B6673;
@@ -42,12 +49,14 @@
     --line:#E3E7EB;
     --ok:#1E7A4B;
     --err:#B42318;
+    --err-hot:#DC2626;
     --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
-    --sans:"Lato", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     --radius:16px;
     --shadow:0 18px 50px rgba(5,11,24,.10);
     --max:1120px;
   }
+  [hidden]{display:none!important}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -72,7 +81,7 @@
   nav.main a{color:#DDE5EE;font-size:15px;font-weight:400}
   nav.main a:hover{color:#fff;text-decoration:none}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;line-height:1.2;padding:13px 22px;border-radius:10px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:background .18s,transform .18s,box-shadow .18s}
-  .btn:hover{background:var(--blue-dark);text-decoration:none;transform:translateY(-1px);box-shadow:0 8px 22px rgba(30,108,147,.28)}
+  .btn:hover{background:var(--blue-dark);text-decoration:none;transform:translateY(-1px);box-shadow:0 8px 22px rgba(4,120,87,.28)}
   .btn:active{transform:translateY(0)}
   .btn-peach{background:var(--peach);color:var(--navy);border-color:var(--peach)}
   .btn-peach:hover{background:#f0c6b5;color:var(--navy)}
@@ -88,8 +97,8 @@
 
   /* Hero */
   .hero{background:
-    radial-gradient(900px 420px at 85% 0%, rgba(73,170,212,.18), transparent 60%),
-    radial-gradient(700px 360px at 0% 100%, rgba(232,180,160,.20), transparent 65%),
+    radial-gradient(900px 420px at 85% 0%, rgba(4,120,87,.16), transparent 60%),
+    radial-gradient(700px 360px at 0% 100%, rgba(183,110,121,.16), transparent 65%),
     linear-gradient(180deg,#F7F9FB 0%, #FFFFFF 100%);
     border-bottom:1px solid var(--line)}
   .hero-inner{display:grid;grid-template-columns:1.35fr .85fr;gap:48px;align-items:center;padding:64px 0 56px}
@@ -110,7 +119,7 @@
   .hero-card .btn{width:100%}
   .hero-card .micro{font-size:12px;color:#93A1B1;margin:12px 0 0;text-align:center}
   @media (max-width:900px){.hero-inner{grid-template-columns:1fr;gap:34px;padding:44px 0 40px}}
-  @media (max-width:560px){.hero-facts{grid-template-columns:1fr;gap:12px}.hero-facts li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}.hero-facts span{margin-top:0;text-align:right}}
+  @media (max-width:760px){.hero-facts{grid-template-columns:1fr;gap:12px}.hero-facts li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}.hero-facts span{margin-top:0;text-align:right}}
 
   /* Sections */
   .section{padding:72px 0}
@@ -122,7 +131,7 @@
   /* Cards */
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(5,11,24,.02)}
-  .card .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-2);background:#E8F2F7;border:1px solid #C9E1EC;padding:5px 10px;border-radius:999px;margin:0 0 14px}
+  .card .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-2);background:#ECFDF5;border:1px solid #A7F3D0;padding:5px 10px;border-radius:999px;margin:0 0 14px}
   .card h3{font-size:21px;line-height:1.2;margin:0 0 6px;color:var(--navy)}
   .card .audience{font-size:13px;color:var(--muted);margin:0 0 14px}
   .card .price{font-family:var(--serif);font-size:34px;color:var(--navy);margin:0 0 14px;line-height:1}
@@ -131,8 +140,8 @@
   .card li{position:relative;padding-left:24px;font-size:14.5px;color:#3C4653;line-height:1.4}
   .card li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:7px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
   .card .btn{margin-top:auto;width:100%}
-  .card-free{border:2px solid var(--blue);background:linear-gradient(180deg,#F3F9FC,#fff)}
-  .card-free .tag{color:#0E4C66;background:#D7ECF5;border-color:#AFD8E9}
+  .card-free{border:2px solid var(--blue);background:linear-gradient(180deg,#F0FDF9,#fff)}
+  .card-free .tag{color:#065F46;background:#D1FAE5;border-color:#6EE7B7}
   .card-free .price{color:var(--blue-2)}
   @media (max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:620px){.cards{grid-template-columns:1fr}}
@@ -151,7 +160,7 @@
   label{font-size:14px;font-weight:700;color:var(--navy)}
   label .opt{font-weight:400;color:var(--muted)}
   input,select{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1.5px solid #C9D2DC;border-radius:9px;padding:11px 12px;width:100%;min-height:46px}
-  input:focus,select:focus{border-color:var(--blue);outline:3px solid rgba(73,170,212,.25);outline-offset:0}
+  input:focus,select:focus{border-color:var(--blue);outline:3px solid rgba(16,185,129,.30);outline-offset:0}
   input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--err);background:#FFF7F6}
   .err{font-size:12.5px;color:var(--err);min-height:0}
   .err:empty{display:none}
@@ -163,20 +172,35 @@
   .submit-row{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
   .submit-row .btn{min-width:220px}
   .form-note{font-size:12px;color:var(--muted);margin:0}
-  .alert{border-radius:10px;padding:12px 14px;font-size:14px;margin-top:16px}
-  .alert.err{background:#FFF1F0;border:1px solid #F5C2BE;color:#7A271A}
-  .alert.ok{background:#EAF7F0;border:1px solid #B7E4CC;color:#14532D}
-  .success{display:none;background:#F3F9FC;border:1px solid #C9E1EC;border-radius:var(--radius);padding:28px;text-align:left}
+  .alert{border-radius:12px;padding:14px 16px;font-size:14px;margin:0 0 16px;line-height:1.45}
+  .alert.err{background:#FFF1F1;border:2px solid var(--err-hot);color:#7A1010;font-weight:600;box-shadow:0 0 0 3px rgba(220,38,38,.13),0 0 24px rgba(220,38,38,.16)}
+  .alert.err a{color:#7A1010}
+  .alert.ok{background:#ECFDF5;border:1px solid #A7F3D0;color:#14532D}
+  .alert-code{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.7;margin-bottom:5px}
+  .success{display:none;background:#F0FDF9;border:1px solid #A7F3D0;border-radius:var(--radius);padding:28px;text-align:left}
   .success.show{display:block}
   .success h3{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--navy);margin:0 0 8px}
   .success p{color:#3C4653}
   .success .btn{margin-top:8px}
   .success .fine{font-size:12.5px;color:var(--muted);margin-top:16px}
+  .btn-pay{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#059669,#047857);color:#fff;font-weight:800;font-size:17px;padding:16px 26px;border-radius:12px;border:1px solid rgba(4,120,87,.4);cursor:pointer;text-decoration:none;box-shadow:0 12px 26px rgba(4,120,87,.26)}
+  .btn-pay:hover{background:linear-gradient(135deg,#047857,#065F46);text-decoration:none;color:#fff}
+  .pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 0}
+  .pay-opt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left}
+  .pay-opt b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);margin:0 0 4px}
+  .pay-opt span{display:block;font-size:13px;color:#26303B;word-break:break-word;font-weight:700}
+  .benefits{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:9px}
+  .benefits li{position:relative;padding-left:26px;font-size:15px;color:#26303B}
+  .benefits li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:7px;border-left:2px solid var(--emerald);border-bottom:2px solid var(--emerald);transform:rotate(-45deg)}
+  .refund-line{background:#fff;border:1px solid var(--mint-line);border-left:4px solid var(--emerald);border-radius:10px;padding:12px 14px;font-size:14px;color:#14532D;margin:16px 0 0}
+  .refund-line b{color:var(--emerald-dark)}
+  .paid-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+  @media (max-width:620px){.pay-grid{grid-template-columns:1fr}}
   @media (max-width:900px){.register-grid{grid-template-columns:1fr;gap:30px}}
   @media (max-width:560px){.form-grid{grid-template-columns:1fr}}
 
   /* Cheat-sheet badge, date picker, notices */
-  .badge{display:inline-flex;align-items:center;gap:9px;background:#E8F2F7;border:1px solid #AFD8E9;color:#0E4C66;font-weight:700;font-size:13.5px;line-height:1.3;border-radius:999px;padding:8px 15px;margin:0 0 20px}
+  .badge{display:inline-flex;align-items:center;gap:9px;background:#ECFDF5;border:1px solid #6EE7B7;color:#065F46;font-weight:700;font-size:13.5px;line-height:1.3;border-radius:999px;padding:8px 15px;margin:0 0 20px}
   .badge svg{flex:0 0 auto}
   .date-chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{font:inherit;font-size:14px;font-weight:700;color:var(--blue-dark);background:#fff;border:1.5px solid #C9D2DC;border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
@@ -260,7 +284,13 @@
   .chat-form button:disabled{opacity:.55;cursor:not-allowed}
   .chat-privacy{margin:0;padding:0 14px 12px;background:#fff;font-size:10.5px;color:var(--muted)}
   .chat-privacy a{text-decoration:underline}
-  @media (max-width:520px){.chat-panel{right:8px;left:8px;width:auto;bottom:74px;max-height:calc(100vh - 96px)}.chat-launch{right:12px;bottom:12px}}
+  @media (max-width:640px){
+    .chat-panel{right:8px;left:8px;width:auto;bottom:70px;max-height:calc(100vh - 92px)}
+    .chat-launch{right:12px;bottom:12px;padding:11px 16px;font-size:14px}
+    body{padding-bottom:72px}
+    #register{padding-bottom:100px}
+    .submit-row .btn{width:100%;min-width:0}
+  }
 
   @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
@@ -298,7 +328,7 @@
         </div>
         <ul class="hero-facts">
           <li><b>Every Wed–Fri</b><span>Dec 9, 2026 – Jun 30, 2027</span></li>
-          <li><b>11:15 AM–12:30 PM MT</b><span>75 minutes each</span><span class="local-time js-local-time" hidden></span></li>
+          <li><b>11:15 AM–12:30 PM MT</b><span>60-min session in a 75-min block</span><span class="local-time js-local-time" hidden></span></li>
           <li><b>Live on Zoom</b><span>Link sent after you register</span></li>
         </ul>
       </div>
@@ -337,7 +367,7 @@
           <p class="tag">4-week cohort</p>
           <h3>AI Smart Learner</h3>
           <p class="audience">Students (K-12 &amp; college)</p>
-          <p class="price">$299 <small>USD · payment plan available</small></p>
+          <p class="price">$299 <small>USD · one-time payment</small></p>
           <ul>
             <li>Prompts that tutor, not just answer</li>
             <li>Summarize and outline, then verify</li>
@@ -351,7 +381,7 @@
           <p class="tag">4-week cohort</p>
           <h3>The AI-Ready Teacher</h3>
           <p class="audience">K-12 teachers &amp; educators</p>
-          <p class="price">$399 <small>USD · payment plan available</small></p>
+          <p class="price">$399 <small>USD · one-time payment</small></p>
           <ul>
             <li>Draft worksheets, assessments, and parent emails</li>
             <li>What is safe with student data</li>
@@ -365,7 +395,7 @@
           <p class="tag">4-week cohort</p>
           <h3>AI for Academia</h3>
           <p class="audience">Professors &amp; higher-ed educators</p>
-          <p class="price">$399 <small>USD · payment plan available</small></p>
+          <p class="price">$399 <small>USD · one-time payment</small></p>
           <ul>
             <li>Faster syllabi, rubrics, and feedback</li>
             <li>AI-resilient assessments</li>
@@ -379,7 +409,7 @@
           <p class="tag">4-week cohort</p>
           <h3>Build Your First Business Agent</h3>
           <p class="audience">Small-business owners</p>
-          <p class="price">$1,199 <small>USD · payment plan available</small></p>
+          <p class="price">$1,199 <small>USD · one-time payment</small></p>
           <ul>
             <li>Automate follow-ups, invoices, and routine replies</li>
             <li>Add human review so errors do not reach customers</li>
@@ -393,7 +423,7 @@
           <p class="tag">4-week cohort</p>
           <h3>Vibe Coding That Ships</h3>
           <p class="audience">Vibe coders &amp; developers</p>
-          <p class="price">$799 <small>USD · payment plan available</small></p>
+          <p class="price">$799 <small>USD · one-time payment</small></p>
           <ul>
             <li>Specs and prompts that produce trustworthy code</li>
             <li>Review, test, and secure before shipping</li>
@@ -410,9 +440,9 @@
     <div class="wrap register-grid">
       <div class="register-copy">
         <h2 id="register-title">Reserve your free spot</h2>
-        <p>Tell us who you are and which date works. We will email your confirmation, the Zoom link, and the prompt cheat sheet.</p>
-        <ul>
-          <li>60-minute live workshop, 75-minute calendar block</li>
+        <p id="register-lede">Tell us who you are and which date works. We will email your confirmation, the Zoom link, and the prompt cheat sheet.</p>
+        <ul id="register-points">
+          <li>60-minute live workshop in a 75-minute block</li>
           <li>Every Wed, Thu &amp; Fri, Dec 9, 2026 – Jun 30, 2027</li>
           <li>No sessions on public holidays (Dec 24, 25, 31 · Jan 1 · Mar 26 · Jun 18)</li>
           <li>11:15 AM–12:30 PM MT <span class="local-time js-local-time" hidden></span></li>
@@ -429,7 +459,8 @@
           <input type="hidden" name="utm_medium" id="utm_medium" value="">
           <input type="hidden" name="utm_campaign" id="utm_campaign" value="">
           <input type="text" class="hp" name="company" id="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Your free prompt cheat sheet is emailed to you when you sign up</span></p>
+          <div id="form-alert" class="alert err" role="alert" aria-live="assertive" hidden></div>
+          <p class="badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span id="form-badge">Your free prompt cheat sheet is emailed to you when you sign up</span></p>
           <div class="form-grid">
             <div class="field">
               <label for="fullName">Full name <span aria-hidden="true">*</span></label>
@@ -484,29 +515,41 @@
           </div>
 
           <div class="checks" style="margin-top:16px">
-            <label class="check"><input type="checkbox" id="terms" name="terms" required aria-describedby="err-terms"><span>I agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>. <span aria-hidden="true">*</span></span></label>
+            <label class="check"><input type="checkbox" id="terms" name="terms" required aria-describedby="err-terms"><span>I agree to the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Notice</a>. <span aria-hidden="true">*</span></span></label>
             <p class="err" id="err-terms" aria-live="polite"></p>
           </div>
 
           <div class="submit-row">
             <button class="btn" type="submit" id="submit-btn">Reserve my free spot</button>
-            <p class="form-note">We never sell your data. See the <a href="privacy.html">Privacy Notice</a>.</p>
+            <p class="form-note">We never sell your data. See the <a href="/privacy.html">Privacy Notice</a>.</p>
           </div>
-          <p class="fine-print">By registering you confirm you are 18 or older, or a parent/guardian registering a student. You will get one confirmation email with the cheat sheet and Zoom link. We will not add you to a newsletter unless you ask.</p>
-          <div id="form-alert" class="alert err" role="alert" hidden></div>
+          <p class="fine-print" id="form-fine">By registering you confirm you are 18 or older, or a parent/guardian registering a student. You will get one confirmation email with the cheat sheet and Zoom link. We will not add you to a newsletter unless you ask.</p>
+          <p class="paid-note" id="form-refund-note" hidden></p>
         </form>
 
         <div class="success" id="form-success" role="status" aria-live="polite">
           <h3 id="success-title">You are registered.</h3>
           <p id="success-copy"></p>
           <dl>
-            <dt>Your session</dt>
+            <dt id="success-when-label">Your session</dt>
             <dd id="success-when"></dd>
+            <dt id="success-price-label" hidden>Your cohort</dt>
+            <dd id="success-price" hidden></dd>
           </dl>
+
           <div class="pay-box" id="success-pay" hidden>
             <p id="success-pay-copy"></p>
-            <a class="btn" id="success-pay-btn" href="#" hidden>Continue to secure payment</a>
+            <a class="btn btn-pay" id="success-pay-btn" href="#" hidden>Let's do some serious work</a>
+            <div class="pay-grid">
+              <div class="pay-opt"><b>Zelle</b><span id="pay-zelle">sgp@summitwealth.vip</span></div>
+              <div class="pay-opt"><b>Venmo</b><span id="pay-venmo">@SummitWealthBuilders</span></div>
+              <div class="pay-opt"><b>PayPal</b><span id="pay-paypal">sgp@summitwealth.vip</span></div>
+            </div>
+            <p class="paid-note">Paying by Zelle, Venmo or PayPal? Send the exact amount and put your email in the note. Your seat unlocks as soon as we match it.</p>
           </div>
+
+          <ul class="benefits" id="success-benefits" hidden></ul>
+          <p class="refund-line" id="success-refund" hidden></p>
           <p style="margin-top:16px"><a class="btn" id="success-cheatsheet" href="assets/prompt-cheat-sheet.pdf" target="_blank" rel="noopener">Download the prompt cheat sheet now</a></p>
           <p><a id="success-cal" href="#" target="_blank" rel="noopener">Add this session to your Google Calendar</a></p>
           <p class="fine" id="success-sms" hidden>You added a phone number, so you may receive text messages about this workshop. Message and data rates may apply. Reply STOP to opt out.</p>
@@ -528,10 +571,11 @@
         <details><summary>What do I need to attend?</summary><p>A browser or the Zoom app, a stable connection, and a notebook or doc for prompts. No AI experience is required.</p></details>
         <details><summary>Is there a recording?</summary><p>Yes. Register and we will send the recording after the session if you cannot attend live.</p></details>
         <details><summary>Can my child attend?</summary><p>Yes, with a parent or guardian. A K-12 signup must be submitted by a parent or guardian, and we do not knowingly collect data directly from anyone under 13.</p></details>
-        <details><summary>What is the refund policy?</summary><p>Full refund up to 7 days before your cohort starts. Email <a href="mailto:sgp@summitwealth.vip">sgp@summitwealth.vip</a> to request one.</p></details>
+        <details><summary>What is the refund policy?</summary><p>Paid cohorts are fully refundable until 48 hours before your cohort’s first session. After that the seat is committed, because the cohort is capped. Email <a href="mailto:sgp@summitwealth.vip">sgp@summitwealth.vip</a> to request a refund. The free workshop has nothing to refund.</p></details>
+        <details><summary>Can I take the free workshop more than once?</summary><p>One free session per person, per email address. Paid cohort members get one free refresher seat in any cohort within 12 months — that is the exception. If you need a second seat for a colleague, they should register with their own email.</p></details>
         <details><summary>How do I get the Zoom link?</summary><p>It is in the confirmation email we send as soon as you register, along with the cheat sheet and an add-to-calendar link. If it does not arrive within a few minutes, check spam or email us.</p></details>
         <details><summary>Is the workshop in Spanish?</summary><p>The live workshop is taught in English. Our chat assistant answers in English and Spanish, and we will add Spanish sessions if there is demand.</p></details>
-        <details><summary>How is my data used?</summary><p>We use your details to send the cheat sheet, the Zoom link, and workshop updates. We do not sell your data. See the <a href="privacy.html">Privacy Notice</a>.</p></details>
+        <details><summary>How is my data used?</summary><p>We use your details to send the cheat sheet, the Zoom link, and updates about the program you joined. We do not sell your data. See the <a href="/privacy.html">Privacy Notice</a>.</p></details>
         <details><summary>What will I learn?</summary><p>Prompt fundamentals — role, context, constraints, and examples — plus a repeatable method to turn a vague request into a reliable prompt. You get copy-paste patterns for writing, research, admin work, and coding, and we improve one of your real tasks live.</p></details>
         <details><summary>How will this session help me?</summary><p>You leave with a working prompt playbook and the one-page cheat sheet, a clear read on where AI can save you time, and a path into a 4-week cohort if you want to go deeper. No prior AI experience is needed.</p></details>
         <details><summary>How much time can this save me?</summary><p>It depends on your work, so we do not promise a number. The patterns are built for repetitive drafting, summarizing, and research, and in the session we time one of your own tasks so you can see your own before-and-after.</p></details>
@@ -558,9 +602,9 @@
       <a href="/">Home</a>
       <a href="/connect">Strykr Connect</a>
       <a href="#register">Register</a>
-      <a href="privacy.html">Privacy Notice</a>
+      <a href="/privacy.html">Privacy Notice</a>
       <a href="mailto:sgp@summitwealth.vip">Contact</a>
-      <span>© 2026 StRyKr Ai Inc.</span>
+      <span>© 2026 Strykr AI</span>
     </div>
   </div>
 </footer>
@@ -587,29 +631,43 @@
     <input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask about dates, pricing, or registration">
     <button type="submit" id="chat-send" aria-label="Send message">Send</button>
   </form>
-  <p class="chat-privacy" id="chat-privacy">By chatting you agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>. Do not share passwords or payment details.</p>
+  <p class="chat-privacy" id="chat-privacy">By chatting you agree to the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Notice</a>. Do not share passwords or payment details.</p>
 </section>
 
 <script>
   window.STRYKR_CONFIG = {
     leadEndpoint: "https://script.google.com/macros/s/AKfycbwYKt8Nn4T3FT0a7LLmt1grUVr3k3kKfpJaJYfLduxncIEbat-IJBL3H4IQBtGyj_-cyQ/exec",
     hubspot: { portalId: "246924266", formGuid: "9bf18716-f601-4c70-8860-0de01e186809" },
-    privacyUrl: "privacy.html",
+    privacyUrl: "/privacy.html",
     cheatSheetUrl: "assets/prompt-cheat-sheet.pdf",
     siteUrl: "https://www.strykrai.com/free-intro",
     contactEmail: "sgp@summitwealth.vip",
     contactPhone: "+1 (404) 909-0073",
     physicalAddress: "StRyKr Ai Inc., Lehi, Utah 84048",
     allowedSources: ["student","k12","professor","smb","vibe","direct","chatbot","qr"],
-    // Paid cohorts: paste each cohort's Stripe Payment Link (https://buy.stripe.com/...) here.
-    // While a link is empty, the visitor is told a payment link will be emailed and you are alerted.
+    // Paid cohorts: live Stripe Payment Links (mode: live). These are the only
+    // URLs that may appear here; never a test/sandbox link.
     paymentLinks: {
-      "Paid cohort — AI Smart Learner": "",
-      "Paid cohort — The AI-Ready Teacher": "",
-      "Paid cohort — AI for Academia": "",
-      "Paid cohort — Build Your First Business Agent": "",
-      "Paid cohort — Vibe Coding That Ships": ""
+      "Paid cohort — AI Smart Learner": "https://buy.stripe.com/fZudR2eXAb3E56UgzfaEE01",
+      "Paid cohort — The AI-Ready Teacher": "https://buy.stripe.com/28E3co5n06No42QfvbaEE00",
+      "Paid cohort — AI for Academia": "https://buy.stripe.com/28E6oA3eSc7I6aYaaRaEE03",
+      "Paid cohort — Build Your First Business Agent": "https://buy.stripe.com/3cI6oAdTw7Rs0QEer7aEE02",
+      "Paid cohort — Vibe Coding That Ships": "https://buy.stripe.com/14A14g3eS1t47f25UBaEE04"
     },
+    cohortPrices: {
+      "Paid cohort — AI Smart Learner": 299,
+      "Paid cohort — The AI-Ready Teacher": 399,
+      "Paid cohort — AI for Academia": 399,
+      "Paid cohort — Build Your First Business Agent": 1199,
+      "Paid cohort — Vibe Coding That Ships": 799
+    },
+    // Fallback payment routes while Stripe is unavailable, and for buyers who prefer them.
+    paymentHandles: {
+      zelle: "sgp@summitwealth.vip",
+      venmo: "@SummitWealthBuilders",
+      paypal: "sgp@summitwealth.vip"
+    },
+    refundHours: 48,
     // AI Prompt Engineering Campaign free workshop: every Wed/Thu/Fri, 11:15 AM–12:30 PM MT.
     schedule: {
       start: "2026-12-09",
@@ -805,6 +863,7 @@
       var t = a.getAttribute("data-track");
       if (trackMap[t]) document.getElementById("interest").value = trackMap[t];
       document.getElementById("src").value = t;
+      applyMode();
     });
   });
 
@@ -828,7 +887,7 @@
     return !msg;
   }
   function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
-  function validPhone(v){ return !v || /^[+()\d\s.\-]{7,30}$/.test(v); }
+  function validPhone(v){ return !v || (/^[+()\d\s.\-]{7,30}$/.test(v) && v.replace(/\D/g, "").length >= 7); }
 
   // Text-message notice: shown right at the phone field, only once a number is typed.
   function syncSmsNote(){ smsNote.hidden = !phoneEl.value.trim(); }
@@ -839,6 +898,83 @@
     var l = CFG.paymentLinks && CFG.paymentLinks[interest];
     return (typeof l === "string" && /^https:\/\/buy\.stripe\.com\//.test(l)) ? l : "";
   }
+  function cohortPrice(interest){
+    var v = CFG.cohortPrices && CFG.cohortPrices[interest];
+    return (typeof v === "number" && v > 0) ? v : 0;
+  }
+  function money(n){ return "$" + Number(n).toLocaleString("en-US"); }
+
+  function newRequestId(){
+    try {
+      if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID().replace(/-/g, "");
+    } catch (e) {}
+    return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+
+  /* ---------------- free vs paid copy ---------------- */
+  var COHORT_COPY = {
+    title: "Let's do some serious work",
+    lede: "Pick your cohort and your kickoff date. We hold the seat, then you choose how to pay: card, Zelle, Venmo or PayPal.",
+    points: [
+      "4 live weekly sessions, small group, instructor-led",
+      "Your prompts, agents and workflows reviewed in the room",
+      "Full prompt library, templates and every session recording",
+      "One free refresher seat in any cohort within 12 months",
+      "Every cohort opens with the free 60-minute workshop"
+    ],
+    badge: "Seat held while you pay · refundable until 48 hours before your first session",
+    btn: "Let's do some serious work",
+    fine: "You are buying a seat in a 4-week cohort. Your card, Zelle, Venmo or PayPal payment secures it; the seat is refundable until 48 hours before your cohort's first session. You confirm you are 18 or older."
+  };
+  var FREE_COPY = {
+    title: "Reserve your free spot",
+    lede: "Tell us who you are and which date works. We will email your confirmation, the Zoom link, and the prompt cheat sheet.",
+    points: [
+      "60-minute live workshop in a 75-minute block",
+      "Every Wed, Thu &amp; Fri, Dec 9, 2026 – Jun 30, 2027",
+      "No sessions on public holidays (Dec 24, 25, 31 · Jan 1 · Mar 26 · Jun 18)",
+      "11:15 AM–12:30 PM MT",
+      "Zoom link sent after registration",
+      "Recording available if you cannot attend live"
+    ],
+    badge: "Your free prompt cheat sheet is emailed to you when you sign up",
+    btn: "Reserve my free spot",
+    fine: "By registering you confirm you are 18 or older, or a parent/guardian registering a student. You will get one confirmation email with the cheat sheet and Zoom link. We will not add you to a newsletter unless you ask."
+  };
+
+  var interestEl = document.getElementById("interest");
+  var isPaidMode = false;
+  function applyMode(){
+    var interest = interestEl.value;
+    var paid = /^Paid cohort/.test(interest);
+    isPaidMode = paid;
+    var c = paid ? COHORT_COPY : FREE_COPY;
+
+    document.getElementById("register-title").textContent = c.title;
+    document.getElementById("register-lede").textContent = c.lede;
+    document.getElementById("register-points").innerHTML = c.points.map(function(p){ return "<li>" + p + "</li>"; }).join("");
+    document.getElementById("form-badge").textContent = c.badge;
+    document.getElementById("form-fine").textContent = c.fine;
+    submitBtn.textContent = c.btn;
+    var dateLabel = document.getElementById("date-label");
+    if (dateLabel && dateLabel.firstChild && dateLabel.firstChild.nodeType === 3){
+      dateLabel.firstChild.nodeValue = paid ? "Kickoff date " : "Preferred date ";
+    }
+
+    var note = document.getElementById("form-refund-note");
+    if (paid){
+      var price = cohortPrice(interest);
+      note.hidden = false;
+      note.textContent = (price ? money(price) + " · " : "") +
+        "Refundable until 48 hours before your cohort's first session. After that the seat is committed.";
+    } else {
+      note.hidden = true;
+      note.textContent = "";
+    }
+    setErr("interest", "");
+  }
+  interestEl.addEventListener("change", applyMode);
+
 
   function googleCalUrl(iso, zoom){
     var day = iso.replace(/-/g, "");
@@ -849,8 +985,25 @@
       "&location=" + encodeURIComponent(z || "Zoom");
   }
 
+  var submitting = false;
+  var requestId = newRequestId();
+
+  function showError(code, message){
+    alertBox.hidden = false;
+    alertBox.innerHTML = "";
+    var tag = document.createElement("span");
+    tag.className = "alert-code";
+    tag.textContent = code;
+    alertBox.appendChild(tag);
+    alertBox.appendChild(document.createTextNode(message));
+    alertBox.setAttribute("tabindex", "-1");
+    alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    alertBox.focus({ preventScroll: true });
+  }
+
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
+    if (submitting) return; // one request at a time: Enter twice cannot duplicate a lead
     alertBox.hidden = true;
     var ok = true;
     var full = document.getElementById("fullName").value.trim().replace(/\s+/g, " ");
@@ -858,24 +1011,35 @@
     var phone = phoneEl.value.trim();
     ok = setErr("fullName", full.length >= 2 ? "" : "Please enter your full name.") && ok;
     ok = setErr("email", validEmail(email) ? "" : "Please enter a valid email address.") && ok;
-    ok = setErr("phone", validPhone(phone) ? "" : "Please enter a valid phone number or leave it blank.") && ok;
+    ok = setErr("phone", validPhone(phone) ? "" : "Please enter a valid phone number (at least 7 digits) or leave it blank.") && ok;
     ok = setErr("role", document.getElementById("role").value ? "" : "Please choose one.") && ok;
-    ok = setErr("interest", document.getElementById("interest").value ? "" : "Please choose a session.") && ok;
+    ok = setErr("interest", interestEl.value ? "" : "Please choose a session.") && ok;
     ok = setErr("preferredDate", selectedISO && sessionSet[selectedISO] ? "" : "Please choose an upcoming date.") && ok;
     ok = setErr("terms", document.getElementById("terms").checked ? "" : "Please agree to the Privacy Notice.") && ok;
     if (!ok){
       var bad = form.querySelector('[aria-invalid="true"]');
       if (bad && bad.type !== "hidden") bad.focus();
       else { var c = document.getElementById("date-chips"); if (c && c.firstChild) c.firstChild.focus(); }
+      showError("CHECK_THE_FORM", "Please fix the highlighted field. Nothing was sent yet.");
       return;
     }
-    if (document.getElementById("company").value){ return; } // honeypot
+    if (document.getElementById("company").value){
+      // Honeypot. A browser autofill can trip this, so say so instead of wiping the form.
+      showError("BOT_CHECK", "We could not verify this form. Nothing was sent. Refresh the page and try again, or email " + CFG.contactEmail + " and we will register you.");
+      return;
+    }
 
-    var interest = document.getElementById("interest").value;
+    var interest = interestEl.value;
     var parts = full.split(" ");
-    var payUrl = /^Paid cohort/.test(interest) ? paidLink(interest) : "";
+    var isPaid = /^Paid cohort/.test(interest);
+    var payUrl = isPaid ? paidLink(interest) : "";
+    if (isPaid && !payUrl){
+      showError("PAYMENT_LINK_MISSING", "Checkout for this cohort is not connected right now, so nothing was sent. Email " + CFG.contactEmail + " and we will hold your seat and send a payment link.");
+      return;
+    }
     var payload = {
       type: "lead",
+      requestId: requestId,
       fullName: full,
       firstName: parts[0],
       lastName: parts.slice(1).join(" "),
@@ -898,71 +1062,120 @@
       submittedAt: new Date().toISOString()
     };
 
+    submitting = true;
     submitBtn.disabled = true;
-    submitBtn.textContent = "Reserving…";
+    submitBtn.textContent = isPaid ? "Holding your seat…" : "Reserving…";
 
     function done(result){
-      var isPaid = /^Paid cohort/.test(interest);
+      submitting = false;
       form.style.display = "none";
       success.classList.add("show");
       var emailFailed = result && /^FAILED/.test(result.emailStatus || "");
-      document.getElementById("success-title").textContent = isPaid ? "Your spot is saved." : "You are registered.";
-      var copy;
-      if (demo){
-        copy = "Demo mode: nothing was sent. On the live site we email your confirmation, the Zoom link and the cheat sheet to " + email + ".";
-      } else if (result && result.duplicate){
-        copy = "You were already registered for this date, so we did not send a second email. Check " + email + " (and spam) for your confirmation.";
-      } else if (emailFailed){
-        copy = "Your spot is saved, but we could not send the confirmation email just now. Download the cheat sheet below and we will email you the Zoom link, or write to " + CFG.contactEmail + ".";
-      } else {
-        copy = "We are emailing your confirmation, the Zoom link and the prompt cheat sheet to " + email + ". If it does not arrive in a few minutes, check spam or email " + CFG.contactEmail + ".";
-      }
-      document.getElementById("success-copy").textContent = copy;
+      var title = document.getElementById("success-title");
+      var copy = document.getElementById("success-copy");
+      var payBox = document.getElementById("success-pay");
+      var payBtn = document.getElementById("success-pay-btn");
+      var refund = document.getElementById("success-refund");
+      var benefits = document.getElementById("success-benefits");
+      var priceLabel = document.getElementById("success-price-label");
+      var priceEl = document.getElementById("success-price");
 
       var when = document.getElementById("success-when");
       var lt = localTimeText(selectedISO);
       when.textContent = labelOf(selectedISO) + ", 11:15 AM–12:30 PM MT" + (lt ? " (" + lt.replace("Your time: ", "") + ")" : "");
+      document.getElementById("success-when-label").textContent = isPaid ? "Your kickoff session" : "Your session";
 
       var cal = document.getElementById("success-cal");
       cal.href = googleCalUrl(selectedISO, result && result.zoomUrl);
 
-      var payBox = document.getElementById("success-pay");
-      var payBtn = document.getElementById("success-pay-btn");
       if (isPaid){
+        var price = cohortPrice(interest);
+        var deadline = (result && result.refundDeadline) || "";
+        title.textContent = "Seat held. Now let's make it official.";
+        copy.textContent = demo
+          ? "Demo mode: nothing was sent and checkout does not open. On the live site your seat is recorded and this button opens secure payment."
+          : "Your seat in " + interest.replace(/^Paid cohort\s*[—-]\s*/, "") + " is reserved for " + email +
+            ". Payment takes about a minute, and your seat is locked the moment it clears.";
+        priceLabel.hidden = false;
+        priceEl.hidden = false;
+        priceEl.textContent = price ? money(price) + " · 4 weeks · one free refresher" : "4 weeks · one free refresher";
+        benefits.hidden = false;
+        benefits.innerHTML = [
+          "4 live weekly sessions with the instructor",
+          "Your prompts, agents and workflows reviewed in the room",
+          "Full prompt library, templates and every recording",
+          "One free refresher seat in any cohort for 12 months"
+        ].map(function(b){ return "<li>" + b + "</li>"; }).join("");
+        if (deadline){
+          refund.hidden = false;
+          refund.innerHTML = "<b>Refundable until " + deadline + "</b> — 48 hours before your cohort's first session. After that the seat is committed.";
+        }
         payBox.hidden = false;
-        if (payUrl){
+        if (payUrl && !demo){
           var sep = payUrl.indexOf("?") === -1 ? "?" : "&";
           var target = payUrl + sep + "prefilled_email=" + encodeURIComponent(email);
           payBtn.href = target;
           payBtn.hidden = false;
-          document.getElementById("success-pay-copy").textContent = "Next step: complete your payment to secure your cohort seat. Taking you to secure checkout…";
-          if (!demo) setTimeout(function(){ window.location.href = target; }, 1800);
+          payBtn.textContent = price ? "Pay " + money(price) + " and lock my seat" : "Let's do some serious work";
+          document.getElementById("success-pay-copy").textContent = "Card, Apple Pay and Google Pay open in secure Stripe checkout. Opening checkout now — if nothing happens, use the button.";
+          setTimeout(function(){ window.location.href = target; }, 1500);
         } else {
           payBtn.hidden = true;
-          document.getElementById("success-pay-copy").textContent = "Next step: payment. We will email you a secure payment link for this cohort shortly. You do not need to do anything else right now.";
+          document.getElementById("success-pay-copy").textContent = "We recorded your seat. Pay by Zelle, Venmo or PayPal using the details below, or email " + CFG.contactEmail + " and we will send a card link.";
         }
       } else {
+        title.textContent = "You are registered.";
+        if (demo){
+          copy.textContent = "Demo mode: nothing was sent. On the live site we email your confirmation, the Zoom link and the cheat sheet to " + email + ".";
+        } else if (result && result.refresher){
+          copy.textContent = "Refresher confirmed — that is the one free refresher seat included with your cohort. Check " + email + " for the Zoom link.";
+        } else if (emailFailed){
+          copy.textContent = "Your spot is saved, but we could not send the confirmation email just now. Download the cheat sheet below and we will email you the Zoom link, or write to " + CFG.contactEmail + ".";
+        } else {
+          copy.textContent = "We are emailing your confirmation, the Zoom link and the prompt cheat sheet to " + email + ". If it does not arrive in a few minutes, check spam or email " + CFG.contactEmail + ".";
+        }
         payBox.hidden = true;
+        benefits.hidden = true;
+        refund.hidden = true;
+        priceLabel.hidden = true;
+        priceEl.hidden = true;
       }
 
       document.getElementById("success-cheatsheet").href = CFG.cheatSheetUrl;
+      document.getElementById("success-cheatsheet").hidden = false;
       document.getElementById("success-sms").hidden = !phone;
       document.getElementById("success-demo").hidden = !demo;
       success.scrollIntoView({behavior: "smooth", block: "center"});
       window.dispatchEvent(new CustomEvent("strykr:lead", {detail: {src: payload.src}}));
     }
-    function fail(msg){
-      alertBox.hidden = false;
-      alertBox.textContent = msg;
+
+    function fail(result){
+      submitting = false;
       submitBtn.disabled = false;
-      submitBtn.textContent = "Reserve my free spot";
-      alertBox.scrollIntoView({behavior: "smooth", block: "center"});
+      submitBtn.textContent = isPaidMode ? COHORT_COPY.btn : FREE_COPY.btn;
+      requestId = newRequestId(); // the next attempt is a new request
+      var code = (result && result.error) || (result && result.reason) || "ERROR";
+      var msg = window.StrykrLead.message(result, CFG.contactEmail);
+      if (code === "free_already_used"){
+        showError("ONE_SESSION_PER_PERSON",
+          "Only 1 session per person — this email already had its free workshop" +
+          (result && result.firstFreeDate ? " (" + result.firstFreeDate + ")" : "") +
+          ". Paid cohort members get one free refresher; email " + CFG.contactEmail + " if you think this is wrong.");
+        return;
+      }
+      if (code === "already_registered"){
+        showError("ALREADY_REGISTERED",
+          "This email is already registered for " + (result.interest || "that session") + ". Nothing new was sent. " +
+          "Check your inbox for the confirmation, or email " + CFG.contactEmail + " to change the date.");
+        return;
+      }
+      showError(String(code).toUpperCase(), msg);
     }
 
     if (demo){
       setTimeout(function(){
-        if (demoParam === "fail") fail(window.StrykrLead.message({ok: false, reason: "server", error: "x"}, CFG.contactEmail));
-        else if (demoParam === "timeout") fail(window.StrykrLead.message({ok: false, reason: "timeout"}, CFG.contactEmail));
+        if (demoParam === "fail") fail({ok: false, reason: "server", error: "server"});
+        else if (demoParam === "timeout") fail({ok: false, reason: "timeout"});
         else done({ok: true, emailStatus: "demo"});
       }, 500);
       return;
@@ -970,16 +1183,16 @@
     if (CFG.leadEndpoint){
       window.StrykrLead.send(CFG.leadEndpoint, payload, {timeoutMs: 25000}).then(function(result){
         if (result.ok) done(result);
-        else fail(window.StrykrLead.message(result, CFG.contactEmail));
+        else fail(result);
       });
       return;
     }
     if (CFG.hubspot && CFG.hubspot.formGuid){
       window.STRYKR_HUBSPOT(payload, CFG.hubspot).then(function(){ done({ok: true, emailStatus: "hubspot"}); })
-        .catch(function(err){ if (window.console) console.error(err); fail(window.StrykrLead.message({ok: false, reason: "network"}, CFG.contactEmail)); });
+        .catch(function(err){ if (window.console) console.error(err); fail({ok: false, reason: "network"}); });
       return;
     }
-    fail("Registration is not connected right now. Please email " + CFG.contactEmail + " and we will register you.");
+    fail({ok: false, reason: "network", error: "not_connected"});
   });
 
   // Clear an error as the user fixes the field.
@@ -991,11 +1204,48 @@
   });
 
   /* ---------- init ---------- */
+  var handles = CFG.paymentHandles || {};
+  if (handles.zelle) document.getElementById("pay-zelle").textContent = handles.zelle;
+  if (handles.venmo) document.getElementById("pay-venmo").textContent = handles.venmo;
+  if (handles.paypal) document.getElementById("pay-paypal").textContent = handles.paypal;
+
   if (sessions.length){
     selectDate(sessions[0]); // sensible default: the next session
   } else {
     chipsBox.innerHTML = '<p class="form-note">The scheduled run has ended. Email ' + CFG.contactEmail + ' for upcoming dates.</p>';
     calToggle.hidden = true;
+  }
+
+  // Deep link from a card or an ad: /free-intro?cohort=vibe
+  var cohortParam = params.get("cohort");
+  if (cohortParam && trackMap[cohortParam]){
+    interestEl.value = trackMap[cohortParam];
+    document.getElementById("src").value = cohortParam;
+  }
+  applyMode();
+
+  // Returning from Stripe: /free-intro?paid=1
+  if (params.get("paid") === "1"){
+    form.style.display = "none";
+    success.classList.add("show");
+    document.getElementById("success-title").textContent = "You're in. Welcome to the room.";
+    document.getElementById("success-copy").textContent =
+      "Payment received. Check your email for the receipt, your cohort schedule and the Zoom link — your seat is confirmed.";
+    var bl = document.getElementById("success-benefits");
+    bl.hidden = false;
+    bl.innerHTML = [
+      "4 live weekly sessions with the instructor",
+      "Your prompts, agents and workflows reviewed in the room",
+      "Full prompt library, templates and every recording",
+      "One free refresher seat in any cohort for 12 months"
+    ].map(function(x){ return "<li>" + x + "</li>"; }).join("");
+    var rf = document.getElementById("success-refund");
+    rf.hidden = false;
+    rf.innerHTML = "<b>Refund window</b> — full refund until 48 hours before your cohort's first session. Reply to your receipt email to request one.";
+    document.getElementById("success-when").textContent = "Your cohort kickoff is in your confirmation email.";
+    document.getElementById("success-cal").hidden = true;
+    document.getElementById("success-cheatsheet").hidden = true;
+    success.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 })();
 </script>

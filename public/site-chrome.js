@@ -63,7 +63,8 @@
         '<a href="/free-intro/">AI Prompt Engineering</a>' +
         '<a href="/connect">Strykr Connect</a>' +
         '<a href="/#contact">Contact</a>' +
-        '<span class="copy">&copy; 2026 StRyKr Ai Inc.</span>' +
+        '<a href="/privacy.html">Privacy</a>' +
+        '<span class="copy">&copy; 2026 Strykr AI</span>' +
       '</nav>' +
     '</div>';
   if (main && main.parentNode) main.parentNode.insertBefore(footer, main.nextSibling);

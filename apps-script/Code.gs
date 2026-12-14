@@ -953,9 +953,11 @@ function setup() {
 function ensureHeaders_(sh, headers) {
   var cur = sh.getRange(1, 1, 1, headers.length).getValues()[0];
   var same = headers.every(function (h, i) { return cur[i] === h; });
-  if (!same) {
-    sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold').setBackground('#E8F2F7');
-  }
+  if (same) return;
+  // Never destroy data: if row 1 already holds a registration, push it down first.
+  var hasData = cur.some(function (v) { return String(v === null || v === undefined ? '' : v).trim() !== ''; });
+  if (hasData) sh.insertRowBefore(1);
+  sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold').setBackground('#E8F2F7');
 }
 
 function appendEvent_(p) {

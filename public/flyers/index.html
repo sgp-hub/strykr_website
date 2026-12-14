@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strykr AI flyers — pick one, download, post</title>
+<meta name="description" content="Seven print-and-post flyers for the free AI Prompt Engineering workshop. Download the feed image or the print PDF, then post it.">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#050B18;--emerald:#047857;--emerald-dark:#065F46;--rose:#B76E79;--ink:#212121;--muted:#5B6673;--line:#E3E7EB;--mint:#ECFDF5;--paper:#F7F9FB}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.6;background:var(--paper)}
+  a{color:var(--emerald)}
+  .wrap{width:min(1080px,calc(100% - 40px));margin-inline:auto}
+  .bar{background:var(--navy);color:#fff;padding:14px 0;position:sticky;top:0;z-index:10}
+  .bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;letter-spacing:.04em}
+  .brand img{height:34px;width:auto;display:block}
+  .bar nav{display:flex;gap:18px;font-size:14px}
+  .bar nav a{color:#C9D3DF;text-decoration:none}
+  .bar nav a:hover{color:#fff}
+  header{padding:40px 0 8px}
+  h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(34px,5.6vw,54px);line-height:1.04;color:var(--navy);margin:0 0 10px}
+  .lede{font-size:17px;color:#333B45;max-width:64ch;margin:0 0 18px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 8px;padding:0;list-style:none;counter-reset:s}
+  .steps li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--emerald);border-radius:10px;padding:12px 14px;font-size:14px;counter-increment:s}
+  .steps li::before{content:counter(s) ". ";font-weight:900;color:var(--emerald)}
+  .note{background:var(--mint);border:1px solid #A7F3D0;border-radius:10px;padding:12px 16px;font-size:14px;color:#14532D;margin:18px 0 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;padding:30px 0 10px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 34px rgba(5,11,24,.06);scroll-margin-top:90px}
+  .card img{display:block;width:100%;height:auto;background:#E9EEF3}
+  .card .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card h2{font-size:19px;margin:0;color:var(--navy)}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+  .btn{display:inline-block;font-size:13.5px;font-weight:700;text-decoration:none;border-radius:8px;padding:10px 13px;border:1.5px solid var(--emerald);color:var(--emerald-dark);background:#fff;min-height:40px}
+  .btn:hover{background:var(--mint)}
+  .btn.solid{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+  .btn.solid:hover{background:var(--emerald-dark)}
+  .caption{margin:34px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .caption h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;margin:0 0 6px;color:var(--navy)}
+  .caption pre{white-space:pre-wrap;background:#F4F7FA;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:14px/1.6 "Inter",system-ui;color:#28313B;margin:12px 0 0}
+  .caption .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .copy{font:inherit;font-size:13.5px;font-weight:700;border:1.5px solid var(--navy);background:var(--navy);color:#fff;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+  .copy:hover{opacity:.9}
+  .ok{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .ok h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;margin:0 0 8px;color:var(--navy)}
+  .ok ul{margin:8px 0 0;padding-left:20px;font-size:14.5px;color:#333B45}
+  footer{padding:26px 0 50px;color:var(--muted);font-size:13px;text-align:center}
+  @media (max-width:720px){.steps{grid-template-columns:1fr}.bar nav{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <a class="brand" href="/"><img src="/logo-mark-white.png" alt="" width="42" height="34"> STRYKR AI</a>
+  <nav><a href="/">Home</a><a href="/free-intro/">Workshop</a><a href="/connect">Strykr Connect</a><a href="/privacy">Privacy</a></nav>
+</div></div>
+
+<header class="wrap">
+  <h1>Pick one flyer. Download it. Post it.</h1>
+  <p class="lede">Seven finished designs for the free AI Prompt Engineering workshop. Every version has a working QR code that opens the registration page on this site.</p>
+  <ol class="steps">
+    <li>Look at the seven below.</li>
+    <li>Download the <strong>feed image</strong> (1080×1350) for Facebook, Instagram or LinkedIn — or the <strong>print PDF</strong> if you are putting it on a wall.</li>
+    <li>Post it with the caption at the bottom of this page.</li>
+  </ol>
+  <p class="note">Every QR code on these files points to <strong>www.strykrai.com/free-intro/?src=flyer-…</strong>, so registrations show up tagged as “flyer” in your Sheet and analytics.</p>
+</header>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+
+  <section class="caption">
+    <h2>Copy-paste caption</h2>
+    <p style="margin:0;color:var(--muted);font-size:14px">Same text works on Facebook, Instagram, LinkedIn and Nextdoor. Swap the last link for the tag that matches where you posted.</p>
+    <pre id="cap">Free 75-minute AI workshop — live on Zoom.
+
+Learn the prompt patterns that actually work for school, teaching, or a small business. You leave with a one-page cheat sheet you can use the same day. No tech background needed.
+
+Wed–Fri · 11:15 AM MT · free · seats are limited.
+
+Reserve a spot: https://www.strykrai.com/free-intro/?src=fb-post</pre>
+    <div class="row">
+      <button class="copy" id="copy">Copy caption</button>
+      <span id="copied" style="font-size:13px;color:var(--emerald);font-weight:700" hidden>Copied.</span>
+    </div>
+  </section>
+
+  <section class="ok">
+    <h2>Posting checklist</h2>
+    <ul>
+      <li><strong>Facebook:</strong> use the 1080×1350 feed image. Put the link in the post text, not the image.</li>
+      <li><strong>Instagram:</strong> same image. The link has to go in your bio or a story sticker — Instagram does not make captions clickable.</li>
+      <li><strong>LinkedIn:</strong> same image, or the high-res version if it looks soft.</li>
+      <li><strong>Print:</strong> use the PDF. It is vector, so it stays sharp at any size. Print on letter paper or card stock.</li>
+      <li><strong>QR codes:</strong> test one scan with your phone before you print a stack.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">Strykr AI, a program of Summit Wealth Builders LLC · <a href="mailto:sgp@summitwealth.vip">sgp@summitwealth.vip</a> · +1 404-909-0073</footer>
+
+<script>
+var DESIGNS = [
+  {slug:"a-signal", title:"A — Signal", blurb:"Bold headline, one clear call to action. Strongest as a printed poster."},
+  {slug:"b-grid", title:"B — Grid", blurb:"A card grid that lists every track and price at a glance."},
+  {slug:"c-village", title:"C — Village", blurb:"Warm and human. Best for parents, teachers and local groups."},
+  {slug:"d-pulse", title:"D — Pulse", blurb:"Dark and high-contrast. Built to stop the scroll on a phone."},
+  {slug:"e-shout", title:"E — Shout", blurb:"Big type, almost nothing to read. One image, one message."},
+  {slug:"f-blueprint", title:"F — Blueprint", blurb:"Technical grid-paper look. Speaks to engineers and vibe coders."},
+  {slug:"g-sameai", title:"G — Same AI", blurb:"Plain and friendly. Best for handouts and email attachments."}
+];
+var grid = document.getElementById("grid");
+DESIGNS.forEach(function (d) {
+  var el = document.createElement("article");
+  el.className = "card";
+  el.id = d.slug;
+  el.innerHTML =
+    '<img src="/flyers/img/' + d.slug + '-1200.jpg" alt="Flyer design ' + d.title + '" loading="lazy" width="1200" height="1543">' +
+    '<div class="body">' +
+      '<h2>' + d.title + '</h2>' +
+      '<p>' + d.blurb + '</p>' +
+      '<div class="dl">' +
+        '<a class="btn solid" href="/flyers/img/' + d.slug + '-feed.jpg" download="strykr-flyer-' + d.slug + '-feed.jpg">Feed image 1080×1350</a>' +
+        '<a class="btn" href="/flyers/pdf/' + d.slug + '.pdf" download="strykr-flyer-' + d.slug + '.pdf">Print PDF</a>' +
+        '<a class="btn" href="/flyers/img/' + d.slug + '-hi.jpg" download="strykr-flyer-' + d.slug + '-hi.jpg">High-res image</a>' +
+      '</div>' +
+    '</div>';
+  grid.appendChild(el);
+});
+document.getElementById("copy").addEventListener("click", function () {
+  var text = document.getElementById("cap").textContent;
+  function done() {
+    var c = document.getElementById("copied");
+    c.hidden = false;
+    setTimeout(function () { c.hidden = true; }, 2500);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+  } else { fallback(); }
+  function fallback() {
+    var t = document.createElement("textarea");
+    t.value = text; document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    document.body.removeChild(t);
+  }
+});
+</script>
+</body>
+</html>

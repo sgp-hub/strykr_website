@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free AI Prompt Generator | StRyKr Ai</title>
-  <meta name="description" content="Answer six short questions and get a clear prompt you can paste into any AI app. Free, no sign-up.">
+  <meta name="description" content="Answer six short questions and get a clear prompt you can paste into any AI app. Free for everyone, with a free live workshop.">
   <link rel="canonical" href="https://www.strykrai.com/prompt">
   <meta name="theme-color" content="#0A4A50">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.strykrai.com/prompt">
   <meta property="og:title" content="Spell out a better prompt">
-  <meta property="og:description" content="Six short questions. One clear prompt for any AI app. Free, no sign-up.">
+  <meta property="og:description" content="Six short questions. One clear prompt for any AI app. Free for everyone, with a free live workshop.">
   <meta property="og:image" content="https://www.strykrai.com/og/home.png">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -23,14 +23,21 @@
   <a class="skip" href="#ask">Skip to the questions</a>
   <header class="top wrap">
     <a class="brand" href="/">StRyKr Ai</a>
-    <span class="soft small">Free. No sign-up.</span>
+    <a class="btn copy signup-top" href="/free-intro/?src=prompt-generator#register" data-signup>Sign up for FREE access</a>
   </header>
 
   <main class="wrap">
+    <section class="workshop" aria-labelledby="workshopTitle">
+      <div>
+        <h2 id="workshopTitle">Learn this live in a free workshop</h2>
+        <p>Live on Zoom with StRyKr Ai. You also get our one-page prompt cheat sheet. <span id="nextSession"></span></p>
+      </div>
+      <a class="btn dark" href="/free-intro/?src=prompt-generator#register" data-signup>Save my free seat</a>
+    </section>
     <section class="intro">
       <div class="intro-text">
         <h1>Spell out a better prompt</h1>
-        <p class="soft">Answer six short questions. Get a prompt you can paste into any AI app.</p>
+        <p class="soft">Answer six short questions. Get a prompt you can paste into any AI app. The tool is open to everyone.</p>
       </div>
       <div class="starters">
         <h2 class="label">Start from an example</h2>
@@ -77,6 +84,7 @@
             <a class="btn line" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Copilot</a>
           </div>
           <p class="soft small">AI apps have age limits. If you are too young for an account, use one with a parent or teacher.</p>
+          <p class="after-copy">Want better answers every time? <a href="/free-intro/?src=prompt-generator#register" data-signup>Save a free seat in the live workshop</a></p>
         </div>
         <p class="soft small">Leave out names, addresses, passwords and school names. AI can be wrong, so check facts.</p>
       </section>
@@ -84,9 +92,42 @@
   </main>
 
   <footer class="wrap foot soft small">
-    <p>Your answers stay in this browser tab and are never sent to StRyKr Ai. They are cleared when you close the tab.</p>
-    <p><a href="/free-intro/">Learn this live in a free workshop</a> <a href="/privacy.html">Privacy</a></p>
+    <p>Your prompt answers stay in this browser tab and are never sent to StRyKr Ai. They are cleared when you close the tab. If you sign up for the workshop, we save only what you type in the sign-up form.</p>
+    <p><a href="/free-intro/">About the free workshop</a> <a href="/privacy.html">Privacy</a></p>
   </footer>
+
+  <dialog id="signup" aria-labelledby="signupTitle">
+    <button type="button" class="close" id="su-close" aria-label="Close sign-up">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <form id="signupForm">
+      <h2 id="signupTitle">Sign up for FREE access</h2>
+      <p>Get a seat in the live Zoom workshop and the one-page prompt cheat sheet. No payment needed.</p>
+      <div class="field"><label for="su-name">Full name</label><input id="su-name" name="fullName" autocomplete="name" required minlength="2" maxlength="120"></div>
+      <div class="field"><label for="su-email">Email</label><input id="su-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      <div class="field"><label for="su-role">I am a</label>
+        <select id="su-role" name="role" required>
+          <option value="">Choose one</option><option>Student</option><option>Parent of K-12 student</option><option>Educator</option><option>SMB owner</option><option>Developer</option><option>Other</option>
+        </select></div>
+      <div class="field"><label for="su-date">Date (11:15 AM Mountain Time)</label><select id="su-date" name="date" required><option value="">Loading dates…</option></select></div>
+      <p class="trap" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <label class="check"><input type="checkbox" name="adult" required><span>I am 18 or older, or a parent or guardian signing up a student. I agree to the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>
+      <label class="check"><input type="checkbox" name="tips"><span>Also email me AI tips. I can unsubscribe at any time. (Optional)</span></label>
+      <p class="su-error" id="su-error" role="alert"></p>
+      <button class="btn copy" id="su-submit">Save my free seat</button>
+      <p class="small">Under 18? Ask a parent or guardian to fill this in. You don't need to sign up to use the prompt tool.</p>
+    </form>
+    <div id="su-success" hidden>
+      <h2 id="su-doneTitle" tabindex="-1">You're in!</h2>
+      <p id="su-doneText"></p>
+      <div class="row">
+        <a class="btn copy" href="/free-intro/assets/prompt-cheat-sheet.pdf" target="_blank" rel="noopener">Get the cheat sheet</a>
+        <button type="button" class="btn line-dark" id="su-done">Back to my prompt</button>
+      </div>
+    </div>
+  </dialog>
+  <script src="/lead-client.js"></script>
   <script type="module" src="/prompt/app.js"></script>
+  <script type="module" src="/prompt/signup.js"></script>
 </body>
 </html>

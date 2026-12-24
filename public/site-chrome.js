@@ -21,6 +21,7 @@
     '<a class="sc-link" data-id="education" href="/#education">AI in Education</a>' +
     '<a class="sc-link" data-id="automations" href="/#automations">AI Automations</a>' +
     '<a class="sc-link" data-id="campaign" href="/free-intro/">AI Prompt Engineering</a>' +
+    '<a class="sc-link" data-id="prompt" href="/prompt">Prompt Generator</a>' +
     '<a class="sc-link" data-id="connect" href="/connect">Strykr Connect</a>' +
     '<a class="sc-link" data-id="contact" href="/#contact">Contact</a>';
 
@@ -61,6 +62,7 @@
         '<a href="/#education">AI in Education</a>' +
         '<a href="/#automations">AI Automations</a>' +
         '<a href="/free-intro/">AI Prompt Engineering</a>' +
+        '<a href="/prompt">Prompt Generator</a>' +
         '<a href="/connect">Strykr Connect</a>' +
         '<a href="/#contact">Contact</a>' +
         '<a href="/privacy.html">Privacy</a>' +

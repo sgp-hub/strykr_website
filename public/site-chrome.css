@@ -52,7 +52,7 @@ html { scroll-padding-top: 8rem; }
 
 /* Nav row */
 .sc-inner {
-  max-width: 80rem;
+  max-width: 88rem;
   margin: 0 auto;
   padding: 0 1rem;
   height: 5rem;
@@ -77,12 +77,12 @@ html { scroll-padding-top: 8rem; }
 .sc-word .peach { color: #E8B4A0; }
 .sc-word .ser { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; }
 
-.sc-nav { display: none; align-items: center; gap: 0.5rem; }
+.sc-nav { display: none; align-items: center; gap: 0.25rem; }
 .sc-link {
   display: inline-flex;
   align-items: center;
-  padding: 0.625rem 1rem;
-  font-size: 0.875rem;
+  padding: 0.625rem 0.5rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1;
   border-radius: 9999px;
@@ -106,6 +106,7 @@ html { scroll-padding-top: 8rem; }
   display: inline-flex;
   align-items: center;
   padding: 0.625rem 1.25rem;
+  white-space: nowrap;
   border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 600;
@@ -146,12 +147,15 @@ html { scroll-padding-top: 8rem; }
 .sc-mobile .sc-link { display: block; border-radius: 0.375rem; padding: 0.5rem 0.75rem; font-size: 1rem; }
 .sc-mobile .sc-cta { display: block; text-align: center; margin-top: 1rem; padding: 0.75rem 1.25rem; font-size: 0.875rem; }
 
-@media (min-width: 768px) {
+@media (min-width: 1120px) {
   .sc-nav { display: flex; }
   .sc-burger { display: none; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .sc-cta-wrap { display: flex; }
+}
+@media (min-width: 1400px) {
+  .sc-nav .sc-link { padding: 0.625rem 0.75rem; font-size: 0.875rem; }
 }
 
 /* Site footer */

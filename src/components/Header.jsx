@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { id: 'education', label: 'AI in Education' },
   { id: 'automations', label: 'AI Automations' },
   { id: 'campaign', label: 'AI Prompt Engineering', href: '/free-intro/' },
+  { id: 'prompt', label: 'Prompt Generator', href: '/prompt' },
   { id: 'connect', label: 'Strykr Connect', href: '/connect' },
   { id: 'contact', label: 'Contact' },
 ]
@@ -59,7 +60,7 @@ export default function Header({ page, onNavigate }) {
       </div>
 
       {/* Main Navbar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
 
           {/* Logo */}
@@ -71,9 +72,9 @@ export default function Header({ page, onNavigate }) {
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-2">
+          <nav className="hidden min-[1120px]:flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
-              const cls = `px-4 py-2.5 text-sm font-medium rounded-full transition-all backdrop-blur-sm ${
+              const cls = `px-2 min-[1400px]:px-3 py-2.5 text-[13px] min-[1400px]:text-sm font-medium whitespace-nowrap rounded-full transition-all backdrop-blur-sm ${
                 page === item.id
                   ? 'font-semibold text-white bg-[#2FC4B7]/15 border border-[#2FC4B7]/30 shadow-[0_0_20px_rgba(47,196,183,0.15)]'
                   : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
@@ -87,17 +88,17 @@ export default function Header({ page, onNavigate }) {
           </nav>
 
           {/* Right Action Button */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden xl:flex items-center">
             <button
               onClick={() => go('contact')}
-              className="px-5 py-2.5 rounded-full text-xs font-semibold btn-rose-glow transition-all duration-300"
+              className="px-5 py-2.5 rounded-full text-xs whitespace-nowrap font-semibold btn-rose-glow transition-all duration-300"
             >
               Discuss a Business Constraint
             </button>
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden flex items-center">
+          <div className="min-[1120px]:hidden flex items-center">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5"
@@ -110,7 +111,7 @@ export default function Header({ page, onNavigate }) {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#0A1426] border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+        <div className="min-[1120px]:hidden bg-[#0A1426] border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
           {NAV_ITEMS.map((item) => {
             const cls = `block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors ${
               page === item.id ? 'text-white bg-white/10' : 'text-slate-300 hover:text-white hover:bg-white/5'

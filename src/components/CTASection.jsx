@@ -95,6 +95,7 @@ export function Footer({ onNavigate }) {
             <ul className="space-y-2 text-xs font-light text-slate-400">
               <li><a href="/connect" className="hover:text-white transition-colors">Strykr Connect</a></li>
               <li><a href="/free-intro/" className="hover:text-white transition-colors">AI Prompt Engineering</a></li>
+              <li><a href="/prompt" className="hover:text-white transition-colors">Prompt Generator</a></li>
             </ul>
           </div>
 

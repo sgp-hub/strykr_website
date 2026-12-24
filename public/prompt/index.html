@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free AI Prompt Generator | StRyKr Ai</title>
+  <meta name="description" content="Answer six short questions and get a clear prompt you can paste into any AI app. Free, no sign-up.">
+  <link rel="canonical" href="https://www.strykrai.com/prompt">
+  <meta name="theme-color" content="#0A4A50">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.strykrai.com/prompt">
+  <meta property="og:title" content="Spell out a better prompt">
+  <meta property="og:description" content="Six short questions. One clear prompt for any AI app. Free, no sign-up.">
+  <meta property="og:image" content="https://www.strykrai.com/og/home.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/prompt/style.css">
+</head>
+<body>
+  <a class="skip" href="#ask">Skip to the questions</a>
+  <header class="top wrap">
+    <a class="brand" href="/">StRyKr Ai</a>
+    <span class="soft small">Free. No sign-up.</span>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div class="intro-text">
+        <h1>Spell out a better prompt</h1>
+        <p class="soft">Answer six short questions. Get a prompt you can paste into any AI app.</p>
+      </div>
+      <div class="starters">
+        <h2 class="label">Start from an example</h2>
+        <div class="row" id="starters"></div>
+      </div>
+    </section>
+    <noscript><p class="soft">This tool needs JavaScript. Turn it on in your browser settings, then reload the page.</p></noscript>
+
+    <nav aria-label="The six parts of a prompt"><ol class="tiles" id="tiles"></ol></nav>
+
+    <div class="work">
+      <section class="panel ask" aria-labelledby="ask">
+        <div>
+          <p class="step-name" id="stepName"></p>
+          <h2 id="ask" tabindex="-1"></h2>
+        </div>
+        <div class="fields" id="fields"></div>
+        <div class="ends">
+          <button type="button" class="btn line-dark" id="back">Back</button>
+          <button type="button" class="btn dark" id="next"></button>
+        </div>
+      </section>
+
+      <section class="panel result" id="result" aria-labelledby="resultTitle">
+        <div class="result-head">
+          <h2 id="resultTitle" tabindex="-1">Your prompt</h2>
+          <span class="soft small" id="count"></span>
+        </div>
+        <div id="parts" class="parts"></div>
+        <p class="tip" id="tip"></p>
+        <p class="warn" id="warn" role="status"></p>
+        <div class="row">
+          <button type="button" class="btn copy" id="copy">Copy prompt</button>
+          <button type="button" class="btn line" id="read">Read aloud</button>
+          <button type="button" class="btn line" id="reset">Start over</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <div class="open" id="open" hidden>
+          <h3 class="label">Paste it into</h3>
+          <div class="row">
+            <a class="btn line" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude</a>
+            <a class="btn line" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
+            <a class="btn line" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini</a>
+            <a class="btn line" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Copilot</a>
+          </div>
+          <p class="soft small">AI apps have age limits. If you are too young for an account, use one with a parent or teacher.</p>
+        </div>
+        <p class="soft small">Leave out names, addresses, passwords and school names. AI can be wrong, so check facts.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap foot soft small">
+    <p>Your answers stay in this browser tab and are never sent to StRyKr Ai. They are cleared when you close the tab.</p>
+    <p><a href="/free-intro/">Learn this live in a free workshop</a> <a href="/privacy.html">Privacy</a></p>
+  </footer>
+  <script type="module" src="/prompt/app.js"></script>
+</body>
+</html>

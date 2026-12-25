@@ -7,54 +7,54 @@
 
 export const STEPS = [
   {
-    id: 'purpose', letter: 'P', name: 'Purpose', heading: 'Purpose',
+    id: 'purpose', letter: 'P', name: 'Purpose',
     ask: 'What do you want to make happen?',
     fields: [
-      { id: 'task', label: 'The job', out: 'Task', long: true, max: 1200, placeholder: 'Make a 10-question quiz about volcanoes' },
-      { id: 'win', label: 'What would a great result do for you?', out: 'Ideal outcome', max: 400, placeholder: 'I can answer every question without my notes' },
+      { id: 'task', label: 'The job', long: true, max: 1200, placeholder: 'Make a 10-question quiz about volcanoes' },
+      { id: 'win', label: 'What would a great result do for you?', max: 400, placeholder: 'I can answer every question without my notes' },
     ],
   },
   {
-    id: 'role', letter: 'R', name: 'Role & context', heading: 'Role and context',
+    id: 'role', letter: 'R', name: 'Role & context',
     ask: 'Who should the AI be, and who is this for?',
     fields: [
-      { id: 'role', label: 'AI plays the part of', out: 'Act as', one: true, max: 200, placeholder: 'A patient science tutor', chips: ['A patient tutor', 'A game designer', 'A video editor', 'A coach', 'A business helper'] },
-      { id: 'audience', label: 'Made for', out: 'Audience', one: true, max: 200, placeholder: 'A 7th grader', chips: ['Just me', 'My class', 'My friends', 'Little kids', 'Customers'] },
-      { id: 'situation', label: 'What is going on?', out: 'Situation', long: true, max: 800, placeholder: 'I have a test on Friday and plate tectonics confuses me' },
+      { id: 'role', label: 'AI plays the part of', one: true, max: 200, placeholder: 'A patient science tutor', chips: ['A patient tutor', 'A game designer', 'A video editor', 'A coach', 'A business helper'] },
+      { id: 'audience', label: 'Made for', one: true, max: 200, placeholder: 'A 7th grader', chips: ['Just me', 'My class', 'My friends', 'Little kids', 'Customers'] },
+      { id: 'situation', label: 'What is going on?', long: true, max: 800, placeholder: 'I have a test on Friday and plate tectonics confuses me' },
     ],
   },
   {
-    id: 'output', letter: 'O', name: 'Output', heading: 'Output',
+    id: 'output', letter: 'O', name: 'Output',
     ask: 'What should it look like?',
     fields: [
-      { id: 'format', label: 'Format', out: 'Format', one: true, max: 200, placeholder: 'A quiz', chips: ['Step-by-step list', 'Table', 'Quiz', 'Script', 'Story', 'Email'] },
-      { id: 'sections', label: 'Parts to include', out: 'Sections', max: 400, placeholder: 'Questions, answers, one memory trick for each' },
-      { id: 'tone', label: 'Vibe', out: 'Tone', max: 200, placeholder: 'Funny but clear', chips: ['Funny', 'Chill', 'Hyped', 'Serious', 'Super simple'] },
+      { id: 'format', label: 'Format', one: true, max: 200, placeholder: 'A quiz', chips: ['Step-by-step list', 'Table', 'Quiz', 'Script', 'Story', 'Email'] },
+      { id: 'sections', label: 'Parts to include', max: 400, placeholder: 'Questions, answers, one memory trick for each' },
+      { id: 'tone', label: 'Vibe', max: 200, placeholder: 'Funny but clear', chips: ['Funny', 'Chill', 'Hyped', 'Serious', 'Super simple'] },
     ],
   },
   {
-    id: 'materials', letter: 'M', name: 'Materials', heading: 'Materials',
+    id: 'materials', letter: 'M', name: 'Materials',
     ask: 'What can the AI work from?',
     fields: [
-      { id: 'source', label: 'Notes, facts or text to use', out: 'Use this source material', long: true, block: true, max: 6000, placeholder: 'Paste your notes here' },
-      { id: 'example', label: 'An example you like', out: 'Match the style of this example', long: true, block: true, max: 2000, placeholder: 'Q: What is magma? A: Melted rock under the ground.' },
+      { id: 'source', label: 'Notes, facts or text to use', long: true, max: 6000, placeholder: 'Paste your notes here' },
+      { id: 'example', label: 'An example you like', long: true, max: 2000, placeholder: 'Q: What is magma? A: Melted rock under the ground.' },
     ],
   },
   {
-    id: 'parameters', letter: 'P', name: 'Parameters', heading: 'Parameters',
+    id: 'parameters', letter: 'P', name: 'Parameters',
     ask: 'What are the rules?',
     fields: [
-      { id: 'length', label: 'How long?', out: 'Length', one: true, max: 120, placeholder: 'Fits on one page', chips: ['Under 100 words', 'One page', '5 minutes to read', '10 items'] },
-      { id: 'must', label: 'Always', out: 'Must', max: 400, placeholder: 'Use words a 12-year-old knows', chips: ['Use simple words', 'Give real examples', 'Explain hard words'] },
-      { id: 'avoid', label: 'Never', out: 'Avoid', max: 400, placeholder: 'Topics we have not covered yet', chips: ['Made-up facts', 'Long paragraphs', 'Doing my homework for me'] },
+      { id: 'length', label: 'How long?', one: true, max: 120, placeholder: 'Fits on one page', chips: ['Under 100 words', 'One page', '5 minutes to read', '10 items'] },
+      { id: 'must', label: 'Always', max: 400, placeholder: 'Use words a 12-year-old knows', chips: ['Use simple words', 'Give real examples', 'Explain hard words'] },
+      { id: 'avoid', label: 'Never', max: 400, placeholder: 'Topics we have not covered yet', chips: ['Made-up facts', 'Long paragraphs', 'Doing my homework for me'] },
     ],
   },
   {
-    id: 'test', letter: 'T', name: 'Test', heading: 'Test',
+    id: 'test', letter: 'T', name: 'Test',
     ask: 'How will you know it is right?',
     fields: [
-      { id: 'success', label: 'It passes if', out: 'Success criteria', max: 500, placeholder: 'Every answer matches my notes' },
-      { id: 'checks', label: 'Make the AI', out: 'Before you finish', max: 500, placeholder: 'Check the maths twice', chips: ['Say when you are not sure', 'List facts I should verify', 'Check your work against the success criteria', 'Ask me questions first if something is missing'] },
+      { id: 'success', label: 'It passes if', max: 500, placeholder: 'Every answer matches my notes' },
+      { id: 'checks', label: 'Make the AI', max: 500, placeholder: 'Check the maths twice', chips: ['Say when you are not sure', 'List facts I should verify', 'Check your work against the success criteria', 'Ask me questions first if something is missing'] },
     ],
   },
 ];
@@ -116,34 +116,97 @@ export function sanitize(answers) {
   return out;
 }
 
-/** The filled sections, in PROMPT order. */
-export function sections(answers) {
-  const a = sanitize(answers);
-  return STEPS.map((s) => ({
-    id: s.id, letter: s.letter, heading: s.heading,
-    lines: s.fields.filter((f) => a[f.id]).map((f) => ({ label: f.out, value: a[f.id], block: !!f.block })),
-  })).filter((s) => s.lines.length);
+const sentence = (v) => {
+  const t = v[0].toUpperCase() + v.slice(1);
+  return /[.!?:;)\]"'”’]$/.test(t) ? t : `${t}.`;
+};
+
+function roleLine(v) {
+  if (/^you are\b/i.test(v)) return sentence(v);
+  const known = v.match(/^(an?|the|my|our|your)\s+(.+)$/is);
+  if (known) return sentence(`You are ${known[1].toLowerCase()} ${known[2]}`);
+  const word = v.split(/\s/)[0];
+  // Acronyms go by the sound of their first letter: "an SEO expert", "a UX designer".
+  const an = /^[A-Z]{2,}$/.test(word) ? /^[AEFHILMNORSX]/.test(word) : /^[aeiou]/i.test(word) && !/^(uni|use|eu|one)/i.test(word);
+  return sentence(`You are ${an ? 'an' : 'a'} ${v}`);
 }
 
-function lineText(l) {
-  if (!l.block) return `${l.label}: ${l.value}`;
-  // Make the fence longer than any run of quotes in the pasted text, so it cannot close early.
-  const longest = Math.max(2, ...(l.value.match(/"+/g) || []).map((q) => q.length));
-  const fence = '"'.repeat(longest + 1);
-  return `${l.label}:\n${fence}\n${l.value}\n${fence}`;
+/** Quick picks written out as full instructions. A pick that is not listed here is used as typed. */
+const FULL = {
+  must: {
+    'Use simple words': 'Use simple words.',
+    'Give real examples': 'Give real examples.',
+    'Explain hard words': 'Explain any hard word the first time you use it.',
+  },
+  avoid: {
+    'Made-up facts': 'Do not make up facts.',
+    'Long paragraphs': 'Do not write long paragraphs.',
+    'Doing my homework for me': 'Do not do my homework for me. Guide me with hints and questions.',
+  },
+  checks: {
+    'Ask me questions first if something is missing': 'Before you start, check for missing or unclear information. If you find any, ask me and wait for my answers.',
+    'Say when you are not sure': 'If you are not sure about something, say so.',
+    'List facts I should verify': 'At the end, list the facts I should verify.',
+    'Check your work against the success criteria': 'Before you finish, check your work against these constraints and fix anything that fails.',
+  },
+};
+
+/** Split an answer into written-out quick picks and whatever the person typed. */
+function rules(id, value, typed) {
+  if (!value) return [];
+  const known = [], rest = [];
+  for (const p of value.split(/\s*,\s*/)) (Object.hasOwn(FULL[id], p) ? known : rest).push(p);
+  if (!known.length) return [typed(value)];
+  const own = rest.filter(Boolean).join(', ');
+  return [...known.map((p) => FULL[id][p]), ...(own ? [typed(own)] : [])];
+}
+
+/** Wrap pasted text in tags, picking a tag name the text does not contain, so it cannot close early. */
+function tagged(name, text) {
+  let tag = name;
+  for (let n = 2; text.includes(`</${tag}>`); n++) tag = `${name}_${n}`;
+  return `<${tag}>\n${text}\n</${tag}>`;
+}
+
+const bullets = (lines) => lines.filter(Boolean).map((l) => `- ${l}`).join('\n');
+
+/** The finished prompt as titled blocks. Empty blocks are left out. */
+export function promptBlocks(answers) {
+  const a = sanitize(answers);
+  const list = (label, v) => v && `${label}: ${v}`;
+  return [
+    ['ROLE', a.role && roleLine(a.role)],
+    ['CONTEXT', bullets([
+      ...(a.situation || '').split(/\s*\n\s*/).filter(Boolean).map((l) => sentence(l.replace(/^[-*•]\s+/, ''))),
+      a.audience === 'Just me' ? 'I am the only reader.' : list('Audience', a.audience),
+      list('My goal', a.win),
+    ])],
+    ['TASK', a.task && sentence(a.task)],
+    ['INPUT', a.source && `Use this source material:\n${tagged('source_material', a.source)}`],
+    ['CONSTRAINTS', bullets([
+      a.source && 'If the source material does not cover something, say so. Do not guess.',
+      list('Length', a.length),
+      list('Tone', a.tone),
+      ...rules('must', a.must, (v) => `Always: ${v}`),
+      ...rules('avoid', a.avoid, (v) => `Avoid: ${v}`),
+      list('The result passes only if', a.success),
+      ...rules('checks', a.checks, sentence),
+    ])],
+    ['OUTPUT FORMAT', bullets([list('Format', a.format), list('Include', a.sections)])],
+    ['EXAMPLE', a.example && `Match the style of this example. Do not copy its content.\n${tagged('example', a.example)}`],
+  ].filter(([, text]) => text).map(([title, text]) => ({ title, text }));
 }
 
 /** The finished prompt as plain text. */
 export function buildPrompt(answers) {
-  return sections(answers)
-    .map((s) => `# ${s.heading}\n${s.lines.map(lineText).join('\n')}`)
-    .join('\n\n');
+  return promptBlocks(answers).map((b) => `${b.title}\n${b.text}`).join('\n\n');
 }
 
 /** What is filled in, and the most useful thing to add next. */
 export function progress(answers) {
-  const done = sections(answers).map((s) => s.id);
-  const ready = !!sanitize(answers).task;
+  const a = sanitize(answers);
+  const done = STEPS.filter((s) => s.fields.some((f) => a[f.id])).map((s) => s.id);
+  const ready = !!a.task;
   const order = ['purpose', 'output', 'test', 'role', 'parameters', 'materials'];
   const why = {
     purpose: 'Start with the job. Everything else builds on it.',

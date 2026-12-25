@@ -46,6 +46,11 @@
     </section>
     <noscript><p class="soft">This tool needs JavaScript. Turn it on in your browser settings, then reload the page.</p></noscript>
 
+    <section class="why" aria-labelledby="whyTitle">
+      <h2 id="whyTitle">Better prompt. Fewer retries. Less waste.</h2>
+      <p><strong>Did you know?</strong> Every retry burns more tokens, and that takes electricity, plus water to keep the computers cool. Spell it out well the first time: you get a better answer and use less of both.</p>
+    </section>
+
     <nav aria-label="The six parts of a prompt"><ol class="tiles" id="tiles"></ol></nav>
 
     <div class="work">
@@ -63,7 +68,7 @@
 
       <section class="panel result" id="result" aria-labelledby="resultTitle">
         <div class="result-head">
-          <h2 id="resultTitle" tabindex="-1">Your prompt</h2>
+          <h2 id="resultTitle" tabindex="-1">Your <span class="sr">prompt</span><span class="letters" id="letters" aria-hidden="true"></span></h2>
           <span class="soft small" id="count"></span>
         </div>
         <div id="parts" class="parts"></div>

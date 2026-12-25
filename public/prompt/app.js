@@ -1,4 +1,4 @@
-import { STEPS, STARTERS, sections, buildPrompt, progress, sanitize, toggleChip, hasChip, privateInfo } from './engine.js';
+import { STEPS, STARTERS, promptBlocks, buildPrompt, progress, sanitize, toggleChip, hasChip, privateInfo } from './engine.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'strykr-prompt';
@@ -47,6 +47,7 @@ function go(n, focus) {
 
 const tiles = STEPS.map((s, i) => el('button', { type: 'button', className: 'tile', 'data-hue': i, on: { click: () => go(i, true) } },
   el('b', { textContent: s.letter }), el('span', { textContent: s.name })));
+$('letters').append(...STEPS.map((s, i) => el('span', { 'data-hue': i, textContent: s.letter })));
 tiles.forEach((t) => { t.addEventListener('animationend', () => t.classList.remove('pop')); $('tiles').append(el('li', {}, t)); });
 
 function renderTiles() {
@@ -86,9 +87,8 @@ function renderStep() {
 
 function renderResult() {
   const p = progress(answers);
-  $('parts').replaceChildren(...sections(answers).map((s) => el('div', { className: 'part', 'data-hue': STEPS.findIndex((x) => x.id === s.id) },
-    el('span', { className: 'part-letter', textContent: s.letter, 'aria-hidden': 'true' }),
-    el('div', {}, el('h3', { textContent: s.heading }), ...s.lines.map((l) => el('p', { className: l.block ? 'long' : '', textContent: `${l.label}: ${l.value}` }))))));
+  $('parts').replaceChildren(...promptBlocks(answers).map((b) => el('div', {},
+    el('h3', { textContent: b.title }), el('p', { textContent: b.text }))));
   $('count').textContent = `${p.done.length} of 6 letters`;
   $('tip').textContent = p.tip;
   $('copy').setAttribute('aria-disabled', String(!p.ready));
@@ -130,7 +130,7 @@ else {
   const stop = () => { $('read').textContent = 'Read aloud'; };
   $('read').addEventListener('click', () => {
     if (speech.speaking) { speech.cancel(); return stop(); }
-    const text = buildPrompt(answers).replace(/^# (.+)$/gm, '$1.');
+    const text = promptBlocks(answers).map((b) => `${b.title.toLowerCase()}. ${b.text.replace(/<\/?\w+>/g, '')}`).join('\n\n');
     if (!text) return say('Nothing to read yet.');
     const u = new SpeechSynthesisUtterance(text);
     u.onend = u.onerror = stop;

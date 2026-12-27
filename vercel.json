@@ -1,6 +1,18 @@
 {
   "name": "strykr-website",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/muralipadala",
+      "destination": "/MuraliPadala",
+      "permanent": true
+    },
+    {
+      "source": "/muralipadala/",
+      "destination": "/MuraliPadala",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/connect",

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp messages to Google Calendar events — Build record · Syd Gera Padala</title>
+<meta name="description" content="A scheduling assistant that proposes an event and waits for YES.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.strykrai.com/SydGeraPadala/builder/calendar-assistant">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="WhatsApp messages to Google Calendar events — Build record · Syd Gera Padala">
+<meta property="og:description" content="A scheduling assistant that proposes an event and waits for YES.">
+<meta property="og:url" content="https://www.strykrai.com/SydGeraPadala/builder/calendar-assistant">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#10253F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/SydGeraPadala/assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="/SydGeraPadala">Syd Gera Padala<small>AI Product · Transformation · Builder</small></a>
+<nav aria-label="Primary"><ul><li><a href="/SydGeraPadala#about">About</a></li><li><a href="/SydGeraPadala#experience">Experience</a></li><li><a href="/SydGeraPadala#builds">AI Builds</a></li><li><a href="/SydGeraPadala#services">Services</a></li><li><a href="/SydGeraPadala#credentials">Credentials</a></li><li><a href="/SydGeraPadala#contact">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumb"><a href="/SydGeraPadala/builder">← All four builds</a></p>
+<div class="phero"><span class="eyebrow">Case 01 of 4</span><h1>WhatsApp messages to Google Calendar events</h1><p class="reading">A scheduling assistant that proposes an event and waits for YES. Added to wacrm, an open-source WhatsApp CRM by Arnas Donauskas (MIT licence). The CRM is theirs; the calendar assistant is my addition.</p></div>
+<section class="card" aria-labelledby="h-wrote" style="margin-bottom:22px"><h2 id="h-wrote" style="font-size:1.5rem;margin-bottom:12px">What the AI wrote</h2><ul><li>The calendar module: message parser, Google Calendar client, signed sign-in state, settings screen, database migration and tests.</li><li>Built with AI coding tools. The 24 December commit names Claude as co-author; the three 22 October commits do not record which tool wrote what.</li></ul></section>
+<section class="card" aria-labelledby="h-decided" style="margin-bottom:22px"><h2 id="h-decided" style="font-size:1.5rem;margin-bottom:12px">Decisions on record</h2><ul><li>Nothing is written to the calendar without an explicit YES.</li><li>Off by default, and only listed phone numbers can create events.</li><li>Dates and times are parsed in code, so no paid AI service is needed.</li><li>A time that does not exist or happens twice because of daylight saving is rejected, not shifted.</li><li>A pending request expires after 24 hours.</li><li>Reading images, PDFs and voice notes was left out of the first version.</li></ul></section>
+<section class="card" aria-labelledby="h-broke" style="margin-bottom:22px"><h2 id="h-broke" style="font-size:1.5rem;margin-bottom:12px">What broke</h2><h3 style='font-size:1.08rem;margin:14px 0 4px'>The access token could not register the phone number</h3><p>It signed in and subscribed without trouble, but lacked the messaging permission. A new token with both permissions, checked in Meta&#x27;s token debugger, fixed it.</p><h3 style='font-size:1.08rem;margin:14px 0 4px'>Messages never reached the app</h3><p>Hosting logs showed every delivery rejected with a 401 invalid signature. The production app secret was out of date. A successful redeploy had proved only that the code built.</p><h3 style='font-size:1.08rem;margin:14px 0 4px'>The calendar event ID broke Google&#x27;s rule</h3><p>IDs began with &#x27;wacrm&#x27;, but Google accepts only the letters a to v and digits, so &#x27;w&#x27; is not allowed. The tests used a stand-in for Google and passed anyway. Fixed on 24 December.</p></section>
+<section class="card" aria-labelledby="h-checked" style="margin-bottom:22px"><h2 id="h-checked" style="font-size:1.5rem;margin-bottom:12px">How it was checked</h2><ul><li>Calendar tests rerun on 27 December: 4 files, 15 tests passed.</li><li>Recorded in October: end-to-end flow reported successful; wider suite 1,521 passes with 3 unrelated timeouts.</li><li>A written postmortem sets six gates, from listing the live accounts to checking logs before changing anything.</li></ul></section>
+<section class="card" aria-labelledby="h-open" style="margin-bottom:22px"><h2 id="h-open" style="font-size:1.5rem;margin-bottom:12px">Still open</h2><p class="note">The end-to-end flow has not been rerun since October, and no test yet checks the event ID against Google&#x27;s rule.</p></section>
+<div class="btns" style="margin:8px 0 40px"><a class="btn primary" href="https://cal.com/syd-gera-padala-9991">Book a call</a><a class="btn" href="/SydGeraPadala/builder">All four builds</a></div></div></main>
+<footer><div class="wrap">
+<span>© 2026 Synthia (Syd) Gera Padala · Lehi, Utah · Remote (US)</span>
+<span>Hosted by <a href="https://www.strykrai.com">StRyKr AI</a></span>
+</div></footer>
+<script src="/SydGeraPadala/assets/site.js" defer></script>
+</body></html>

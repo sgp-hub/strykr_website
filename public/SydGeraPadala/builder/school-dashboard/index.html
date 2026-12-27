@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A school dashboard where the database enforces who sees what — Build record · Syd Gera Padala</title>
+<meta name="description" content="District, school, teacher and student views on synthetic data.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.strykrai.com/SydGeraPadala/builder/school-dashboard">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="A school dashboard where the database enforces who sees what — Build record · Syd Gera Padala">
+<meta property="og:description" content="District, school, teacher and student views on synthetic data.">
+<meta property="og:url" content="https://www.strykrai.com/SydGeraPadala/builder/school-dashboard">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#10253F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/SydGeraPadala/assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="/SydGeraPadala">Syd Gera Padala<small>AI Product · Transformation · Builder</small></a>
+<nav aria-label="Primary"><ul><li><a href="/SydGeraPadala#about">About</a></li><li><a href="/SydGeraPadala#experience">Experience</a></li><li><a href="/SydGeraPadala#builds">AI Builds</a></li><li><a href="/SydGeraPadala#services">Services</a></li><li><a href="/SydGeraPadala#credentials">Credentials</a></li><li><a href="/SydGeraPadala#contact">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumb"><a href="/SydGeraPadala/builder">← All four builds</a></p>
+<div class="phero"><span class="eyebrow">Case 03 of 4</span><h1>A school dashboard where the database enforces who sees what</h1><p class="reading">District, school, teacher and student views on synthetic data. An education dashboard on Next.js and Supabase, using made-up district data.</p></div>
+<section class="card" aria-labelledby="h-wrote" style="margin-bottom:22px"><h2 id="h-wrote" style="font-size:1.5rem;margin-bottom:12px">What the AI wrote</h2><ul><li>Nine commits from July to December: schema and access rules, four role views, data adapters and seed scripts.</li><li>The November and December commits name Claude as co-author; the July commits do not record the tool.</li></ul></section>
+<section class="card" aria-labelledby="h-decided" style="margin-bottom:22px"><h2 id="h-decided" style="font-size:1.5rem;margin-bottom:12px">Decisions on record</h2><ul><li>The database blocks cross-school access itself, not only the app&#x27;s queries.</li><li>An AI-suggested intervention is never shown without its confidence score and evidence.</li><li>Students see plain language only.</li><li>The trend chart has a text table for screen readers.</li><li>Test scripts refuse to run without a password you set; there is no default.</li></ul></section>
+<section class="card" aria-labelledby="h-broke" style="margin-bottom:22px"><h2 id="h-broke" style="font-size:1.5rem;margin-bottom:12px">What broke</h2><h3 style='font-size:1.08rem;margin:14px 0 4px'>Access rules called each other forever</h3><p>A teacher rule read a table whose own rule read students again. The check script also ignored errors on three queries, so one role showed a plain FAIL instead of the crash.</p><h3 style='font-size:1.08rem;margin:14px 0 4px'>The loop came back another way</h3><p>Postgres could fold the helper functions into the rules that called them, losing their elevated rights. Rewriting them in PL/pgSQL stopped it.</p><h3 style='font-size:1.08rem;margin:14px 0 4px'>A district average was wrong</h3><p>It averaged school averages, so a small school counted as much as a large one. It now averages every assessment (48 became 49 on the sample data).</p></section>
+<section class="card" aria-labelledby="h-checked" style="margin-bottom:22px"><h2 id="h-checked" style="font-size:1.5rem;margin-bottom:12px">How it was checked</h2><ul><li>On 16 July, 9 of 9 access checks passed against the live database.</li><li>Type check clean on 27 December.</li></ul></section>
+<section class="card" aria-labelledby="h-open" style="margin-bottom:22px"><h2 id="h-open" style="font-size:1.5rem;margin-bottom:12px">Still open</h2><p class="note">There are no unit or end-to-end tests yet, and the access check needs the live database, which is paused.</p></section>
+<div class="btns" style="margin:8px 0 40px"><a class="btn primary" href="https://cal.com/syd-gera-padala-9991">Book a call</a><a class="btn" href="/SydGeraPadala/builder">All four builds</a></div></div></main>
+<footer><div class="wrap">
+<span>© 2026 Synthia (Syd) Gera Padala · Lehi, Utah · Remote (US)</span>
+<span>Hosted by <a href="https://www.strykrai.com">StRyKr AI</a></span>
+</div></footer>
+<script src="/SydGeraPadala/assets/site.js" defer></script>
+</body></html>

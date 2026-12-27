@@ -11,6 +11,16 @@
       "source": "/muralipadala/",
       "destination": "/MuraliPadala",
       "permanent": true
+    },
+    {
+      "source": "/sydgerapadala",
+      "destination": "/SydGeraPadala",
+      "permanent": true
+    },
+    {
+      "source": "/sydgerapadala/",
+      "destination": "/SydGeraPadala",
+      "permanent": true
     }
   ],
   "rewrites": [

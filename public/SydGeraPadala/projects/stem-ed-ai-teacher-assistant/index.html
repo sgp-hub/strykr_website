@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEM-ED-AI Teacher Assistant — Case study · Syd Gera Padala</title>
+<meta name="description" content="Upload teaching materials, ask grounded questions with cited sources, and generate lesson plans and quizzes.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.strykrai.com/SydGeraPadala/projects/stem-ed-ai-teacher-assistant">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="STEM-ED-AI Teacher Assistant — Case study · Syd Gera Padala">
+<meta property="og:description" content="Upload teaching materials, ask grounded questions with cited sources, and generate lesson plans and quizzes.">
+<meta property="og:url" content="https://www.strykrai.com/SydGeraPadala/projects/stem-ed-ai-teacher-assistant">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#10253F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="/SydGeraPadala">Syd Gera Padala<small>AI Product · Transformation · Builder</small></a>
+<nav aria-label="Primary"><ul><li><a href="../../#about">About</a></li><li><a href="../../#experience">Experience</a></li><li><a href="../../#builds">AI Builds</a></li><li><a href="../../#services">Services</a></li><li><a href="../../#credentials">Credentials</a></li><li><a href="../../#contact">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumb"><a href="/SydGeraPadala#builds">← All AI builds</a></p>
+<div class="phero"><div class="top" style="display:flex;gap:10px;align-items:center"><span class="cat">EdTech · RAG</span><span class="status mvp">MVP</span></div><h1>STEM-ED-AI Teacher Assistant</h1><p class="sub" style="font:600 1.15rem/1.45 var(--sans);color:var(--ink-2)">Upload teaching materials, ask grounded questions with cited sources, and generate lesson plans and quizzes.</p><dl class="facts"><div><dt>Build</dt><dd>03 of 8</dd></div><div><dt>Status</dt><dd>MVP</dd></div><div><dt>Role</dt><dd>Product owner, designer and builder</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl></div>
+<section class="card" aria-labelledby="h-arch" style="margin-bottom:26px"><h2 id="h-arch" style="font-size:1.6rem;margin-bottom:16px">How it works</h2><ol class="flow"><li><span class="box">Teacher uploads PDF<small>React / Vite UI</small></span><span class="arr" aria-hidden="true">→</span></li><li><span class="box">Chunk + embed<small>Ollama nomic-embed</small></span><span class="arr" aria-hidden="true">→</span></li><li><span class="box">Qdrant index<small>vector search</small></span><span class="arr" aria-hidden="true">→</span></li><li><span class="box">Grounded generation<small>Groq Llama → Ollama fallback</small></span><span class="arr" aria-hidden="true">→</span></li><li><span class="box">Lesson / quiz + citations<small>role checks</small></span><span class="arr" aria-hidden="true">→</span></li><li><span class="box">Audit log<small>append-only</small></span><span class="arr" aria-hidden="true">→</span></li></ol></section><div class="pbody"><div>
+<section><h2>The problem</h2><p>Teachers, especially new or uncertified ones, spend evenings building lessons and assessments. Generic chatbots invent content that is not tied to the school&#x27;s own materials.</p></section>
+<section><h2>What I built</h2><ul><li>PDF ingestion, chunking, local embeddings and Qdrant vector search with cited source chunks.</li><li>Lesson-plan and quiz generation grounded in the teacher&#x27;s uploaded resources; no final grade decisions by AI.</li><li>Hosted model (Groq Llama) with a local Ollama fallback, so classrooms keep working without a paid API.</li><li>Role-protected routes, append-only audit events, teacher dashboard and a compliance audit view.</li></ul></section>
+<section><h2>Evidence</h2><ul><li>Source implements API routes, RAG services, model routing, role checks, audit service and a ten-agent registry.</li><li>Tested in a July 2026 pitch prototype for a California school district; the test surfaced a real data-access bug, which was fixed.</li><li>Demo login is off by default since 26 Dec 2026; 7 tests confirm requests are refused while it is off.</li></ul></section></div><aside>
+<section class="card"><h2>Stack</h2><p>Python · FastAPI · React · Vite · TypeScript · Qdrant · Ollama · Groq · pytest</p></section>
+<section class="card"><h2>Status and what is open</h2><p class="note">MVP. The repository&#x27;s acceptance checklist still has open items.</p></section>
+<section class="card"><h2>Want something like this?</h2><p>I build pilots like this for teams that need one workflow working well.</p><a class="btn primary" href="https://cal.com/syd-gera-padala-9991">Book a call</a></section></aside></div></div></main>
+<footer><div class="wrap">
+<span>© 2026 Synthia (Syd) Gera Padala · Lehi, Utah · Remote (US)</span>
+<span>Hosted by <a href="https://www.strykrai.com">StRyKr AI</a></span>
+</div></footer>
+<script src="/SydGeraPadala/assets/site.js" defer></script>
+</body></html>

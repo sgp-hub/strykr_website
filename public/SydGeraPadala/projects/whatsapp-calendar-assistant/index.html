@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp-to-Calendar AI Assistant — Case study · Syd Gera Padala</title>
+<meta name="description" content="A confirmation-first scheduling assistant inside a WhatsApp CRM: it proposes the event, waits for YES, then books it.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.strykrai.com/SydGeraPadala/projects/whatsapp-calendar-assistant">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="WhatsApp-to-Calendar AI Assistant — Case study · Syd Gera Padala">
+<meta property="og:description" content="A confirmation-first scheduling assistant inside a WhatsApp CRM: it proposes the event, waits for YES, then books it.">
+<meta property="og:url" content="https://www.strykrai.com/SydGeraPadala/projects/whatsapp-calendar-assistant">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#10253F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="/SydGeraPadala">Syd Gera Padala<small>AI Product · Transformation · Builder</small></a>
+<nav aria-label="Primary"><ul><li><a href="../../#about">About</a></li><li><a href="../../#experience">Experience</a></li><li><a href="../../#builds">AI Builds</a></li><li><a href="../../#services">Services</a></li><li><a href="../../#credentials">Credentials</a></li><li><a href="../../#contact">Contact</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<p class="crumb"><a href="/SydGeraPadala#builds">← All AI builds</a></p>
+<div class="phero"><div class="top" style="display:flex;gap:10px;align-items:center"><span class="cat">Business automation</span><span class="status live">Deployed</span></div><h1>WhatsApp-to-Calendar AI Assistant</h1><p class="sub" style="font:600 1.15rem/1.45 var(--sans);color:var(--ink-2)">A confirmation-first scheduling assistant inside a WhatsApp CRM: it proposes the event, waits for YES, then books it.</p><dl class="facts"><div><dt>Build</dt><dd>01 of 8</dd></div><div><dt>Status</dt><dd>Deployed</dd></div><div><dt>Role</dt><dd>Product owner, designer and builder</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl></div>
+<section class="card" aria-labelledby="h-arch" style="margin-bottom:26px"><h2 id="h-arch" style="font-size:1.6rem;margin-bottom:16px">How it works</h2><ol class="flow"><li><span class="box">WhatsApp message<small>Meta Cloud API webhook</small></span><span class="arr" aria-hidden="true">→</span></li><li><span class="box">Intent + proposal<small>AI interprets request</small></span><span class="arr" aria-hidden="true">→</span></li><li><span class="box">Customer confirms<small>explicit YES within 24 h</small></span><span class="arr" aria-hidden="true">→</span></li><li><span class="box">Atomic claim<small>Supabase / Postgres, RLS</small></span><span class="arr" aria-hidden="true">→</span></li><li><span class="box">Google Calendar<small>deterministic event ID</small></span><span class="arr" aria-hidden="true">→</span></li><li><span class="box">Confirmation<small>reply + reconciliation</small></span><span class="arr" aria-hidden="true">→</span></li></ol></section><div class="pbody"><div>
+<section><h2>The problem</h2><p>Small teams that sell and serve customers over WhatsApp lose bookings when scheduling requests sit in a chat thread. A bot that books automatically creates a different problem: double bookings and events nobody agreed to.</p></section>
+<section><h2>What I built</h2><ul><li>Account-scoped Google Calendar connection with signed OAuth state and encrypted refresh tokens.</li><li>AI interprets the request and proposes an event; nothing is created until the customer replies YES.</li><li>Atomic confirmation claims, source-message de-duplication and deterministic Google event IDs, so retries never double-book.</li><li>Stale-processing recovery, allowlisting and rejection of daylight-saving gaps or ambiguous times.</li></ul></section>
+<section><h2>Evidence</h2><ul><li>Workflow confirmed end to end by the user in October 2026; production deployment on Vercel.</li><li>17 calendar-feature tests across 5 test files passed when rerun on 27 Dec 2026.</li><li>After the 26 Dec 2026 security update (Next.js 16.5.3), the full application suite ran 1,524 tests: 1,522 passed and the 2 timeouts passed on rerun.</li></ul></section></div><aside>
+<section class="card"><h2>Stack</h2><p>Next.js 16 · TypeScript · Supabase / Postgres with RLS · Meta WhatsApp Cloud API · Google Calendar API · Vercel · Vitest</p></section>
+<section class="card"><h2>Status and what is open</h2><p class="note">Built on the open-source wacrm WhatsApp CRM template; the calendar assistant is my contribution. The security update is ready locally and awaits redeploy.</p></section>
+<section class="card"><h2>Links</h2><ul><li><a href="https://wacrm-calendar.vercel.app">Live app (login required)</a></li></ul></section>
+<section class="card"><h2>Want something like this?</h2><p>I build pilots like this for teams that need one workflow working well.</p><a class="btn primary" href="https://cal.com/syd-gera-padala-9991">Book a call</a></section></aside></div></div></main>
+<footer><div class="wrap">
+<span>© 2026 Synthia (Syd) Gera Padala · Lehi, Utah · Remote (US)</span>
+<span>Hosted by <a href="https://www.strykrai.com">StRyKr AI</a></span>
+</div></footer>
+<script src="/SydGeraPadala/assets/site.js" defer></script>
+</body></html>

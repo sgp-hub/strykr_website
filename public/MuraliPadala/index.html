@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Murali Padala — Engineering Intelligence</title>
+<meta name="description" content="Murali Padala's technical profile: Azure, .NET, Angular, enterprise integration, applied AI, and an independent two-layer agent architecture concept.">
+<style>
+:root{
+  --ink:#17324a;
+  --ink-soft:#46647a;
+  --navy:#102b43;
+  --teal:#0d888d;
+  --teal-dark:#086d74;
+  --cyan:#55c8d1;
+  --ice:#eef5f7;
+  --ice-blue:#e7f0f4;
+  --paper:#ffffff;
+  --silver:#d4e0e5;
+  --line:#cbdce2;
+  --soft:#f3f7f9;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+  --shadow:0 12px 28px rgba(31,67,88,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;color:var(--ink);background:var(--ice);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--teal-dark);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:5px}
+.skip{position:fixed;z-index:100;left:12px;top:-100px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto;min-width:0}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(238,245,247,.96);border-bottom:1px solid rgba(115,151,168,.22);backdrop-filter:blur(16px)}
+.header-row{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 0}
+.brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font-weight:750;letter-spacing:-.01em;white-space:nowrap}
+.brand-mark{width:13px;height:13px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 6px rgba(13,136,141,.1);flex:0 0 auto}
+.nav-list{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 26px;list-style:none;margin:0;padding:0}
+.nav-list a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-soft);text-decoration:none;font-size:.92rem;font-weight:650}
+.nav-list a:hover{color:var(--teal-dark)}
+.hero{position:relative;overflow:hidden;padding:104px 0 82px;background:radial-gradient(circle at 88% 18%,rgba(85,200,209,.2),transparent 32%),linear-gradient(135deg,#f3f8fa 0%,#eaf3f6 56%,#e3f0f3 100%)}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(13,136,141,.1);border-radius:50%;right:-120px;top:38px;box-shadow:0 0 0 70px rgba(13,136,141,.035),0 0 0 140px rgba(13,136,141,.025);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);gap:72px;align-items:center}
+.eyebrow{margin:0 0 18px;color:var(--teal-dark);font:750 .75rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.pill-label{display:inline-flex;align-items:center;min-height:34px;padding:6px 15px;border:1px solid #bad8de;border-radius:999px;background:rgba(255,255,255,.55)}
+h1,h2,h3,h4,p{overflow-wrap:break-word}
+h1,h2,h3,h4{margin-top:0;color:var(--ink)}
+h1,h2{font-family:var(--serif);font-weight:400}
+h1{margin-bottom:14px;font-size:clamp(3.6rem,7vw,6.2rem);line-height:.98;letter-spacing:-.055em}
+.role{margin:0 0 26px;color:var(--ink-soft);font:400 clamp(1.25rem,2.3vw,1.65rem)/1.4 var(--serif)}
+.hero-copy{max-width:650px;margin:0;color:var(--ink-soft);font-size:1.1rem;line-height:1.85}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 22px;border:1px solid #bfd1d9;border-radius:999px;background:rgba(255,255,255,.8);color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem;box-shadow:0 3px 8px rgba(28,63,82,.04)}
+.button:hover{border-color:#8fbac3;background:#fff;text-decoration:none;transform:translateY(-1px)}
+.button.primary{border-color:var(--teal-dark);background:var(--teal-dark);color:#fff}
+.button.primary:hover{background:#075b61}
+.button .arrow{font-size:1.1em;line-height:1}
+.profile-card{margin:0;padding:32px 30px;border:1px solid rgba(182,205,214,.8);border-radius:26px;background:rgba(255,255,255,.76);box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.profile-card h2{margin:0 0 22px;color:var(--teal-dark);font:750 .74rem/1.4 var(--sans);letter-spacing:.15em;text-transform:uppercase}
+.profile-item{padding:20px 0;border-top:1px solid var(--line)}
+.profile-item:first-of-type{padding-top:0;border-top:0}
+.profile-item h3{margin:0 0 8px;font-size:1.05rem;line-height:1.4}
+.profile-item p{margin:0;color:var(--ink-soft);font-size:.94rem;line-height:1.7}
+.domain-band{border-block:1px solid rgba(133,167,181,.18);background:#e6f0f4}
+.domains{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:23px 0}
+.domains li{position:relative;color:var(--ink-soft);font-size:.84rem;font-weight:700;text-align:center}
+.domains li:not(:last-child)::after{content:"";position:absolute;right:-10px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--teal)}
+.section{position:relative;padding:94px 0;scroll-margin-top:130px}
+.section:nth-of-type(even){background:rgba(255,255,255,.28)}
+.section-heading{max-width:780px;margin-bottom:42px}
+.section-heading h2{margin-bottom:16px;font-size:clamp(2.8rem,5vw,4.5rem);line-height:1.05;letter-spacing:-.04em}
+.section-heading p:last-child{margin:0;color:var(--ink-soft);font-size:1.05rem;line-height:1.8}
+.number{font:750 .75rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--teal-dark);margin:0 0 12px}
+.about-section{overflow:hidden}
+.about-section::after{content:"";position:absolute;right:-130px;top:110px;width:460px;height:460px;border:1px solid rgba(13,136,141,.09);border-radius:50%;box-shadow:0 0 0 60px rgba(13,136,141,.025),0 0 0 120px rgba(13,136,141,.02);pointer-events:none}
+.about-card{position:relative;z-index:1;max-width:980px;padding:40px 44px;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:22px;background:rgba(255,255,255,.9);box-shadow:var(--shadow)}
+.about-card p{margin:0;color:var(--ink-soft);font-size:1.14rem;line-height:1.9}
+.about-card p+p{margin-top:20px}
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{min-width:0;padding:30px;border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:0 6px 20px rgba(30,65,84,.035)}
+.card-kicker{margin:0 0 17px;color:var(--teal-dark);font:750 .7rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.card h3{margin-bottom:14px;font:400 1.55rem/1.3 var(--serif);letter-spacing:-.02em}
+.card p{color:var(--ink-soft)}
+.inset{margin:20px 0 0;padding:20px;border:1px solid #d5e2e7;border-radius:14px;background:var(--soft)}
+.inset p{margin:0;font-size:.95rem;line-height:1.8}
+.case-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;margin-bottom:30px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.78)}
+.case-toolbar strong{display:block;font:400 1.3rem/1.4 var(--serif)}
+.case-toolbar p{margin:2px 0 0;color:var(--ink-soft);font-size:.88rem}
+.status-list{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0;padding:0}
+.status,.tag{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border:1px solid #b9d8dc;border-radius:999px;background:#edf8f7;color:#146b70;font-size:.7rem;font-weight:750;letter-spacing:.04em}
+.case-grid{align-items:stretch}
+.case-card{display:flex;flex-direction:column;padding:26px}
+.case-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid #dbe5e9}
+.case-top .card-kicker{margin:3px 0 0}
+.case-card h3{margin:20px 0 8px;font-size:1.48rem}
+.case-meta{margin:0 0 16px;color:var(--ink-soft);font-size:.8rem;font-weight:650}
+.case-card>.inset{flex:1}
+.tech-list{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:20px 0 0;padding:0}
+.tech-list li{padding:3px 9px;border:1px solid #d3e0e5;border-radius:999px;color:var(--ink-soft);background:#fafcfd;font-size:.68rem;line-height:1.5}
+details{margin-top:22px;border-top:1px solid #dbe5e9}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-top:12px;color:var(--teal-dark);cursor:pointer;font-size:.84rem;font-weight:750;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.25rem;font-weight:400;line-height:1}
+details[open] summary::after{content:"−"}
+.detail-body{padding:4px 0 2px;color:var(--ink-soft);font-size:.88rem}
+.detail-body h4{margin:14px 0 5px;color:var(--ink);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.detail-body p,.detail-body ul{margin:0 0 10px}
+.detail-body ul{padding-left:18px}
+.architecture-section{background:#e7f0f4}
+.notice{margin:0 0 30px;padding:16px 20px;border:1px solid #b9d5dc;border-radius:14px;background:rgba(255,255,255,.68);color:var(--ink-soft);font-size:.9rem}
+.notice strong{color:var(--ink)}
+.architecture-canvas{padding:28px;border:1px solid #bfd4dc;border-radius:24px;background:#f9fcfd;box-shadow:var(--shadow)}
+.layer{padding:24px;border:1px solid #8fbdc8;border-radius:18px;background:#f1f8fa}
+.layer.runtime{border-color:#a9b8d5;background:#f3f5fa}
+.layer-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-bottom:20px}
+.layer-heading h3{margin:0;color:var(--teal-dark);font:750 .82rem/1.4 var(--sans);letter-spacing:.11em;text-transform:uppercase}
+.runtime .layer-heading h3{color:#4d5e91}
+.layer-heading p{margin:0;color:var(--ink-soft);font-size:.8rem}
+.flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.flow-box{min-width:0;padding:17px;border:1px solid #d1e0e5;border-radius:12px;background:#fff}
+.flow-box h4{margin:0 0 10px;color:var(--ink);font-size:.88rem;line-height:1.45}
+.flow-box ul{margin:0;padding-left:17px;color:var(--ink-soft);font-size:.76rem;line-height:1.75}
+.flow-box .sub{margin:-5px 0 10px;color:var(--ink-soft);font-size:.72rem}
+.flow-stack{display:grid;gap:12px}
+.dual-list{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.dual-list ul{padding-left:15px}
+.framework{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;margin-top:14px;padding:13px 16px;border:1px solid #c8dfe4;border-radius:10px;background:#e8f4f5;color:var(--ink-soft);font-size:.78rem}
+.framework strong{color:var(--ink)}
+.deploy{display:flex;align-items:center;gap:14px;margin:18px 0;color:var(--ink-soft);font:700 .7rem/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.deploy::before,.deploy::after{content:"";height:1px;background:#afc8d1;flex:1}
+.memory-list{list-style:none;padding:0!important}
+.memory-list li{padding:3px 0}
+.memory-list span{display:block;color:var(--ink-soft);font-size:.68rem;line-height:1.4}
+.integration-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.shared{margin-top:16px;padding:22px;border:1px solid #cadce2;border-radius:14px;background:#fff}
+.shared h3{margin:0 0 16px;font-size:.95rem}
+.shared-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.shared-grid li{padding:12px;border-left:2px solid #8cc9ce;background:#f4f8fa;font-size:.76rem;line-height:1.5}
+.shared-grid strong{display:block;color:var(--ink)}
+.shared-grid span{color:var(--ink-soft)}
+figcaption{margin-top:16px;color:var(--ink-soft);font-size:.82rem;line-height:1.7}
+.design-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.design-note{padding:20px 22px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.75)}
+.design-note h3{margin-bottom:7px;font-size:.96rem}
+.design-note p{margin:0;color:var(--ink-soft);font-size:.83rem}
+.concept-key{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.concept-key li{padding:4px 10px;border:1px solid #c8d8df;border-radius:999px;background:#fff;color:var(--ink-soft);font-size:.72rem}
+.contact-section{padding:40px 0 26px;background:var(--ice)}
+.contact-panel{position:relative;overflow:hidden;padding:54px 56px;border-radius:26px;background:linear-gradient(125deg,#102b43 0%,#12465a 58%,#0c717a 100%);color:#eef8f9;box-shadow:0 20px 38px rgba(16,43,67,.15)}
+.contact-panel::after{content:"";position:absolute;right:-70px;top:-160px;width:420px;height:420px;border:1px solid rgba(162,233,234,.24);border-radius:50%;box-shadow:0 0 0 55px rgba(162,233,234,.04),0 0 0 110px rgba(162,233,234,.025);pointer-events:none}
+.contact-panel .number{color:#9ce2e3}
+.contact-panel h2{position:relative;z-index:1;max-width:760px;margin:0 0 18px;color:#fff;font-size:clamp(2.35rem,4.5vw,4rem);line-height:1.12;letter-spacing:-.035em}
+.contact-panel p{position:relative;z-index:1;max-width:650px;margin:0;color:#d7e9ed;font-size:1rem}
+.contact-panel .button{border-color:#bcdde1;background:#fff;color:var(--navy)}
+.contact-panel .button.secondary{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.35);color:#fff}
+.contact-panel .button:focus-visible{outline-color:#fff}
+.contact-panel .actions{position:relative;z-index:1}
+.footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 30px;padding:24px 4px 10px;color:var(--ink-soft);font-size:.82rem}
+.footer p{margin:0}
+@media(max-width:1020px){
+  .hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:38px}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .domains{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .domains li::after{display:none}
+  .flow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shared-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:190px}
+  .wrap{width:min(100% - 32px,1180px)}
+  .header-row{align-items:flex-start;flex-direction:column;gap:8px;padding:12px 0}
+  .nav-list{justify-content:flex-start;gap:0 18px;width:100%}
+  .nav-list a{font-size:.82rem;min-height:38px}
+  .hero{padding:64px 0 54px}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  h1{font-size:clamp(3.25rem,16vw,5rem)}
+  .profile-card{padding:26px}
+  .domains{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;padding:20px 0}
+  .domains li{text-align:left;font-size:.78rem}
+  .section{padding:64px 0;scroll-margin-top:180px}
+  .section-heading{margin-bottom:30px}
+  .section-heading h2{font-size:clamp(2.6rem,12vw,3.6rem)}
+  .about-card{padding:28px 26px}
+  .about-card p{font-size:1.02rem}
+  .card-grid,.integration-grid,.design-notes{grid-template-columns:1fr}
+  .case-toolbar{align-items:flex-start;flex-direction:column}
+  .architecture-canvas{padding:18px}
+  .layer{padding:18px}
+  .shared-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact-panel{padding:38px 28px}
+}
+@media(max-width:440px){
+  .wrap{width:calc(100% - 24px)}
+  .brand{white-space:normal}
+  .nav-list{gap:0 13px}
+  .nav-list a{font-size:.76rem}
+  .hero{padding-top:48px}
+  .actions{flex-direction:column;align-items:stretch}
+  .button{width:100%}
+  .domains{grid-template-columns:1fr}
+  .card,.case-card{padding:22px}
+  .case-top{flex-direction:column}
+  .flow-grid{grid-template-columns:1fr}
+  .shared-grid{grid-template-columns:1fr}
+  .dual-list{grid-template-columns:1fr}
+  .contact-panel{padding:32px 22px;border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="Murali Padala — back to top"><span class="brand-mark" aria-hidden="true"></span>Murali Padala</a>
+    <nav aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#practice">Practice</a></li>
+        <li><a href="#case-studies">Case Studies</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="profile-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow pill-label">Engineering Intelligence · Technical Portfolio</p>
+        <h1 id="profile-title">Murali Padala</h1>
+        <p class="role">Senior Software Developer · Azure, .NET &amp; Applied AI</p>
+        <p class="hero-copy">I build enterprise applications and integrations across Azure, .NET and Angular, with current work in AI-driven, voice-enabled conversational analytics and governed data access.</p>
+        <div class="actions">
+          <a class="button primary" href="#case-studies">Explore case studies <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="button" href="#architecture">View architecture concept</a>
+          <a class="button" href="#contact">Connect <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <aside class="profile-card" aria-labelledby="workbench-title">
+        <h2 id="workbench-title">Practice &amp; current focus</h2>
+        <div class="profile-item">
+          <h3>Enterprise application engineering</h3>
+          <p>C#, .NET, Angular, Azure, SQL Server and APIs. Secure platform integration uses Databricks Genie Agents, Unity Catalog and Microsoft Entra ID.</p>
+        </div>
+        <div class="profile-item">
+          <h3>Applied AI &amp; governed analytics</h3>
+          <p>Natural-language and voice access to governed KPIs and data assets using Azure Speech SDK, RAG retrieval and visual insights. Domain analytics uses Databricks Metric Views.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="domain-band" aria-label="Technical domains">
+    <div class="wrap">
+      <ul class="domains">
+        <li>.NET &amp; C# Engineering</li>
+        <li>Azure &amp; Integration</li>
+        <li>Angular &amp; Full Stack</li>
+        <li>Applied AI &amp; RAG</li>
+        <li>Data &amp; Analytics</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="section about-section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="number">01 / Overview</p>
+        <h2 id="about-title">About</h2>
+      </div>
+      <div class="about-card">
+        <p>With 20+ years of software engineering experience, I work across enterprise application development, cloud integration, data platforms and applied AI. My resume documents legacy application modernization, serverless event-driven solutions, full-stack delivery, and analytics built with Microsoft technologies.</p>
+        <p>Recent conversational-analytics work enables executives and operational teams to query governed KPIs and data assets through natural language using Azure Speech SDK, RAG retrieval and visual insights. Separately, full-stack solutions use Angular and .NET 10 Azure Functions, integrating Databricks Genie Agents, Unity Catalog and Microsoft Entra ID to provide secure enterprise platforms. Domain-specific analytics use Databricks Metric Views and AI-assisted querying to support Safety, Weather, Economic and Pipeline Damages business functions.</p>
+        <p><strong>Education &amp; certifications.</strong> PG Program in AI &amp; ML, The University of Texas at Austin (McCombs School of Business), completed Feb 2026 · Fundamentals of TinyML, HarvardX, completed Nov 2022 · Bachelor of Engineering, Mechanical, Gulbarga University, India · Microsoft Certified: Azure Fundamentals (AZ-900) · AWS Certified Cloud Practitioner.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="practice" aria-labelledby="practice-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="number">02 / Technical practice</p>
+        <h2 id="practice-title">Engineering focus</h2>
+        <p>Three connected practice areas drawn directly from Murali’s documented employer experience.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <p class="card-kicker">Focus 01</p>
+          <h3>Applied AI &amp; governed analytics</h3>
+          <div class="inset"><p>Natural-language and voice-enabled analytics use Azure Speech SDK, RAG retrieval and visual insights. Databricks Metric Views and AI-assisted querying support Safety, Weather, Economic and Pipeline Damages business functions. Separately, Databricks Genie Agents, Unity Catalog and Microsoft Entra ID are integrated into full-stack solutions to provide secure enterprise platforms.</p></div>
+        </article>
+        <article class="card">
+          <p class="card-kicker">Focus 02</p>
+          <h3>Azure &amp; enterprise integration</h3>
+          <div class="inset"><p>Serverless and event-driven solutions with Azure Functions, Logic Apps and Service Bus; BizTalk-based EDI modernization; API redesign; messaging workflows; and cross-database integration.</p></div>
+        </article>
+        <article class="card">
+          <p class="card-kicker">Focus 03</p>
+          <h3>Full-stack delivery &amp; modernization</h3>
+          <div class="inset"><p>C#, .NET and Angular applications backed by SQL Server and enterprise reporting. Modernization work spans VB.NET, .NET 4 Web Forms and ColdFusion/AngularJS migrations, security remediation and Section 508 accessibility.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="case-studies" aria-labelledby="cases-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="number">03 / Employer experience</p>
+        <h2 id="cases-title">Selected case studies</h2>
+        <p>Eight resume-grounded examples of application engineering, modernization, integration and analytics. These are employer experiences, not independent demonstration projects.</p>
+      </div>
+      <div class="case-toolbar">
+        <div><strong>Technical work archive</strong><p>Expand any card for a concise, evidence-bound case brief.</p></div>
+        <ul class="status-list" aria-label="Archive summary"><li class="status">8 employer case studies</li><li class="status">No demo projects claimed</li></ul>
+      </div>
+      <div class="card-grid case-grid">
+        <article class="card case-card">
+          <div class="case-top"><p class="card-kicker">Case 01</p><span class="tag">Applied AI</span></div>
+          <h3>Governed conversational analytics</h3>
+          <p class="case-meta">Southern Company · Senior Software Developer · Sep 2025 – Present</p>
+          <div class="inset"><p>Natural-language and voice access to governed KPIs and data assets for executives and operational teams.</p></div>
+          <ul class="tech-list" aria-label="Technologies"><li>Angular 17+</li><li>.NET 10</li><li>Azure Functions</li><li>RAG</li><li>Databricks</li></ul>
+          <details>
+            <summary>Read case study brief</summary>
+            <div class="detail-body">
+              <h4>Responsibility</h4><p>Lead end-to-end architecture and delivery of AI-driven, voice-enabled decision platforms and conversational analytics applications.</p>
+              <h4>Conversational analytics</h4><p>Azure Speech SDK, RAG retrieval and visual insights support natural-language querying of governed KPIs and data assets.</p>
+              <h4>Separate full-stack and domain work</h4><p>Angular and .NET 10 Azure Functions integrate Databricks Genie Agents, Unity Catalog and Microsoft Entra ID to provide secure enterprise platforms. Databricks Metric Views and AI-assisted querying support Safety, Weather, Economic and Pipeline Damages business functions.</p>
+              <h4>Documented outcome</h4><p>Executives and operational teams can query governed KPIs and data assets through natural language; no usage or accuracy figures are claimed.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card case-card">
+          <div class="case-top"><p class="card-kicker">Case 02</p><span class="tag">Planning systems</span></div>
+          <h3>Rail maintenance scheduling &amp; STAMP</h3>
+          <p class="case-meta">Norfolk Southern · Senior Software Developer · May 2023 – Dec 2024</p>
+          <div class="inset"><p>Complex rail infrastructure data transformed into actionable planning tools, alongside cross-database integrations and backend services for STAMP.</p></div>
+          <ul class="tech-list" aria-label="Technologies"><li>C#</li><li>.NET Core</li><li>Angular</li><li>SQL Server</li><li>SSRS</li></ul>
+          <details>
+            <summary>Read case study brief</summary>
+            <div class="detail-body">
+              <h4>Responsibility</h4><p>Designed and delivered a rail maintenance scheduling platform; served as a key contributor to STAMP through integrations, stored procedures and backend services.</p>
+              <h4>Modernization</h4><p>Supported migration initiatives from legacy VB.NET applications to .NET Core.</p>
+              <h4>Resume-reported outcome</h4><p>Automated Excel-based matching of railroad gangs to tie maintenance work, reducing six-plus months of manual planning to under a month.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card case-card">
+          <div class="case-top"><p class="card-kicker">Case 03</p><span class="tag">Azure integration</span></div>
+          <h3>EDI modernization: BizTalk to Logic Apps</h3>
+          <p class="case-meta">CDC · Senior Software Developer · Jan 2025 – Jun 2025</p>
+          <div class="inset"><p>BizTalk-based EDI workflows modernized into Azure Logic Apps, with Power BI operational monitoring for EDI transactions.</p></div>
+          <ul class="tech-list" aria-label="Technologies"><li>Logic Apps</li><li>Power BI</li><li>SQL Server</li><li>SSIS</li><li>Angular</li></ul>
+          <details>
+            <summary>Read case study brief</summary>
+            <div class="detail-body">
+              <h4>Responsibility</h4><p>Led modernization of BizTalk-based EDI workflows into Azure Logic Apps and designed Power BI dashboards for 810, 855, 856 and 997 transaction monitoring.</p>
+              <h4>Technical approach</h4><p>Maintained and optimized SSIS ingestion pipelines and integrated analytics and reporting into a modernized .NET/Angular application.</p>
+              <h4>Documented outcome</h4><p>The resume reports reduced exception-resolution time; no before-and-after figures are claimed.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card case-card">
+          <div class="case-top"><p class="card-kicker">Case 04</p><span class="tag">Federal modernization</span></div>
+          <h3>Serverless, security &amp; accessibility</h3>
+          <p class="case-meta">CDC · Senior Software Developer · Apr 2022 – Apr 2023</p>
+          <div class="inset"><p>Federal-compliance modernization and serverless, event-driven cloud solutions with security remediation and Section 508 accessibility.</p></div>
+          <ul class="tech-list" aria-label="Technologies"><li>.NET 6</li><li>Azure Functions</li><li>Service Bus</li><li>Logic Apps</li><li>Axe</li></ul>
+          <details>
+            <summary>Read case study brief</summary>
+            <div class="detail-body">
+              <h4>CDM · Modernization &amp; security</h4><p>Modernized a .NET 4 Web Forms application to .NET 6; remediated DAST-identified issues through API redesign and hardened request handling.</p>
+              <h4>TSB · Serverless &amp; accessibility</h4><p>Architected and developed serverless solutions with Azure Functions, Logic Apps and Service Bus; used Axe tooling for Section 508 accessibility compliance.</p>
+              <h4>Documented outcome</h4><p>The CDM application was modernized to meet federal compliance; no vulnerability counts or unsupported audit claims are added.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card case-card">
+          <div class="case-top"><p class="card-kicker">Case 05</p><span class="tag">Transactions</span></div>
+          <h3>High-volume ACH modules &amp; messaging</h3>
+          <p class="case-meta">Payspan (now Zelis) · Senior Software Engineer · Jul 2020 – Mar 2022</p>
+          <div class="inset"><p>Core system upgrades including high-volume ACH bank transaction modules, optimized data access and RabbitMQ-based messaging workflows.</p></div>
+          <ul class="tech-list" aria-label="Technologies"><li>ASP.NET Core</li><li>Dapper</li><li>SQL Server</li><li>RabbitMQ</li><li>Jenkins</li></ul>
+          <details>
+            <summary>Read case study brief</summary>
+            <div class="detail-body">
+              <h4>Responsibility</h4><p>Spearheaded core system upgrades, including high-volume ACH bank transaction modules.</p>
+              <h4>Technical approach</h4><p>Optimized data access with Dapper ORM, redesigned stored procedures and views, and collaborated with the architecture team on RabbitMQ-based messaging workflows.</p>
+              <h4>Scope</h4><p>Database performance improvement is stated in the resume without a quantified figure; payment volumes and compliance details are not disclosed.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card case-card">
+          <div class="case-top"><p class="card-kicker">Case 06</p><span class="tag">Platform modernization</span></div>
+          <h3>Platform re-architecture &amp; Docker</h3>
+          <p class="case-meta">Bullhorn · Senior Software Engineer / Application Lead · Jan 2019 – May 2020</p>
+          <div class="inset"><p>A major platform re-architecture from ColdFusion/AngularJS to ASP.NET Core and Angular, with Docker used to streamline deployment.</p></div>
+          <ul class="tech-list" aria-label="Technologies"><li>ASP.NET Core</li><li>Angular</li><li>Docker</li><li>C#</li><li>Entity Framework</li></ul>
+          <details>
+            <summary>Read case study brief</summary>
+            <div class="detail-body">
+              <h4>Responsibility</h4><p>Contributed to a major platform re-architecture and containerized a ColdFusion application with Docker.</p>
+              <h4>Technical approach</h4><p>The re-architecture moved the platform from ColdFusion/AngularJS to ASP.NET Core and Angular; refactored business logic layers using C#, LINQ and Entity Framework.</p>
+              <h4>Documented outcome</h4><p>Docker supported streamlined deployment; no deployment-time or adoption figures are claimed.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card case-card">
+          <div class="case-top"><p class="card-kicker">Case 07</p><span class="tag">Full stack</span></div>
+          <h3>Incentive Award &amp; Travel Registration</h3>
+          <p class="case-meta">US Motivation · Senior .NET Developer / Solutions Architect · Oct 2011 – Feb 2017</p>
+          <div class="inset"><p>A mobile-responsive Incentive Award platform and a custom Travel Registration platform capable of hosting multiple clients and events.</p></div>
+          <ul class="tech-list" aria-label="Technologies"><li>.NET</li><li>Web API</li><li>AngularJS</li><li>Angular 2</li><li>SQL Server</li></ul>
+          <details>
+            <summary>Read case study brief</summary>
+            <div class="detail-body">
+              <h4>Responsibility</h4><p>Architected and developed the mobile-responsive Incentive Award platform; designed and launched the custom Travel Registration platform.</p>
+              <h4>Technical approach</h4><p>AngularJS and .NET Web API with SQL Server, later refactored to SQL Server 2016, Angular 2, TypeScript and Webpack; ASP.NET MVC 4 and dynamic controls supported Travel Registration.</p>
+              <h4>Additional delivery</h4><p>Enhanced Award platform products in an Agile environment and created a combined SSRS financial overview of client redemptions for the VP of Finance.</p>
+            </div>
+          </details>
+        </article>
+        <article class="card case-card">
+          <div class="case-top"><p class="card-kicker">Case 08</p><span class="tag">BI &amp; reporting</span></div>
+          <h3>BI reporting &amp; line-of-business .NET</h3>
+          <p class="case-meta">U.S. Xpress, Inc. · Senior BI / .NET Developer · Apr 2002 – Nov 2011</p>
+          <div class="inset"><p>SSRS reporting fed by integrated third-party systems, plus .NET web, HR and line-of-business applications.</p></div>
+          <ul class="tech-list" aria-label="Technologies"><li>SSRS</li><li>SQL Server</li><li>C#</li><li>ASP.NET Web Forms</li><li>WinForms</li></ul>
+          <details>
+            <summary>Read case study brief</summary>
+            <div class="detail-body">
+              <h4>Responsibility</h4><p>Integrated third-party software (TMW Systems, Microsoft GP Dynamics, EDI) to generate reports in SSRS, and created complex drill-down, matrix and sub-reports for service-based KPI reporting.</p>
+              <h4>Technical approach</h4><p>Developed .NET solutions as part of a team on a large WinForms/CAB/CSLA/C#/WPF/WCF/NHibernate line-of-business application using the MVP pattern in Agile-Scrum; built an ASP.NET/C#/SQL Server 2000 web application using ASMX web services and XMLHTTP.</p>
+              <h4>Additional delivery</h4><p>Designed and created HR applications in an ASP.NET Web Forms/SQL Server environment to mirror DB2 functionality. No figures are claimed.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section architecture-section" id="architecture" aria-labelledby="architecture-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="number">04 / Independent concept</p>
+        <h2 id="architecture-title">Coding agent + runtime agent</h2>
+        <p>A two-layer reference architecture: one layer designs and builds the agent; the other operates it and delivers outcomes.</p>
+      </div>
+      <p class="notice"><strong>Independent design concept — not a deployed system.</strong> This is not a description of any employer’s system, and no production deployment of this exact design is claimed.</p>
+      <figure style="margin:0" aria-labelledby="architecture-caption">
+        <div class="architecture-canvas">
+          <section class="layer" aria-labelledby="build-layer-title">
+            <div class="layer-heading"><h3 id="build-layer-title">Layer 1 · Coding agent · Build time</h3><p>Design and build by the coding agent</p></div>
+            <div class="flow-grid">
+              <div class="flow-box"><h4>1. Requirements &amp; planning</h4><ul><li>User needs</li><li>Business process</li><li>Acceptance criteria</li></ul></div>
+              <div class="flow-box"><h4>2. Coding agent</h4><p class="sub">GitHub Copilot</p><ul><li>Skills</li><li>Prompt</li><li>Agentic workflow</li><li>Agent</li></ul></div>
+              <div class="flow-stack">
+                <div class="flow-box"><h4>3. Agent artifacts · Outputs</h4><div class="dual-list"><ul><li>Source code</li><li>Agentic workflows</li><li>Skills (functions)</li></ul><ul><li>Prompts</li><li>Agents</li><li>Test cases &amp; datasets</li></ul></div></div>
+                <div class="flow-box"><h4>4. Evaluation &amp; validation</h4><div class="dual-list"><ul><li>Unit tests</li><li>Quality evaluation</li></ul><ul><li>Safety &amp; guardrails</li><li>Performance evaluation</li></ul></div></div>
+              </div>
+              <div class="flow-box"><h4>5. Publish &amp; deploy</h4><ul><li>Publish to Microsoft Foundry Agent Service</li><li>Versioning &amp; registry</li></ul></div>
+            </div>
+            <div class="framework"><span><strong>Microsoft Agent Framework</strong> · Build and orchestrate agents with enterprise-grade patterns and best practices.</span><span>C# (.NET)</span></div>
+          </section>
+
+          <div class="deploy" aria-label="Deploy artifacts and configurations">Deploy · Artifacts &amp; configurations</div>
+
+          <section class="layer runtime" aria-labelledby="runtime-layer-title">
+            <div class="layer-heading"><h3 id="runtime-layer-title">Layer 2 · Runtime agent · Run time</h3><p>Operate and deliver by the runtime agent</p></div>
+            <div class="flow-grid">
+              <div class="flow-box"><h4>1. Users &amp; channels</h4><ul><li>Web / AG-UI</li><li>Microsoft Teams</li><li>WeChat</li><li>Email / API</li><li>Mobile / SMS</li></ul></div>
+              <div class="flow-box"><h4>2. Runtime agent</h4><p class="sub">AI agent · Runtime</p><ul><li>Understand intent</li><li>Plan &amp; reason</li><li>Call tools / MCP</li><li>Manage memory &amp; state</li><li>Respond &amp; act</li></ul></div>
+              <div class="flow-stack">
+                <div class="flow-box"><h4>3. Tools &amp; integrations</h4><div class="dual-list"><ul><li>Built-in functions</li><li>MCP server · Protocol</li><li>External APIs · ERP / WMS</li></ul><ul><li>RAG / knowledge retrieval</li><li>Vector search · Azure AI Search</li></ul></div></div>
+                <div class="flow-box"><h4>4. Memory &amp; state</h4><ul class="memory-list dual-list"><li>Conversation memory<span>Azure Cosmos DB</span></li><li>State store<span>Azure Table Storage</span></li><li>Long-term memory<span>Azure Blob Storage</span></li><li>Shared state<span>Redis cache</span></li></ul></div>
+              </div>
+              <div class="flow-box"><h4>5. Actions &amp; outcomes</h4><ul><li>Take actions</li><li>Trigger events</li><li>Generate reports</li><li>Notify users</li><li>Update systems</li></ul></div>
+            </div>
+          </section>
+
+          <div class="integration-grid">
+            <div class="flow-box"><h4>Enterprise systems</h4><ul><li>SAP</li><li>Dynamics 365</li><li>Oracle</li><li>WMS</li><li>TMS</li></ul></div>
+            <div class="flow-box"><h4>Data &amp; knowledge · Microsoft Azure</h4><ul><li>Azure Cosmos DB</li><li>Azure SQL Database</li><li>Azure AI Search</li><li>Azure Blob Storage</li><li>Azure Data Lake Storage</li></ul></div>
+            <div class="flow-box"><h4>Third-party services</h4><ul><li>Logistics tracking · MCP / APIs</li><li>Carrier APIs</li><li>Payment gateways</li><li>Maps / geo services</li></ul></div>
+          </div>
+
+          <aside class="shared" aria-labelledby="shared-title">
+            <h3 id="shared-title">Shared services · Cross-cutting</h3>
+            <ul class="shared-grid">
+              <li><strong>Microsoft Entra ID</strong><span>Identity &amp; access</span></li>
+              <li><strong>Microsoft Defender for Cloud</strong><span>Cloud security posture &amp; workload protection</span></li>
+              <li><strong>Microsoft Purview</strong><span>Data governance</span></li>
+              <li><strong>Azure Key Vault</strong><span>Secrets management</span></li>
+              <li><strong>Azure Policy &amp; Governance</strong><span>Platform guardrails</span></li>
+              <li><strong>Microsoft Sentinel</strong><span>Security &amp; SIEM</span></li>
+              <li><strong>Application Insights</strong><span>Monitoring</span></li>
+            </ul>
+          </aside>
+        </div>
+        <figcaption id="architecture-caption">Layer 1 turns requirements into tested, versioned agent artifacts and publishes them. Layer 2 runs the published agent against users, tools, memory and enterprise systems. Shared services apply to both layers.</figcaption>
+      </figure>
+
+      <div class="design-notes" aria-label="Architecture design decisions">
+        <article class="design-note"><h3>Separate build from run</h3><p>The coding agent produces artifacts; the runtime agent executes what was published through a controlled release path.</p></article>
+        <article class="design-note"><h3>Evaluate before publish</h3><p>Unit tests, quality, safety and performance evaluation sit between artifacts and deployment.</p></article>
+        <article class="design-note"><h3>Governance is cross-cutting</h3><p>Identity, secrets, policy, data governance, monitoring and security operations apply to both layers.</p></article>
+      </div>
+      <details>
+        <summary>Concept-only components and experience boundary</summary>
+        <div class="detail-body">
+          <p>Every product named in this diagram belongs to this independent reference design. It is not presented as Murali’s employer experience, except the resume-listed work named below. Concept-only components include:</p>
+          <ul class="concept-key"><li>Microsoft Foundry Agent Service</li><li>Microsoft Agent Framework</li><li>MCP servers</li><li>Azure AI Search</li><li>Azure Cosmos DB</li><li>Redis cache</li><li>Key Vault</li><li>Purview</li><li>Sentinel</li><li>Defender for Cloud</li><li>GitHub Copilot</li><li>AG-UI</li><li>Azure Table, Blob and Data Lake Storage</li><li>Azure SQL Database</li><li>Azure Policy</li><li>Application Insights</li><li>SAP, Dynamics 365 and Oracle connectors</li></ul>
+          <p>Related resume-listed work includes Azure Functions, Logic Apps, Service Bus, Microsoft Entra ID, Azure Speech SDK, RAG retrieval, Databricks Genie and Unity Catalog. That thematic relationship does not mean an employer’s system looks like this diagram.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-panel">
+        <p class="number">05 / Contact</p>
+        <h2 id="contact-title">Let’s talk Azure, .NET and applied AI.</h2>
+        <p>For a role conversation or a walkthrough of the case studies and independent architecture concept, connect with Murali on LinkedIn.</p>
+        <div class="actions">
+          <a class="button" href="https://www.linkedin.com/in/murali-padala-3a596b3/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#case-studies">Review case studies</a>
+        </div>
+      </div>
+      <footer class="footer">
+        <p><strong>Murali Padala</strong> · Senior Software Developer</p>
+        <p>Engineering Intelligence · Azure · .NET · Applied AI</p>
+      </footer>
+    </div>
+  </section>
+</main>
+</body>
+</html>

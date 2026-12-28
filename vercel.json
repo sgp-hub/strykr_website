@@ -21,6 +21,16 @@
       "source": "/sydgerapadala/",
       "destination": "/SydGeraPadala",
       "permanent": true
+    },
+    {
+      "source": "/ai-aata",
+      "destination": "/Ai-Aata",
+      "permanent": true
+    },
+    {
+      "source": "/ai-aata/",
+      "destination": "/Ai-Aata",
+      "permanent": true
     }
   ],
   "rewrites": [
